@@ -321,6 +321,12 @@ commit them that way.
 - **Why:** only a required check is a gate; the hooks make failures cheap to fix early, and each
   can be bypassed (`docs/design.md`, "Gates").
 
+**When the builder is a person,** the gates are CI as a required check, CODEOWNERS and the git
+hook; the Claude Code files aren't needed. The path guard applies when people build on `build/*`
+branches too: a pull request from such a branch that changes the oracle then fails CI, so that
+each oracle change gets its own review. For people it is a convention, since anyone can name a
+branch; CODEOWNERS is what requires approval.
+
 ## 12. Build
 
 The builder works on a `build/*` branch, made for it, and changes `src/` and the packages it
@@ -333,6 +339,12 @@ the Stop hook runs `./verify` and sends it back with the failing lines; after fi
   mutant that survives on the builder's pull request is a gap in the oracle, not in the code:
   close it on a branch of your own (steps 9 and 10), and the builder's branch picks it up.
 - **After the merge,** add mutants for the rules the code now enforces (step 10).
+
+**When the builder is a person,** they work on a branch of their own and change `src/` until
+`./verify` passes. The git hook runs the fast checks before each commit, and CI runs
+`./verify --full` on the pull request. A case where the code disagrees with the spine is a bug in
+the code, or a question about the oracle for its owners, and never a reason to change a check in
+the same pull request.
 
 ## 13. When the chapter changes
 
