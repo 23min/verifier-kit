@@ -1,8 +1,10 @@
 # verifier-kit
 
-Keep a coding agent honest. You own a small, executable description of what your code must do;
-the agent owns only the code; one command, `./verify`, decides whether they agree, and your
-hooks and CI run it.
+Check your code against a state machine you own. For a feature with a lifecycle (notes are
+drafted, published, trashed and restored), LLMs draft the machine from your prose, or from an
+existing system's docs and history, and you settle every case. `./verify` then tries every case
+against the real code, whoever wrote it, and your hooks and CI run it; a coding agent that writes
+the code can't change the machine.
 
 ## The problem
 
