@@ -6,9 +6,9 @@ each. Afterwards, [the guide](guide.md) takes your own project through them step
 
 ![How verifier-kit fits together. You write a chapter in prose; two readers, on different
 models, each turn it into a spine; spine diff turns their disagreements into questions, and your
-answers make the ratified spine. The builder changes only the code. ./verify, run by the agent's
-hook, the git hook and CI, checks the code against the spine through the adapter, runs the
-content checks, and plants bugs to check that the oracle notices.](introduction/1-how-it-fits.svg)
+answers make the ratified spine. The builder, an agent or a person, changes only the code.
+./verify, run by the git hook, CI and an agent's hook, checks the code against the spine through
+the adapter, runs the content checks, and plants bugs to check that the oracle notices.](introduction/1-how-it-fits.svg)
 
 ## 1. Two sides
 

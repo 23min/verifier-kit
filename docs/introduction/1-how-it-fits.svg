@@ -116,12 +116,12 @@
   <text class="tm" x="720" y="424" text-anchor="middle">src/</text>
   <text class="ts" x="720" y="442" text-anchor="middle">the code</text>
 
-  <rect class="n llm" x="860" y="400" width="140" height="56" rx="6"/>
+  <rect class="n" x="855" y="400" width="150" height="56" rx="6"/>
   <text class="tt" x="930" y="424" text-anchor="middle">builder</text>
-  <text class="ts" x="930" y="442" text-anchor="middle">an agent</text>
+  <text class="ts" x="930" y="442" text-anchor="middle">an agent or a person</text>
 
-  <path class="e" d="M860,428 H792" marker-end="url(#fit-arrow)"/>
-  <text class="te" x="826" y="420" text-anchor="middle">changes</text>
+  <path class="e" d="M855,428 H792" marker-end="url(#fit-arrow)"/>
+  <text class="te" x="823" y="420" text-anchor="middle">changes</text>
 
   <path class="e" d="M720,306 V398" marker-end="url(#fit-arrow)"/>
   <text class="te" x="728" y="350">new · apply · observe</text>
