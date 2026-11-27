@@ -4,10 +4,10 @@ This is the normative design for the toolkit, taken from the v3 design page
 (11 October 2026). From now on this file is the current truth: change it here, in the same
 pull request as the code it describes. The v3 page is background and history.
 
-The toolkit serves a way of working with coding agents. People own a small, executable oracle
-that states what a system must do. A builder agent owns only the code. Deterministic tools
-decide whether the two agree, and they run from hooks and CI, so nothing depends on an agent
-choosing to check its own work.
+The toolkit serves a way of checking code against an oracle that people own: a small, executable
+statement of what a system must do, which LLMs help draft and people settle. A builder, a coding
+agent or a person, owns only the code. Deterministic tools decide whether the two agree, and they
+run from hooks and CI, so nothing depends on the builder choosing to check its own work.
 
 The toolkit itself is ordinary software. Its own acceptance test is the notes example: `./verify`
 must pass on it, and `demo/faults.sh` must catch every seeded fault.

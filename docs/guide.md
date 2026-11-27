@@ -1,10 +1,10 @@
 # Using verifier-kit in your own project
 
 This guide takes a project from nothing to gated builds: an oracle you own (a spine, its checks
-and an adapter) and a builder agent that may change only the code, checked by `./verify` from
-an agent hook, a git hook and CI. It says, step by step, what an LLM can do for you and what
-you have to do yourself, and why. [The introduction](introduction.md) explains each of these
-parts first, in order.
+and an adapter) and a builder, a coding agent or a person, who may change only the code, checked
+by `./verify` from a git hook, CI and, for an agent, a hook in its harness. It says, step by
+step, what an LLM can do for you and what you have to do yourself, and why.
+[The introduction](introduction.md) explains each of these parts first, in order.
 
 The split follows the design's principles (`docs/design.md`):
 
