@@ -1,26 +1,35 @@
 # verifier-kit
 
-Check your code against a state machine you own. For a feature with a lifecycle (notes are
-drafted, published, trashed and restored), LLMs draft the machine from your prose, or from an
-existing system's docs and history, and you settle every case. `./verify` then tries every case
-against the real code, whoever wrote it, and your hooks and CI run it; a coding agent that writes
-the code can't change the machine.
+Check your code against a state machine you own. LLMs draft the machine from a description of a
+feature, or from an existing system's docs, and you answer their questions. `./verify` then tries
+every case against the real code, from your git hook and CI. A coding agent that writes the code
+can't change the machine.
 
 ## The problem
 
-A coding agent writes code quickly, and it also writes the tests that pass it. When a test
-fails, it can change the test instead of the code, and agents have been seen doing exactly that
-(ImpossibleBench). Even when it doesn't, tests written from the same reading as the code show
-that the two agree with each other, not with what you meant. And no one can review every line
-at the speed an agent writes.
+A test checks only the cases someone wrote down, and nothing shows you the missing ones.
 
-## How verifier-kit solves it
+Take the notes service in this repository. Its description says "Owners can move a note to the
+trash. A trashed note can be restored." Can a draft go to the trash? Who may restore a note? Two
+LLMs reading the description disagreed on 15 such cases. Until someone decides them, the code
+follows its author's assumptions, and so do the author's tests. Writing tests first, as in TDD,
+changes their timing, not their source.
 
-It splits the work. You own the *oracle*: what the system must do, precisely enough for a
-program to check. Its core is a *spine*, one small state machine per feature, with exactly one
-rule for every state, event and combination of values. The builder owns only the code. A program decides whether
-the two agree, and your hooks and CI run it, so the builder can neither skip the check nor change
-what it checks against.
+Coverage counts executed lines, not decided cases. And after a refactoring, a test can still pass
+while no longer catching its bug.
+
+In an existing system, the docs, old issues and the code often disagree about the correct
+behavior.
+
+A coding agent makes all of this worse. It writes code and tests faster than any reviewer, and
+when a test fails, it may change the test instead of the code (ImpossibleBench).
+
+## How it works
+
+You own the *oracle*: a description of what the system must do, precise enough for a program to
+check. Its core is the *spine*, a small state machine for one feature, with exactly one rule for
+every state, event and combination of values. The code belongs to the *builder*, a person or a
+coding agent.
 
 ![How verifier-kit fits together. You write a chapter in prose; two readers, on different
 models, each turn it into a spine; spine diff turns their disagreements into questions, and your
@@ -28,16 +37,36 @@ answers make the ratified spine. The builder, an agent or a person, changes only
 ./verify, run by the git hook, CI and an agent's hook, checks the code against the spine through
 the adapter, runs the content checks, and plants bugs to check that the oracle notices.](docs/introduction/1-how-it-fits.svg)
 
-- **From prose to spine.** You describe the feature in prose. Two LLM readers, on different
-  models, each turn it into a spine, and wherever they disagree you get a question with a run
-  that shows it, before any code exists.
-- **Every case tried against the real code.** `spine conform` drives your code through a small
-  adapter and tries every case of the spine, from a shortest path to each state: the classic
-  method for testing state machines (Chow, 1978). A case it couldn't try is an error, not a pass.
-- **The checks are checked.** Content checks cover what a spine can't see, such as text and
-  totals, and planted bugs make sure the oracle notices when the code is wrong.
+You start with a few paragraphs of prose about the feature. Two different LLMs each turn the prose
+into a spine, and every disagreement comes back to you as a question, with a run that shows it.
+For the notes service, your answers would be like these: only published notes go to the trash,
+and only the owner restores or purges a note. `spine check` then confirms that every case has
+exactly one rule. All of this comes before the first line of code.
 
-[The introduction](docs/introduction.md) explains each part, in order.
+`spine conform` drives your code through a small adapter and tries every case of the spine,
+starting from a shortest path to each state. This is the classic method for testing state
+machines (Chow, 1978), with a written guarantee and known limits. A case it couldn't try counts as
+an error. Against models of a TLS server, an MQTT broker and a bank card, with planted faults, it
+caught every fault within its guarantee and raised no false alarm
+([benchmarks](docs/benchmarks.md)).
+
+Content checks cover what a state machine can't see, such as text and totals. `./verify --full`
+plants bugs in a copy of the code and fails if any of them goes unnoticed. Each check also cites
+the rule it depends on, and a change to that rule marks the check as stale.
+
+For an existing system, the guide starts with an audit. One LLM reads the docs, a second reads the
+history and the code if you opt in, and each conflict among them becomes a question for you, with
+your answer recorded in `decisions.md`.
+
+The oracle stays yours. A required CI check runs `./verify` on every pull request, and CODEOWNERS
+requires your approval for every change to the oracle. For a coding agent, deny rules keep its
+file tools out of the oracle, and a hook runs `./verify` whenever the agent stops, sending back
+any failure.
+
+The adapter speaks JSON lines, so the code can be in any language; the examples are in Python and
+Elixir. The checks make no network or model calls and give the same result every time. LLMs write
+nearly all of the oracle, and [the guide](docs/guide.md) lists the parts that stay with you.
+[The introduction](docs/introduction.md) explains each part in order.
 
 ## How it compares
 
@@ -53,29 +82,9 @@ fit better, or when clients race each other, which needs a model checker or para
 state-machine tests. [`docs/comparison.md`](docs/comparison.md) goes tool by tool, for readers
 who know them.
 
-## Why verifier-kit
-
-- **The builder can't grade its own work.** The oracle is yours, and deny rules, a Stop hook
-  and a required CI check keep the agent out of it. The agent never has to choose to check its
-  work: the hook does it.
-- **Every case is decided before the code exists.** `spine check` names any case no rule
-  decides, and two readings of your prose turn each ambiguity into a question.
-- **A guarantee you can read, not a coverage percentage.** Conform's bound is stated, and so is
-  what it can miss. Against models of a TLS server, an MQTT broker and a bank card, with faults
-  planted in them, it caught every fault its guarantee covers and raised no false alarm
-  ([benchmarks](docs/benchmarks.md)).
-- **It checks its own checks.** `./verify --full` plants bugs and fails if the oracle misses one,
-  and a check is reported stale when the rule it cites changes.
-- **Any language, any agent, any CI.** The code is reached through an adapter that speaks JSON
-  lines; the examples are in Python and Elixir. The checks make no network or model calls and
-  give the same output every time.
-- **An LLM does nearly all the writing.** [The guide](docs/guide.md) says which parts it drafts
-  and what stays with you.
-
 ## Quickstart
 
-See it catch a bug, in the notes example: a service where notes are drafted, published, trashed
-and restored. It needs Go 1.27, Bash, `git` and `python3`.
+See it catch a bug in the notes example. It needs Go 1.27, Bash, `git` and `python3`.
 
 ```sh
 git clone https://github.com/23min/verifier-kit && cd verifier-kit
