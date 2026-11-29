@@ -57,6 +57,10 @@ review. Every non-terminal state, event and combination of values is one case th
 and `./verify` tries, so keep them few. One lifecycle is one machine; the toolkit checks each
 machine alone (`docs/introduction.md`, "Limits").
 
+A spine decides each case by its state, event and values alone. If an event's result also depends
+on something else, such as an earlier event that no state records, the lifecycle needs a state or
+a variable for it, or a different definition of the event.
+
 - **An LLM** reads the code and proposes candidates (prompt [A](#a-finding-a-lifecycle)).
 - **You** choose one, and its name: the machine's folder name, such as `order`.
 
@@ -87,14 +91,16 @@ disagree. Start the chapter from an audit of them, in three sessions:
 2. **The history reader,** if you opt in, reads what happened: every commit that touches the
    lifecycle's files, the issues and pull requests they cite, and the code, which it may run,
    giving the command and what it printed. It writes `spec/<machine>/audit/history.md` in the
-   same shape, with each case's changes over time (prompt [B2](#b2-the-history-reader)). Opting
+   same shape, with each case's changes over time, and each case whose result depends on
+   something the lifecycle's names don't hold (prompt [B2](#b2-the-history-reader)). Opting
    in makes the audit longer and raises more questions; in exchange, drift and decisions never
    written down come to light.
 3. **The spec partner** lines the two up case by case and asks you about every conflict, every
-   case neither covers and every name that doesn't fit: how should the system behave, with each
-   source's answer as an option, picking none. It records each answer, dated, with its reason
-   and the sources it makes wrong, in `spec/<machine>/audit/decisions.md`, and then writes the
-   chapter with you (prompt [B3](#b3-the-spec-partner-after-an-audit)).
+   case neither covers, every name that doesn't fit and every result that depends on more than
+   the names: how should the system behave, with each source's answer as an option, picking
+   none. It records each answer, dated, with its reason and the sources it makes wrong, in
+   `spec/<machine>/audit/decisions.md`, and then writes the chapter with you (prompt
+   [B3](#b3-the-spec-partner-after-an-audit)).
 
 Both readers get the lifecycle's names from step 2, so that their tables line up, and neither
 sees the other's: one reader holding both would reconcile them quietly, and that call is yours
@@ -232,9 +238,12 @@ guarantees"):
   (prompt [F](#f-the-adapter)).
 - **You** check that it only translates, and review it like the spine: it is part of the oracle.
 
-**When existing code disagrees with the spine,** `./verify` reports each case where it does, and
-each is a task for the builder: the code doesn't do what you want. Until the first build fixes
-them all, `./verify` fails on your main branch. Write the checks first (step 9), then have the
+**When existing code disagrees with the spine,** `./verify` reports each case where it does. Most
+are tasks for the builder: the code doesn't do what you want. A divergence can also mean that the
+code's result depends on something no state records, such as an earlier event; then either the
+code is wrong or the spine lacks a state, and that decision is yours. A spine that lacks a state
+changes through its chapter (step 13). Until the first build fixes every disagreement,
+`./verify` fails on your main branch. Write the checks first (step 9), then have the
 builder fix the code (step 12), and only then add mutants (step 10) and turn on the gates
 (step 11): mutants can't run while the code fails the oracle, and a gate would block your own
 oracle changes.
@@ -381,8 +390,9 @@ The readers (step 4) use the examples' prompt instead.
 Read this codebase and list up to five lifecycles that verifier-kit could check: each a thing
 with a few named states, events that move it between them, and at most a few variables with
 small sets of values, such as a role. For each, give its states, events and variables, the case
-count (non-terminal states times events times value combinations), and where in the code it
-lives. Change nothing.
+count (non-terminal states times events times value combinations), where in the code it lives,
+and each event whose result depends on more than the state and variables, with what else it
+depends on. Change nothing.
 ```
 
 ### B. The spec partner
@@ -395,8 +405,10 @@ of the chapter uses only these names), 2. the process,
 3. What must hold, 4. Scenarios, 5. Assumptions, 6. Not covered, 7. What the lifecycle does not
 show. A section with nothing to say says "None." Ask me what you need. Where I haven't decided
 something, write it in the section it belongs to, marked "Open question:"; never fill a gap from
-what such systems usually do. You may read the code for its vocabulary, but the chapter says
-what should happen, and where the code seems to do otherwise, ask me.
+what such systems usually do. For each state and event, check whether the result can depend on
+anything the states and variables don't name, such as an earlier event, the time or another
+object; where it can, mark it "Open question:". You may read the code for its vocabulary, but
+the chapter says what should happen, and where the code seems to do otherwise, ask me.
 ```
 
 ### B1. The docs reader
@@ -433,7 +445,7 @@ Read what happened: every commit that touches the files where the lifecycle live
 since <tag or date> if I give one, the issues and pull requests those commits cite, and the code
 as it is now. You may run the code, in a REPL or through the project's tests, to see what it
 does. Don't read the docs, specs or ADRs as they stand. Write spec/<machine>/audit/history.md
-with five sections:
+with six sections:
 1. Claims: a table with one row per thing the history or the code shows about a case: the case
    (a state, an event, and the variables' values, or "any"), what happens (moves to a state,
    stays, or is refused, and what it sends), the source (a commit's hash and subject, an issue or
@@ -447,6 +459,9 @@ with five sections:
 4. Not covered: each state and event no claim covers.
 5. Names that don't fit: each state, event or value the history or the code uses that isn't in
    the list, and where.
+6. Results that depend on more: each case whose result depends on something the list doesn't
+   name, such as an earlier event, and what shows it: the commands you ran and what each
+   printed, or a commit.
 The code shows what was built, not what is right: report it as one source among the others.
 Change nothing else.
 ```
@@ -458,13 +473,16 @@ You are my spec partner for one lifecycle, <machine>. Below are spec/<machine>/a
 and, if there is one, spec/<machine>/audit/history.md: two readers' tables, of what this
 project's sources say should be true and of what happened. Neither reader saw the other's.
 Line them up case by case, and number the questions: each conflict either table reports, each
-case on which the two disagree, each case neither covers, and each name that doesn't fit. Ask me
+case on which the two disagree, each case neither covers, each name that doesn't fit, and each
+result history.md says depends on more than the names. Ask me
 one at a time. For each, give every source's answer with where it says so and its date, say what
 each answer would mean, and pick none; I may answer with something no source says. Record each
 answer, dated, with its reason and the sources it makes wrong, in
 spec/<machine>/audit/decisions.md. For each answer that makes a doc wrong, draft one item for my
 tracker, listing those docs and quoting the answer; when I have filed it, cite it there. Then
-help me write spec/<machine>/chapter.md from the tables and my answers, as prompt B says.
+help me write spec/<machine>/chapter.md from the tables and my answers, as prompt B says. For
+each state and event, check whether the result can depend on anything the states and variables
+don't name; where it can, mark it "Open question:".
 ```
 
 ### C. The questions
