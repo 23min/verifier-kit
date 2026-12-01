@@ -85,9 +85,9 @@ disagree. Start the chapter from an audit of them, in three sessions:
 
 1. **The docs reader** reads what says what should be true: the docs, specs, ADRs and recorded
    decisions, but not the code or its history. It writes `spec/<machine>/audit/docs.md`: each
-   claim a source makes about a case of the lifecycle, with where it says so and its date; the
-   conflicts among them; the cases none covers; and the names that don't fit the lifecycle's
-   (prompt [B1](#b1-the-docs-reader)).
+   claim a source makes about a case of the lifecycle, numbered, with where it says so and its
+   date; the conflicts among them; the cases none covers; and the names that don't fit the
+   lifecycle's (prompt [B1](#b1-the-docs-reader)).
 2. **The history reader,** if you opt in, reads what happened: every commit that touches the
    lifecycle's files, the issues and pull requests they cite, and the code, which it may run,
    giving the command and what it printed. It writes `spec/<machine>/audit/history.md` in the
@@ -98,18 +98,19 @@ disagree. Start the chapter from an audit of them, in three sessions:
 3. **The spec partner** lines the two up case by case and asks you about every conflict, every
    case neither covers, every name that doesn't fit and every result that depends on more than
    the names: how should the system behave, with each source's answer as an option, picking
-   none. It records each answer, dated, with its reason and the sources it makes wrong, in
-   `spec/<machine>/audit/decisions.md`, and then writes the chapter with you (prompt
-   [B3](#b3-the-spec-partner-after-an-audit)).
+   none. Last, it asks whether the claims no question settled stand. It records each answer in
+   `spec/<machine>/audit/decisions.md` (`docs/reference/records.md`, "The audit's decisions"),
+   and then writes the chapter with you (prompt [B3](#b3-the-spec-partner-after-an-audit)).
 
 Both readers get the lifecycle's names from step 2, so that their tables line up, and neither
 sees the other's: one reader holding both would reconcile them quietly, and that call is yours
 (principle 4). The code is one source among the others, what was built rather than what is
 right; where your answers differ from it, `./verify` shows each case once the adapter exists
 (step 8). For each answer that makes a doc wrong, the spec partner drafts one item for your
-tracker, such as an issue, listing those docs and quoting the answer; you file it, and
-`decisions.md` cites it. Correct those docs in changes of their own after the spine is
-ratified, so that its review stays about what you want.
+tracker, such as an issue, listing those docs and quoting the answer, unless an item already
+covers them; you file it, and `decisions.md` cites it. A doc you leave as it is, such as an
+accepted ADR or a dated draft, is recorded with why it stays. Correct the others in changes of
+their own after the spine is ratified, so that its review stays about what you want.
 
 - **Two LLMs** read, each in its own session, and the spec partner asks.
 - **You** choose whether to opt in, answer every question, possibly with something no source
@@ -133,9 +134,8 @@ Two models each turn the chapter into a spine without seeing the code or each ot
    `{spine_format}` with the spine format's text, from
    `https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/docs/reference/spine-format.md`.
 3. Give each reader only that, and save each reply, unedited, as `reading-a.yaml` and
-   `reading-b.yaml`, under a header naming the reader, its model, the date, and the
-   `git hash-object` of the chapter, the prompt and the format text it was given, as the
-   examples' readings do.
+   `reading-b.yaml`, under a header that names the reader and what it was given
+   (`docs/reference/records.md`, "A reading's header").
 
 A reader leaves a case it can't decide out, with an `# undecided:` comment.
 
@@ -168,7 +168,7 @@ Each one is a place where the chapter didn't say what you meant.
 - **You** answer every question, and write each answer back into the chapter, so that the
   chapter and the spine say the same thing. The readings needn't be made again: each keeps
   citing the chapter it was made from. Record the answers where the spine's header can cite
-  them: an issue, a commit message, or a file under `spec/<machine>/`.
+  them (`docs/reference/records.md`, "The answers").
 - **Why:** a silent case is a decision about your intent. A model's suggestion there would be its
   guess at what such systems usually do, accepted under your name (principle 4).
 
@@ -176,8 +176,8 @@ Each one is a place where the chapter didn't say what you meant.
 
 `spec/<machine>/spine.yaml` is a reading with your answers in it. `spine check` must pass: one
 rule for every non-terminal state, event and combination of values, and no state unreachable.
-Its header says which lifecycle it is, that it was built from `readings/` and your answers,
-where those are, and "Ratified by the reviewed merge of this file." The format is in
+Its header says which lifecycle it is, where your answers are, and that the reviewed merge
+ratifies it (`docs/reference/records.md`, "The spine's header"). The format is in
 `docs/reference/spine-format.md`.
 
 - **An LLM** writes it from the answers, gets `spine check` to pass, and shows you `spine diff`
@@ -381,6 +381,8 @@ installed (`.verifier-kit/VERSION` names it), for example:
   `https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/docs/reference/tool-contract.md`
 - the drawing layout, in releases from v0.2.0, the first that has `spine draw`:
   `https://raw.githubusercontent.com/23min/verifier-kit/v0.2.0/docs/reference/drawing-layout.md`
+- the records' definitions, in releases after v0.3.3:
+  `https://raw.githubusercontent.com/23min/verifier-kit/<release>/docs/reference/records.md`
 
 The readers (step 4) use the examples' prompt instead.
 
@@ -421,10 +423,11 @@ should do. Its names, from step 2:
 
 Read the project's docs, specs, ADRs and recorded decisions: <where they are>. Don't read the
 code, its tests or the git history. Write spec/<machine>/audit/docs.md with four sections:
-1. Claims: a table with one row per claim a source makes about the lifecycle: the case (a state,
-   an event, and the variables' values, or "any"), what the source says happens (moves to a
-   state, stays, or is refused, and what it sends, if it says), the source and where in it (a
-   file and section, or an ADR's number), its date if it has one, and the sentence quoted.
+1. Claims: a table with one row per claim a source makes about the lifecycle: its id (C1, C2 and
+   so on), the case (a state, an event, and the variables' values, or "any"), what the source
+   says happens (moves to a state, stays, or is refused, and what it sends, if it says), the
+   source and where in it (a file and section, or an ADR's number), its date if it has one, and
+   the sentence quoted.
 2. Conflicts: each case on which two claims disagree, with both rows. Don't say which is right.
 3. Not covered: each state and event no claim covers.
 4. Names that don't fit: each state, event or value a source uses that isn't in the list, and
@@ -446,11 +449,11 @@ since <tag or date> if I give one, the issues and pull requests those commits ci
 as it is now. You may run the code, in a REPL or through the project's tests, to see what it
 does. Don't read the docs, specs or ADRs as they stand. Write spec/<machine>/audit/history.md
 with six sections:
-1. Claims: a table with one row per thing the history or the code shows about a case: the case
-   (a state, an event, and the variables' values, or "any"), what happens (moves to a state,
-   stays, or is refused, and what it sends), the source (a commit's hash and subject, an issue or
-   pull request's number, the code's file and function, or the command you ran and what it
-   printed), its date, and the line quoted.
+1. Claims: a table with one row per thing the history or the code shows about a case: its id
+   (H1, H2 and so on), the case (a state, an event, and the variables' values, or "any"), what
+   happens (moves to a state, stays, or is refused, and what it sends), the source (a commit's
+   hash and subject, an issue or pull request's number, the code's file and function, or the
+   command you ran and what it printed), its date, and the line quoted.
 2. Changes: each case whose behavior changed over time, oldest first, with each change's commit.
    A change that was later undone is its own entry.
 3. Conflicts: each case on which two claims disagree and neither is a later change to the other,
@@ -474,15 +477,16 @@ and, if there is one, spec/<machine>/audit/history.md: two readers' tables, of w
 project's sources say should be true and of what happened. Neither reader saw the other's.
 Line them up case by case, and number the questions: each conflict either table reports, each
 case on which the two disagree, each case neither covers, each name that doesn't fit, and each
-result history.md says depends on more than the names. Ask me
-one at a time. For each, give every source's answer with where it says so and its date, say what
-each answer would mean, and pick none; I may answer with something no source says. Record each
-answer, dated, with its reason and the sources it makes wrong, in
-spec/<machine>/audit/decisions.md. For each answer that makes a doc wrong, draft one item for my
-tracker, listing those docs and quoting the answer; when I have filed it, cite it there. Then
-help me write spec/<machine>/chapter.md from the tables and my answers, as prompt B says. For
-each state and event, check whether the result can depend on anything the states and variables
-don't name; where it can, mark it "Open question:".
+result history.md says depends on more than the names. The last question asks whether the
+claims no other question settles stand, and lists them. Ask me one at a time. For each, give
+every source's answer with where it says so and its date, say what each answer would mean, and
+pick none; I may answer with something no source says. Record each answer in
+spec/<machine>/audit/decisions.md, as the records' definitions say for the audit's decisions.
+For each answer that makes a doc wrong, draft one item for my tracker, listing those docs and
+quoting the answer, unless an item already covers them or I say the doc stays; when I have
+filed it, cite it there. Then help me write spec/<machine>/chapter.md from the tables and my
+answers, as prompt B says. For each state and event, check whether the result can depend on
+anything the states and variables don't name; where it can, mark it "Open question:".
 ```
 
 ### C. The questions
@@ -501,14 +505,13 @@ for me.
 
 ```text
 Write spec/<machine>/spine.yaml from spec/<machine>/readings/reading-a.yaml and my answers below,
-one per question. Change only the cases my answers decide. Head it with the lifecycle it is,
-that it was built from readings/ and my answers, where the answers are recorded, and "Ratified
-by the reviewed merge of this file." Run .verifier-kit/bin/spine check on it until it reports no
-errors, then show me .verifier-kit/bin/spine diff of the spine against each reading. Then write
-or update spec/<machine>/drawing.yaml, where each state sits in the drawing (the drawing layout
-format), and run .verifier-kit/bin/spine draw spec/<machine>/spine.yaml
-spec/<machine>/drawing.yaml > spec/<machine>/drawing.svg, moving states and labels until it gives
-no warnings. Don't read the code.
+one per question. Change only the cases my answers decide. Head it as the records' definitions
+say for the spine's header; my answers are recorded in <where>. Run .verifier-kit/bin/spine
+check on it until it reports no errors, then show me .verifier-kit/bin/spine diff of the spine
+against each reading. Then write or update spec/<machine>/drawing.yaml, where each state sits in
+the drawing (the drawing layout format), and run .verifier-kit/bin/spine draw
+spec/<machine>/spine.yaml spec/<machine>/drawing.yaml > spec/<machine>/drawing.svg, moving
+states and labels until it gives no warnings. Don't read the code.
 ```
 
 ### E. Behaviors

@@ -38,10 +38,11 @@ var chapterSections = []string{
 }
 
 var (
+	// readingHeader and spineHeader are the headers docs/reference/records.md defines.
 	readingHeader = regexp.MustCompile(`^Reading ([AB]) of the .+ chapter, by ([^,]+), \d{4}-\d{2}-\d{2}\. Made from \(git hash-object\): ` +
-		`chapter\.md [0-9a-f]{40}, readings/prompt\.md [0-9a-f]{40}, docs/reference/spine-format\.md [0-9a-f]{40}\. `)
-	spineHeader = regexp.MustCompile(`^The lifecycle of .+ \(chapter\.md, section 2\)\. Built on \d{4}-\d{2}-\d{2} from readings/ ` +
-		`and the owner's answers in #\d+: .+ Ratified by the reviewed merge of this file\.$`)
+		`chapter\.md [0-9a-f]{40}, readings/prompt\.md [0-9a-f]{40}, docs/reference/spine-format\.md [0-9a-f]{40}\.( |$)`)
+	spineHeader = regexp.MustCompile(`^The lifecycle of .+ [Ff]rom readings/ and the owner's answers in ` +
+		`(#\d+|https?://\S+|[0-9a-f]{7,40}\b|spec/\S+).* Ratified by the reviewed merge of this file\.$`)
 	// spineOutputs is a spine's declared outputs, as a flow list: outputs: [a, b].
 	spineOutputs = regexp.MustCompile(`(?m)^outputs:\s*\[([^\]]*)\]\s*$`)
 	// rule1 is the prompt's first rule, which names the machine and its variables.
@@ -111,8 +112,8 @@ func checkChapter(t *testing.T, path string) {
 	}
 }
 
-// checkReadings: the prompt and two readings, each headed with its model, date and inputs, by
-// two different models.
+// checkReadings: the prompt and two readings, each under the header docs/reference/records.md
+// defines, by two different models.
 func checkReadings(t *testing.T, dir string) {
 	t.Helper()
 	if got := names(t, dir); !reflect.DeepEqual(got, []string{"prompt.md", "reading-a.yaml", "reading-b.yaml"}) {
@@ -123,7 +124,7 @@ func checkReadings(t *testing.T, dir string) {
 	for _, f := range []string{"reading-a.yaml", "reading-b.yaml"} {
 		m := readingHeader.FindStringSubmatch(comment(t, filepath.Join(dir, f)))
 		if m == nil || "reading-"+strings.ToLower(m[1])+".yaml" != f {
-			t.Errorf("%s doesn't start with its reader, model, date and inputs, as the other readings do", filepath.Join(dir, f))
+			t.Errorf("%s doesn't start with the header docs/reference/records.md defines, or its reader isn't the file's", filepath.Join(dir, f))
 			continue
 		}
 		models[f] = m[2]
@@ -133,11 +134,11 @@ func checkReadings(t *testing.T, dir string) {
 	}
 }
 
-// checkSpine: the header says where the spine came from, and there are no worked examples.
+// checkSpine: the header docs/reference/records.md defines, and no worked examples.
 func checkSpine(t *testing.T, path string) {
 	t.Helper()
 	if !spineHeader.MatchString(comment(t, path)) {
-		t.Errorf("%s doesn't start with the lifecycle it is, and when and from what it was built, as the other spines do", path)
+		t.Errorf("%s doesn't start with the header docs/reference/records.md defines", path)
 	}
 	if regexp.MustCompile(`(?m)^examples:`).MatchString(read(t, path)) {
 		t.Errorf("%s has worked examples; sample runs go in behaviors/", path)
