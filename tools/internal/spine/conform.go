@@ -209,8 +209,8 @@ type search struct {
 	waiting    string   // the reply next answers: "new", "start", "apply" or "observe"; none at the end
 
 	exercised, reported map[string]bool
+	blocked             map[string]string // each sequence a divergence ended, by seqKey, and where
 	runs                int
-	wrongStart          string
 	failed              bool // the adapter failed, so the shell kills it rather than closing it
 	out                 Findings
 }
@@ -221,7 +221,8 @@ type search struct {
 // initial (#93). command names the adapter in its findings.
 func newSearch(s *Spec, command string, margin int) *search {
 	c := &search{s: s, command: command, margin: margin,
-		byLength: map[int][]*run{}, queued: map[string]bool{}, exercised: map[string]bool{}, reported: map[string]bool{}}
+		byLength: map[int][]*run{}, queued: map[string]bool{}, exercised: map[string]bool{}, reported: map[string]bool{},
+		blocked: map[string]string{}}
 	c.steps = stepsOf(s.Events, s.assignments())
 	c.paths = s.shortestPaths(c.steps)
 	for _, p := range c.paths {
@@ -239,16 +240,21 @@ func newSearch(s *Spec, command string, margin int) *search {
 // queue adds a run, unless the same sequence is queued: a state's start, queued first, that
 // extends another state's run.
 func (c *search) queue(seq []parsedStep, extra int) {
-	keys := make([]string, len(seq))
-	for i, st := range seq {
-		keys[i] = st.key()
-	}
-	key := strings.Join(keys, " ")
+	key := seqKey(seq)
 	if c.queued[key] {
 		return
 	}
 	c.queued[key] = true
 	c.byLength[len(seq)] = append(c.byLength[len(seq)], &run{seq, extra})
+}
+
+// seqKey identifies a sequence of steps.
+func seqKey(seq []parsedStep) string {
+	keys := make([]string, len(seq))
+	for i, st := range seq {
+		keys[i] = st.key()
+	}
+	return strings.Join(keys, " ")
 }
 
 // first is the first request; there is always one, if only the empty sequence's.
@@ -268,7 +274,7 @@ func (c *search) next(r reply) string {
 			return c.fail(callAdapter("observe", nil, err))
 		}
 		if observed != c.state {
-			c.diverged("start", "start", fmt.Sprintf("spine starts in %s, code starts in %s", c.state, observed))
+			c.diverged(nil, "start", "start", fmt.Sprintf("spine starts in %s, code starts in %s", c.state, observed))
 			return c.nextRun()
 		}
 		return c.nextStep()
@@ -310,7 +316,7 @@ func (c *search) next(r reply) string {
 		}
 		if differs {
 			st := seq[c.at]
-			c.diverged(stepKey(c.state, st), caseWhere(c.state, st), fmt.Sprintf("after %s: spine expects %s in %s, code gave %s in %s",
+			c.diverged(seq, stepKey(c.state, st), caseWhere(c.state, st), fmt.Sprintf("after %s: spine expects %s in %s, code gave %s in %s",
 				stepsText(seq), wantResult, wantState, gotResult, got))
 			return c.nextRun()
 		}
@@ -358,11 +364,7 @@ func (c *search) nextRun() string {
 			}
 			cases++
 			if !c.exercised[stepKey(p.state, st)] {
-				why := "not tried: the code diverged on the way to " + p.state
-				if c.wrongStart != "" {
-					why = c.wrongStart
-				}
-				c.out.Add("untried-case", caseWhere(p.state, st), why)
+				c.out.Add("untried-case", caseWhere(p.state, st), c.untried(p))
 			}
 		}
 	}
@@ -403,15 +405,31 @@ func (c *search) ended() string {
 	return c.nextRun()
 }
 
-// diverged reports where code and spine first disagree, once for each case.
-func (c *search) diverged(key, where, message string) {
+// diverged reports where code and spine first disagree, once for each case, and notes the
+// sequence the divergence ended, seq, which blocks every case past it.
+func (c *search) diverged(seq []parsedStep, key, where, message string) {
 	if !c.reported[key] {
 		c.reported[key] = true
 		c.out.Add("diverges", where, message)
 	}
-	if key == "start" {
-		c.wrongStart = "not tried: the code doesn't start in " + c.s.Initial
+	c.blocked[seqKey(seq)] = where
+}
+
+// untried says why the cases of p's state went untried: the first divergence on p's path, which
+// ended every run that would have tried them. A case is untried only past one, since each run
+// that starts with the path and doesn't diverge on it goes on to try its case.
+func (c *search) untried(p statePath) string {
+	for i := range len(p.steps) + 1 {
+		where, ok := c.blocked[seqKey(p.steps[:i])]
+		switch {
+		case !ok:
+		case where == "start":
+			return "not tried: the code doesn't start in " + c.s.Initial
+		default:
+			return "not tried: the code diverged on the way to " + p.state + ", at " + where
+		}
 	}
+	panic("spine: an untried case with no divergence on its state's path")
 }
 
 // fail reports the adapter's failure, past which nothing compares, and ends the search.

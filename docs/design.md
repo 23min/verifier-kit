@@ -170,9 +170,9 @@ variable values: it reaches each state by the first shortest path to it, then ru
 of up to K+1 further steps, K being the margin, 1 unless `--margin` says otherwise
 (`docs/adr/0008-conform-margin.md`). When the spine declares outputs, each step is compared by
 what it sent as well as by its answer and the state it left. A case it couldn't try, because the
-code diverged on the way there, is an `untried-case` error. That catches every implementation
-with up to K states the spine doesn't have (Vasilevskii 1973, Chow 1978, Lee and Yannakakis
-1996), given what the method assumes:
+code diverged on the way there, is an `untried-case` error, which names that divergence. That
+catches every implementation with up to K states the spine doesn't have (Vasilevskii 1973, Chow
+1978, Lee and Yannakakis 1996), given what the method assumes:
 
 - **`new()` starts afresh,** so that each sequence begins in the spine's initial state with no
   trace of the last one.
