@@ -397,8 +397,8 @@ installed (`.verifier-kit/VERSION` names it), for example:
   `https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/docs/reference/tool-contract.md`
 - the drawing layout, in releases from v0.2.0, the first that has `spine draw`:
   `https://raw.githubusercontent.com/23min/verifier-kit/v0.2.0/docs/reference/drawing-layout.md`
-- the records' definitions, in releases after v0.3.3:
-  `https://raw.githubusercontent.com/23min/verifier-kit/<release>/docs/reference/records.md`
+- the records' definitions, in releases from v0.4.0, the first that has them:
+  `https://raw.githubusercontent.com/23min/verifier-kit/v0.4.0/docs/reference/records.md`
 
 The readers (step 4) use the examples' prompt instead.
 
