@@ -116,7 +116,7 @@ is a usage error: one line on stderr, naming the command and what is wrong, and 
 | `refused` | error | `trace` | the behavior is refused |
 | `spine-unsound` | error | `trace` | the spine fails `check` |
 | `diverges` | error | `conform` | code and spine disagree; the message carries the sequence, and, when the spine declares outputs, what each side sent, as `ok / send_mail` |
-| `untried-case` | error | `conform` | a case no run tried, because the code diverged on the way to its state |
+| `untried-case` | error | `conform` | a case no run tried, because the code diverged on the way to its state; the message names that divergence, as `not tried: the code diverged on the way to shipped, at packed/ship`, or says the code doesn't start in the initial state |
 | `coverage` | info | `conform` | sequences run, the margin, and cases exercised |
 | `adapter-failed` | error | `conform` | the adapter command can't be started, exits before replying, breaks the protocol, replies `{"error": ...}` to `new` or `observe`, or replies to `apply` without the outputs the spine declares; the shim does when a Python adapter's `new()` or `observe()` raised, and exits before replying when the file can't be imported or lacks a function, or `outputs()` raised. `conform` stops there |
 | `layout-overlap` | warning | `draw` | a label overlaps a label, a state or an edge; an edge runs through a state; a state overlaps another; or a table entry is wider than its column even with its state alone in a block |

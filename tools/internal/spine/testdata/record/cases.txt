@@ -1395,25 +1395,25 @@ exit 1
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/open role=owner",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/open role=guest",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/remove role=owner",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/remove role=guest",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "coverage",
@@ -1426,7 +1426,7 @@ exit 1
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine conform" tests="8" failures="8"><testcase classname="spine conform" name="diverges closed/open role=owner"><failure message="after open(role=owner): spine expects ok in open, code gave ok  in closed">after open(role=owner): spine expects ok in open, code gave ok  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/open role=guest"><failure message="after open(role=guest): spine expects rejected in closed, code gave OK in closed">after open(role=guest): spine expects rejected in closed, code gave OK in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=owner"><failure message="after remove(role=owner): spine expects ok in gone, code gave  in closed">after remove(role=owner): spine expects ok in gone, code gave  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=guest"><failure message="after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed">after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=owner"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=guest"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=owner"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=guest"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase></testsuite>
+| <testsuite name="spine conform" tests="8" failures="8"><testcase classname="spine conform" name="diverges closed/open role=owner"><failure message="after open(role=owner): spine expects ok in open, code gave ok  in closed">after open(role=owner): spine expects ok in open, code gave ok  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/open role=guest"><failure message="after open(role=guest): spine expects rejected in closed, code gave OK in closed">after open(role=guest): spine expects rejected in closed, code gave OK in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=owner"><failure message="after remove(role=owner): spine expects ok in gone, code gave  in closed">after remove(role=owner): spine expects ok in gone, code gave  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=guest"><failure message="after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed">after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=owner"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=guest"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=owner"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=guest"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine conform --format json --junit REPORT seeds/spine.yaml --adapter-cmd "python3 ../../../adapter_shim.py adapters/door_values.py" --margin 2
 exit 1
 --- stdout
@@ -1462,25 +1462,25 @@ exit 1
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/open role=owner",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/open role=guest",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/remove role=owner",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/remove role=guest",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "coverage",
@@ -1493,7 +1493,7 @@ exit 1
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine conform" tests="8" failures="8"><testcase classname="spine conform" name="diverges closed/open role=owner"><failure message="after open(role=owner): spine expects ok in open, code gave ok  in closed">after open(role=owner): spine expects ok in open, code gave ok  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/open role=guest"><failure message="after open(role=guest): spine expects rejected in closed, code gave OK in closed">after open(role=guest): spine expects rejected in closed, code gave OK in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=owner"><failure message="after remove(role=owner): spine expects ok in gone, code gave  in closed">after remove(role=owner): spine expects ok in gone, code gave  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=guest"><failure message="after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed">after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=owner"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=guest"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=owner"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=guest"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase></testsuite>
+| <testsuite name="spine conform" tests="8" failures="8"><testcase classname="spine conform" name="diverges closed/open role=owner"><failure message="after open(role=owner): spine expects ok in open, code gave ok  in closed">after open(role=owner): spine expects ok in open, code gave ok  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/open role=guest"><failure message="after open(role=guest): spine expects rejected in closed, code gave OK in closed">after open(role=guest): spine expects rejected in closed, code gave OK in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=owner"><failure message="after remove(role=owner): spine expects ok in gone, code gave  in closed">after remove(role=owner): spine expects ok in gone, code gave  in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=guest"><failure message="after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed">after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=owner"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=guest"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=owner"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=guest"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine conform --format json --junit REPORT seeds/spine.yaml --adapter-cmd "python3 ../../../adapter_shim.py adapters/missing.py"
 exit 1
 --- stdout
@@ -1814,25 +1814,25 @@ exit 1
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/open role=owner",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/open role=guest",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/remove role=owner",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "open/remove role=guest",
-|       "message": "not tried: the code diverged on the way to open"
+|       "message": "not tried: the code diverged on the way to open, at closed/open role=owner"
 |     },
 |     {
 |       "code": "coverage",
@@ -1845,7 +1845,7 @@ exit 1
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine conform" tests="8" failures="8"><testcase classname="spine conform" name="diverges closed/open role=owner"><failure message="after open(role=owner): spine expects ok in open, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;open&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;owner&quot;}}) in open">after open(role=owner): spine expects ok in open, code gave crashed ({"op": "apply", "event": "open", "env": {"role": "owner"}}) in open</failure></testcase><testcase classname="spine conform" name="diverges closed/open role=guest"><failure message="after open(role=guest): spine expects rejected in closed, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;open&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;guest&quot;}}) in closed">after open(role=guest): spine expects rejected in closed, code gave crashed ({"op": "apply", "event": "open", "env": {"role": "guest"}}) in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=owner"><failure message="after remove(role=owner): spine expects ok in gone, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;remove&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;owner&quot;}}) in gone">after remove(role=owner): spine expects ok in gone, code gave crashed ({"op": "apply", "event": "remove", "env": {"role": "owner"}}) in gone</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=guest"><failure message="after remove(role=guest): spine expects ok in gone, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;remove&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;guest&quot;}}) in gone">after remove(role=guest): spine expects ok in gone, code gave crashed ({"op": "apply", "event": "remove", "env": {"role": "guest"}}) in gone</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=owner"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=guest"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=owner"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=guest"><failure message="not tried: the code diverged on the way to open">not tried: the code diverged on the way to open</failure></testcase></testsuite>
+| <testsuite name="spine conform" tests="8" failures="8"><testcase classname="spine conform" name="diverges closed/open role=owner"><failure message="after open(role=owner): spine expects ok in open, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;open&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;owner&quot;}}) in open">after open(role=owner): spine expects ok in open, code gave crashed ({"op": "apply", "event": "open", "env": {"role": "owner"}}) in open</failure></testcase><testcase classname="spine conform" name="diverges closed/open role=guest"><failure message="after open(role=guest): spine expects rejected in closed, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;open&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;guest&quot;}}) in closed">after open(role=guest): spine expects rejected in closed, code gave crashed ({"op": "apply", "event": "open", "env": {"role": "guest"}}) in closed</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=owner"><failure message="after remove(role=owner): spine expects ok in gone, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;remove&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;owner&quot;}}) in gone">after remove(role=owner): spine expects ok in gone, code gave crashed ({"op": "apply", "event": "remove", "env": {"role": "owner"}}) in gone</failure></testcase><testcase classname="spine conform" name="diverges closed/remove role=guest"><failure message="after remove(role=guest): spine expects ok in gone, code gave crashed ({&quot;op&quot;: &quot;apply&quot;, &quot;event&quot;: &quot;remove&quot;, &quot;env&quot;: {&quot;role&quot;: &quot;guest&quot;}}) in gone">after remove(role=guest): spine expects ok in gone, code gave crashed ({"op": "apply", "event": "remove", "env": {"role": "guest"}}) in gone</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=owner"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/open role=guest"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=owner"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase><testcase classname="spine conform" name="untried-case open/remove role=guest"><failure message="not tried: the code diverged on the way to open, at closed/open role=owner">not tried: the code diverged on the way to open, at closed/open role=owner</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine conform --format json --junit REPORT seeds/spine.yaml --adapter-cmd "python3 adapters/protocol.py empty"
 exit 1
 --- stdout
@@ -3117,61 +3117,61 @@ exit 1
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "shipped/pay",
-|       "message": "not tried: the code diverged on the way to shipped"
+|       "message": "not tried: the code diverged on the way to shipped, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "shipped/pack",
-|       "message": "not tried: the code diverged on the way to shipped"
+|       "message": "not tried: the code diverged on the way to shipped, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "shipped/ship",
-|       "message": "not tried: the code diverged on the way to shipped"
+|       "message": "not tried: the code diverged on the way to shipped, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "shipped/deliver",
-|       "message": "not tried: the code diverged on the way to shipped"
+|       "message": "not tried: the code diverged on the way to shipped, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "shipped/return_item",
-|       "message": "not tried: the code diverged on the way to shipped"
+|       "message": "not tried: the code diverged on the way to shipped, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "delivered/pay",
-|       "message": "not tried: the code diverged on the way to delivered"
+|       "message": "not tried: the code diverged on the way to delivered, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "delivered/pack",
-|       "message": "not tried: the code diverged on the way to delivered"
+|       "message": "not tried: the code diverged on the way to delivered, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "delivered/ship",
-|       "message": "not tried: the code diverged on the way to delivered"
+|       "message": "not tried: the code diverged on the way to delivered, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "delivered/deliver",
-|       "message": "not tried: the code diverged on the way to delivered"
+|       "message": "not tried: the code diverged on the way to delivered, at packed/ship"
 |     },
 |     {
 |       "code": "untried-case",
 |       "severity": "error",
 |       "where": "delivered/return_item",
-|       "message": "not tried: the code diverged on the way to delivered"
+|       "message": "not tried: the code diverged on the way to delivered, at packed/ship"
 |     },
 |     {
 |       "code": "coverage",
@@ -3184,7 +3184,7 @@ exit 1
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine conform" tests="11" failures="11"><testcase classname="spine conform" name="diverges packed/ship"><failure message="after pay() -&gt; pack() -&gt; ship(): spine expects ok in shipped, code gave rejected in packed">after pay() -&gt; pack() -&gt; ship(): spine expects ok in shipped, code gave rejected in packed</failure></testcase><testcase classname="spine conform" name="untried-case shipped/pay"><failure message="not tried: the code diverged on the way to shipped">not tried: the code diverged on the way to shipped</failure></testcase><testcase classname="spine conform" name="untried-case shipped/pack"><failure message="not tried: the code diverged on the way to shipped">not tried: the code diverged on the way to shipped</failure></testcase><testcase classname="spine conform" name="untried-case shipped/ship"><failure message="not tried: the code diverged on the way to shipped">not tried: the code diverged on the way to shipped</failure></testcase><testcase classname="spine conform" name="untried-case shipped/deliver"><failure message="not tried: the code diverged on the way to shipped">not tried: the code diverged on the way to shipped</failure></testcase><testcase classname="spine conform" name="untried-case shipped/return_item"><failure message="not tried: the code diverged on the way to shipped">not tried: the code diverged on the way to shipped</failure></testcase><testcase classname="spine conform" name="untried-case delivered/pay"><failure message="not tried: the code diverged on the way to delivered">not tried: the code diverged on the way to delivered</failure></testcase><testcase classname="spine conform" name="untried-case delivered/pack"><failure message="not tried: the code diverged on the way to delivered">not tried: the code diverged on the way to delivered</failure></testcase><testcase classname="spine conform" name="untried-case delivered/ship"><failure message="not tried: the code diverged on the way to delivered">not tried: the code diverged on the way to delivered</failure></testcase><testcase classname="spine conform" name="untried-case delivered/deliver"><failure message="not tried: the code diverged on the way to delivered">not tried: the code diverged on the way to delivered</failure></testcase><testcase classname="spine conform" name="untried-case delivered/return_item"><failure message="not tried: the code diverged on the way to delivered">not tried: the code diverged on the way to delivered</failure></testcase></testsuite>
+| <testsuite name="spine conform" tests="11" failures="11"><testcase classname="spine conform" name="diverges packed/ship"><failure message="after pay() -&gt; pack() -&gt; ship(): spine expects ok in shipped, code gave rejected in packed">after pay() -&gt; pack() -&gt; ship(): spine expects ok in shipped, code gave rejected in packed</failure></testcase><testcase classname="spine conform" name="untried-case shipped/pay"><failure message="not tried: the code diverged on the way to shipped, at packed/ship">not tried: the code diverged on the way to shipped, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case shipped/pack"><failure message="not tried: the code diverged on the way to shipped, at packed/ship">not tried: the code diverged on the way to shipped, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case shipped/ship"><failure message="not tried: the code diverged on the way to shipped, at packed/ship">not tried: the code diverged on the way to shipped, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case shipped/deliver"><failure message="not tried: the code diverged on the way to shipped, at packed/ship">not tried: the code diverged on the way to shipped, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case shipped/return_item"><failure message="not tried: the code diverged on the way to shipped, at packed/ship">not tried: the code diverged on the way to shipped, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case delivered/pay"><failure message="not tried: the code diverged on the way to delivered, at packed/ship">not tried: the code diverged on the way to delivered, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case delivered/pack"><failure message="not tried: the code diverged on the way to delivered, at packed/ship">not tried: the code diverged on the way to delivered, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case delivered/ship"><failure message="not tried: the code diverged on the way to delivered, at packed/ship">not tried: the code diverged on the way to delivered, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case delivered/deliver"><failure message="not tried: the code diverged on the way to delivered, at packed/ship">not tried: the code diverged on the way to delivered, at packed/ship</failure></testcase><testcase classname="spine conform" name="untried-case delivered/return_item"><failure message="not tried: the code diverged on the way to delivered, at packed/ship">not tried: the code diverged on the way to delivered, at packed/ship</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine conform --format json --junit REPORT spines/terminal-start.yaml --adapter-cmd "python3 ../../../adapter_shim.py adapters/door_start.py"
 exit 1
 --- stdout
@@ -3521,10 +3521,10 @@ exit 1
 | error   diverges           closed/open role=guest: after open(role=guest): spine expects rejected in closed, code gave OK in closed
 | error   diverges           closed/remove role=owner: after remove(role=owner): spine expects ok in gone, code gave  in closed
 | error   diverges           closed/remove role=guest: after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed
-| error   untried-case       open/open role=owner: not tried: the code diverged on the way to open
-| error   untried-case       open/open role=guest: not tried: the code diverged on the way to open
-| error   untried-case       open/remove role=owner: not tried: the code diverged on the way to open
-| error   untried-case       open/remove role=guest: not tried: the code diverged on the way to open
+| error   untried-case       open/open role=owner: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/open role=guest: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/remove role=owner: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/remove role=guest: not tried: the code diverged on the way to open, at closed/open role=owner
 | info    coverage           8 sequences, margin 1: 4 of 8 state/event/variable cases exercised
 | -- 8 errors, 9 findings
 |
@@ -3535,10 +3535,10 @@ exit 1
 | error   diverges           closed/open role=guest: after open(role=guest): spine expects rejected in closed, code gave OK in closed
 | error   diverges           closed/remove role=owner: after remove(role=owner): spine expects ok in gone, code gave  in closed
 | error   diverges           closed/remove role=guest: after remove(role=guest): spine expects ok in gone, code gave crashed (no) in closed
-| error   untried-case       open/open role=owner: not tried: the code diverged on the way to open
-| error   untried-case       open/open role=guest: not tried: the code diverged on the way to open
-| error   untried-case       open/remove role=owner: not tried: the code diverged on the way to open
-| error   untried-case       open/remove role=guest: not tried: the code diverged on the way to open
+| error   untried-case       open/open role=owner: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/open role=guest: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/remove role=owner: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/remove role=guest: not tried: the code diverged on the way to open, at closed/open role=owner
 | info    coverage           8 sequences, margin 2: 4 of 8 state/event/variable cases exercised
 | -- 8 errors, 9 findings
 |
@@ -3639,10 +3639,10 @@ exit 1
 | error   diverges           closed/open role=guest: after open(role=guest): spine expects rejected in closed, code gave crashed ({"op": "apply", "event": "open", "env": {"role": "guest"}}) in closed
 | error   diverges           closed/remove role=owner: after remove(role=owner): spine expects ok in gone, code gave crashed ({"op": "apply", "event": "remove", "env": {"role": "owner"}}) in gone
 | error   diverges           closed/remove role=guest: after remove(role=guest): spine expects ok in gone, code gave crashed ({"op": "apply", "event": "remove", "env": {"role": "guest"}}) in gone
-| error   untried-case       open/open role=owner: not tried: the code diverged on the way to open
-| error   untried-case       open/open role=guest: not tried: the code diverged on the way to open
-| error   untried-case       open/remove role=owner: not tried: the code diverged on the way to open
-| error   untried-case       open/remove role=guest: not tried: the code diverged on the way to open
+| error   untried-case       open/open role=owner: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/open role=guest: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/remove role=owner: not tried: the code diverged on the way to open, at closed/open role=owner
+| error   untried-case       open/remove role=guest: not tried: the code diverged on the way to open, at closed/open role=owner
 | info    coverage           8 sequences, margin 1: 4 of 8 state/event/variable cases exercised
 | -- 8 errors, 9 findings
 |
@@ -4027,16 +4027,16 @@ exit 1
 exit 1
 --- stdout
 | error   diverges           packed/ship: after pay() -> pack() -> ship(): spine expects ok in shipped, code gave rejected in packed
-| error   untried-case       shipped/pay: not tried: the code diverged on the way to shipped
-| error   untried-case       shipped/pack: not tried: the code diverged on the way to shipped
-| error   untried-case       shipped/ship: not tried: the code diverged on the way to shipped
-| error   untried-case       shipped/deliver: not tried: the code diverged on the way to shipped
-| error   untried-case       shipped/return_item: not tried: the code diverged on the way to shipped
-| error   untried-case       delivered/pay: not tried: the code diverged on the way to delivered
-| error   untried-case       delivered/pack: not tried: the code diverged on the way to delivered
-| error   untried-case       delivered/ship: not tried: the code diverged on the way to delivered
-| error   untried-case       delivered/deliver: not tried: the code diverged on the way to delivered
-| error   untried-case       delivered/return_item: not tried: the code diverged on the way to delivered
+| error   untried-case       shipped/pay: not tried: the code diverged on the way to shipped, at packed/ship
+| error   untried-case       shipped/pack: not tried: the code diverged on the way to shipped, at packed/ship
+| error   untried-case       shipped/ship: not tried: the code diverged on the way to shipped, at packed/ship
+| error   untried-case       shipped/deliver: not tried: the code diverged on the way to shipped, at packed/ship
+| error   untried-case       shipped/return_item: not tried: the code diverged on the way to shipped, at packed/ship
+| error   untried-case       delivered/pay: not tried: the code diverged on the way to delivered, at packed/ship
+| error   untried-case       delivered/pack: not tried: the code diverged on the way to delivered, at packed/ship
+| error   untried-case       delivered/ship: not tried: the code diverged on the way to delivered, at packed/ship
+| error   untried-case       delivered/deliver: not tried: the code diverged on the way to delivered, at packed/ship
+| error   untried-case       delivered/return_item: not tried: the code diverged on the way to delivered, at packed/ship
 | info    coverage           25 sequences, margin 1: 15 of 25 state/event/variable cases exercised
 | -- 11 errors, 12 findings
 |
