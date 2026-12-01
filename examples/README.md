@@ -42,12 +42,9 @@ mechanical: `go -C examples test ./...`.
   has outputs, says to declare the glossary's outputs and give every rule that moves or stays
   what its step sends, or leave the rule undecided where the chapter doesn't say; and
   `reading-a.yaml` and `reading-b.yaml`, by two different models. Each reading is the reader's
-  reply, unedited, under a header naming the reader, its model, the date, and the
-  `git hash-object` of the chapter, the prompt and `docs/reference/spine-format.md` it was made
-  from.
-- `spec/<machine>/spine.yaml`, headed with the lifecycle it is, when it was built from
-  `readings/` and the owner's answers, in which issue, and "Ratified by the reviewed merge of
-  this file." It has no worked examples: sample runs go in `spec/<machine>/behaviors/`.
+  reply, unedited, under its header (`docs/reference/records.md`, "A reading's header").
+- `spec/<machine>/spine.yaml`, under its header (`docs/reference/records.md`, "The spine's
+  header"). It has no worked examples: sample runs go in `spec/<machine>/behaviors/`.
 - `spec/<machine>/drawing.yaml` and `drawing.svg`, the spine drawn
   (`docs/reference/drawing-layout.md`) with no warnings, shown at the top of the README's "What
   it shows".
