@@ -248,6 +248,22 @@ builder fix the code (step 12), and only then add mutants (step 10) and turn on 
 (step 11): mutants can't run while the code fails the oracle, and a gate would block your own
 oracle changes.
 
+**When the spine describes a design you haven't built,** today's code departs from it on
+purpose, and a run against it is a record of where. Keep one in `spec/<machine>/conform.md`
+(`docs/reference/records.md`, "A conform run kept before building"), run with the toolkit's
+folder first on `PATH`, as `./verify` runs it:
+
+```sh
+PATH="$PWD/.verifier-kit:$PATH" .verifier-kit/bin/spine conform spec/<machine>/spine.yaml \
+  --adapter-cmd "$(cat conformance/adapter_<machine>.cmd)"
+```
+
+Each divergence is a change the design makes, citing where it is decided, or a defect, with its
+tracker item. A case conform couldn't try names the divergence that blocks it: it is listed
+with that divergence, not classified, and is tried once the code no longer diverges there.
+Remove the record in a change of your own once conform passes; the builder can't, as it is
+under `spec/`.
+
 ## 9. Content checks
 
 The spine sees states, permissions and, when it declares outputs, what each step sends; content
