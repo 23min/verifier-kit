@@ -96,13 +96,17 @@ your answer:
 - **The fields:** each a bullet that starts with its label in bold. These six are required:
   - `Date`: the day you answered, as `YYYY-MM-DD`.
   - `Answer`: what you decided.
-  - `Cases`: the lifecycle's cases the answer decides, one per line in a nested list: the case as
-    `spine` prints one, `<state>/<event>` and then the variables' values, such as
-    `trashed/restore role=editor`; a colon; and the outcome in the spine format's words,
-    `to <state>`, `stay`, `ignore` or `reject`, followed by `, sends [<output>, …]` when the
-    answer also decides what the step sends. A case without values stands for every
-    combination of them. When the answer decides no case, such as one about a name or about
-    something outside the lifecycle, the field says `none` on its own line.
+  - `Cases`: what the answer decides in the lifecycle, one line each in a nested list:
+    - a case, as `spine` prints one, `<state>/<event>` and then the variables' values, such as
+      `trashed/restore role=editor`; a colon; and the outcome in the spine format's words,
+      `to <state>`, `stay`, `ignore` or `reject`, followed by `, sends [<output>, …]` when the
+      answer also decides what the step sends. A case without values stands for every
+      combination of them.
+    - a state, when the answer decides what it holds or shows: its name, a colon, and what,
+      such as `trashed: the note is listed only in the trash`.
+
+    When the answer decides neither, such as one about a name or about something outside the
+    lifecycle, the field says `none` on its label's line.
   - `Reason`: why, with the sources it rests on.
   - `Sources this makes wrong`: `none`, or one source per line in a nested list: the source and
     where in it, its claim's id in parentheses, a colon, and what happens to it:
@@ -125,9 +129,10 @@ What a program can check:
 
 - the headings, with each question's number once;
 - the six fields in each section, and the date's form;
-- each case's state, event, values and outcome against the lifecycle's names, and, once the spine
-  is ratified, that it decides each case so: one it decides otherwise is an answer the chapter
-  didn't carry, or a case a later change decided again;
+- each case's and each state's names against the lifecycle's, and, once the spine is ratified,
+  that it decides each case so: one it decides otherwise is an answer the chapter didn't carry,
+  or a case a later change decided again. What a state holds or shows is in the chapter and the
+  adapter, not in the spine's rules;
 - that each source made wrong says what happens to it;
 - that each claim id cited is in `docs.md` or `history.md`, and that each claim there is settled.
 
