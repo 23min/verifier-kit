@@ -1,9 +1,9 @@
 # Records
 
-The guide (`docs/guide.md`) has you keep records on the way to a ratified spine: who made each
-reading and from what, your answers, the audit's decisions, and where the spine came from. This
-page defines each one, so that a person or a program can check a record against the definition
-rather than against an earlier record. Where a program needs to find a field, the form is fixed;
+The guide (`docs/guide.md`) has you keep records as you go: who made each reading and from what,
+your answers, the audit's decisions, where the spine came from, and a conform run kept before
+building. This page defines each one, so that a person or a program can check a record against
+the definition rather than against an earlier record. Where a program needs to find a field, the form is fixed;
 everything else is free text.
 
 No tool checks these records (#137). In this repo, `examples/conventions_test.go` checks the
@@ -138,3 +138,87 @@ What a program can check:
 
 Not checkable: whether an answer is right, whether its reason holds, whether the chapter says
 what it decided, and whether a tracker item exists, which only the tracker knows.
+
+## A conform run kept before building
+
+`spec/<machine>/conform.md`, kept when the spine describes a design not built yet, so that
+today's code departs from it on purpose (guide, step 8). It holds one run of `spine conform`
+against today's code, and what each finding means. You remove it, in a change of your own, once
+conform passes; the builder can't, as it is under `spec/`. Git's history keeps it.
+
+````markdown
+# The orders spine against today's code
+
+## The run
+
+- **Date:** 2026-11-29.
+- **verifier-kit:** `<release>` at `<commit>`.
+- **The code:** `main` at `<commit>`, with no shipping yet.
+- **Environment:** Linux, Python 3.12.3.
+- **Inputs (git hash-object):** `spec/orders/spine.yaml` `<hash>`,
+  `conformance/adapter_orders.py` `<hash>`.
+- **Command,** from the repository's root, with `.verifier-kit/` first on `PATH`:
+  `.verifier-kit/bin/spine conform spec/orders/spine.yaml --adapter-cmd "adapter_shim.py conformance/adapter_orders.py"`
+- **Expected:** a divergence at `packed/ship`, since today's code can't ship, and every case
+  past it untried.
+- **Observed:** exit 1:
+
+  ```
+  error   diverges           packed/ship: after pay() -> pack() -> ship(): spine expects ok in shipped, code gave rejected in packed
+  error   untried-case       shipped/pay: not tried: the code diverged on the way to shipped, at packed/ship
+  …
+  error   untried-case       delivered/return_item: not tried: the code diverged on the way to delivered, at packed/ship
+  info    coverage           25 sequences, margin 1: 15 of 25 state/event/variable cases exercised
+  -- 11 errors, 12 findings
+  ```
+
+## Classification
+
+| Case | What the code did | Kind |
+|---|---|---|
+| packed/ship | refuses to ship a packed order | change, `chapter.md` §2 |
+
+## Not tried
+
+- packed/ship: every case of shipped and delivered, 10. Tried once shipping is built.
+````
+
+(The output above is shortened for this page; the record holds it whole.)
+
+- **`## The run`:** bullets that start with their labels in bold, all eight required:
+  - `Date`: the day of the run, as `YYYY-MM-DD`; the time and how long it took may follow.
+  - `verifier-kit`: the release and the commit `spine` was built from.
+  - `The code`: what ran, and the commit it was built from.
+  - `Environment`: what else the run depends on, such as the system and the language's version.
+  - `Inputs`: the `git hash-object` of `spec/<machine>/spine.yaml` and of the adapter's program.
+  - `Command`: as it was run, from the repository's root, with `--margin` if one was given.
+  - `Expected`: what you expected, written before the run, from where today's code is known to
+    depart.
+  - `Observed`: the exit code, then `spine conform`'s text output, whole and unedited, in a code
+    block.
+- **`## Classification`:** a table with one row for each `diverges` finding: the case, as the
+  finding's `where`; what the code did; and the kind, either `change, <where it is decided>`,
+  citing `audit/decisions.md` by question, the chapter by section, or an answer, or
+  `defect, <tracker item>`.
+- **`## Not tried`:** one bullet for each divergence the untried cases name, or `start` when
+  they say the code doesn't start in the initial state: the divergence, a colon, and the cases
+  it blocks; then free text, such as when they will be tried. An untried case is not
+  classified: conform tries it once the code no longer diverges on the way there.
+
+The run holds no `adapter-failed`: past a failed adapter nothing was compared, so the adapter is
+fixed and the run made again. A divergence that shows the spine wrong, such as one whose result
+depends on something no state records, isn't classified either: the spine changes through its
+chapter (guide, step 13), and the run is made again.
+
+What a program can check:
+
+- the run's fields, the date's form, and that `Observed` holds no `adapter-failed`;
+- the inputs' hashes against the files: once the spine or the adapter changes, the record is of
+  an earlier one, and the run is made again;
+- that each `diverges` finding has one row, and each row a finding;
+- that each kind is `change` or `defect`, with what it cites;
+- that each divergence an `untried-case` names has a row and a bullet under `## Not tried`, and
+  each bullet names one.
+
+Not checkable: whether a divergence is the design's change or a defect, which is yours to judge,
+and whether the cited answer or tracker item says so.
