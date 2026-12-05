@@ -6,8 +6,9 @@ building. This page defines each one, so that a person or a program can check a 
 the definition rather than against an earlier record. Where a program needs to find a field, the form is fixed;
 everything else is free text.
 
-No tool checks these records (#137). In this repo, `examples/conventions_test.go` checks the
-examples' reading and spine headers against this page.
+No tool checks these records (#137), except `./verify`, which checks a conform run's lines in
+`conform.expected` and holds the code to them (#136). In this repo,
+`examples/conventions_test.go` checks the examples' reading and spine headers against this page.
 
 ## A reading's header
 
@@ -141,10 +142,22 @@ what it decided, and whether a tracker item exists, which only the tracker knows
 
 ## A conform run kept before building
 
-`spec/<machine>/conform.md`, kept when the spine describes a design not built yet, so that
-today's code departs from it on purpose (guide, step 8). It holds one run of `spine conform`
-against today's code, and what each finding means. You remove it, in a change of your own, once
-conform passes; the builder can't, as it is under `spec/`. Git's history keeps it.
+`spec/<machine>/conform.expected` and `spec/<machine>/conform.md`, kept while the spine is ahead
+of the code: it describes a design not built yet, or corrects what today's code does, so the code
+departs from it on purpose (guide, step 8). `conform.expected` holds the run's error lines, each
+divergence classified, and `./verify` holds the code to them (the tool contract, `./verify`).
+`conform.md` holds the facts of the run. A build deletes the lines it is to fix (guide, step 12),
+and you remove both files, in a change of your own, once conform passes; the builder can't, as
+they are under `spec/`. Git's history keeps them.
+
+```
+# The orders spine against today's code, at margin 1; conform.md has the run.
+error   diverges           packed/ship: after pay() -> pack() -> ship(): spine expects ok in shipped, code gave rejected in packed
+# change, chapter.md §2
+error   untried-case       shipped/pay: not tried: the code diverged on the way to shipped, at packed/ship
+…
+error   untried-case       delivered/return_item: not tried: the code diverged on the way to delivered, at packed/ship
+```
 
 ````markdown
 # The orders spine against today's code
@@ -161,49 +174,31 @@ conform passes; the builder can't, as it is under `spec/`. Git's history keeps i
   `.verifier-kit/bin/spine conform spec/orders/spine.yaml --adapter-cmd "adapter_shim.py conformance/adapter_orders.py"`
 - **Expected:** a divergence at `packed/ship`, since today's code can't ship, and every case
   past it untried.
-- **Observed:** exit 1:
-
-  ```
-  error   diverges           packed/ship: after pay() -> pack() -> ship(): spine expects ok in shipped, code gave rejected in packed
-  error   untried-case       shipped/pay: not tried: the code diverged on the way to shipped, at packed/ship
-  …
-  error   untried-case       delivered/return_item: not tried: the code diverged on the way to delivered, at packed/ship
-  info    coverage           25 sequences, margin 1: 15 of 25 state/event/variable cases exercised
-  -- 11 errors, 12 findings
-  ```
-
-## Classification
-
-| Case | What the code did | Kind |
-|---|---|---|
-| packed/ship | refuses to ship a packed order | change, `chapter.md` §2 |
-
-## Not tried
-
-- packed/ship: every case of shipped and delivered, 10. Tried once shipping is built.
+- **Observed:** exit 1, `info    coverage           25 sequences, margin 1: 15 of 25 state/event/variable cases exercised`.
 ````
 
-(The output above is shortened for this page; the record holds it whole.)
+(`conform.expected` above is shortened for this page; the record holds every line.)
 
-- **`## The run`:** bullets that start with their labels in bold, all eight required:
-  - `Date`: the day of the run, as `YYYY-MM-DD`; the time and how long it took may follow.
-  - `verifier-kit`: the release and the commit `spine` was built from.
-  - `The code`: what ran, and the commit it was built from.
-  - `Environment`: what else the run depends on, such as the system and the language's version.
-  - `Inputs`: the `git hash-object` of `spec/<machine>/spine.yaml` and of the adapter's program.
-  - `Command`: as it was run, from the repository's root, with `--margin` if one was given.
-  - `Expected`: what you expected, written before the run, from where today's code is known to
-    depart.
-  - `Observed`: the exit code, then `spine conform`'s text output, whole and unedited, in a code
-    block.
-- **`## Classification`:** a table with one row for each `diverges` finding: the case, as the
-  finding's `where`; what the code did; and the kind, either `change, <where it is decided>`,
-  citing `audit/decisions.md` by question, the chapter by section, or an answer, or
-  `defect, <tracker item>`.
-- **`## Not tried`:** one bullet for each divergence the untried cases name, or `start` when
-  they say the code doesn't start in the initial state: the divergence, a colon, and the cases
-  it blocks; then free text, such as when they will be tried. An untried case is not
-  classified: conform tries it once the code no longer diverges on the way there.
+In `conform.md`, **`## The run`** holds bullets that start with their labels in bold, all eight
+required:
+
+- `Date`: the day of the run, as `YYYY-MM-DD`; the time and how long it took may follow.
+- `verifier-kit`: the release and the commit `spine` was built from.
+- `The code`: what ran, and the commit it was built from.
+- `Environment`: what else the run depends on, such as the system and the language's version.
+- `Inputs`: the `git hash-object` of `spec/<machine>/spine.yaml` and of the adapter's program.
+- `Command`: as it was run, from the repository's root, with `--margin` if one was given; when
+  that isn't the margin `./verify` runs the machine at, as after choosing one (guide, step 8),
+  the margin chosen follows.
+- `Expected`: what you expected, written before the run, from where today's code is known to
+  depart.
+- `Observed`: the exit code and `conform`'s `coverage` line. Its error lines are in
+  `conform.expected`, as the run printed them.
+
+In `conform.expected`, the line after each `diverges` line classifies it:
+`# change, <where it is decided>`, citing `audit/decisions.md` by question, the chapter by
+section, or an answer, or `# defect, <tracker item>`. An `untried-case` line names the divergence that blocks it and isn't
+classified: conform tries the case once the code no longer diverges on the way there.
 
 The run holds no `adapter-failed`: past a failed adapter nothing was compared, so the adapter is
 fixed and the run made again. A divergence that shows the spine wrong, such as one whose result
@@ -212,13 +207,12 @@ chapter (guide, step 13), and the run is made again.
 
 What a program can check:
 
-- the run's fields, the date's form, and that `Observed` holds no `adapter-failed`;
+- `conform.md`'s fields and the date's form;
 - the inputs' hashes against the files: once the spine or the adapter changes, the record is of
   an earlier one, and the run is made again;
-- that each `diverges` finding has one row, and each row a finding;
-- that each kind is `change` or `defect`, with what it cites;
-- that each divergence an `untried-case` names has a row and a bullet under `## Not tried`, and
-  each bullet names one.
+- `./verify` checks the rest: that `conform.expected` holds only `diverges` and `untried-case`
+  lines, that each `diverges` line is classified as a `change` or a `defect`, and that the code
+  still gives exactly its lines.
 
 Not checkable: whether a divergence is the design's change or a defect, which is yours to judge,
 and whether the cited answer or tracker item says so.

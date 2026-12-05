@@ -44,6 +44,13 @@ without the file: from the shortest path to each state, it tries every sequence 
 margin+1 further steps. A larger margin finds more hidden state, at a cost that grows
 exponentially. The conform step's line names the margin it ran at.
 
+A machine whose spine is ahead of its code can keep a record, spec/<machine>/conform.expected:
+the error lines of a conform run, diverges and untried-case only, the line after each diverges
+line classifying it as # change, <where it is decided> or # defect, <tracker item>. Its step,
+code matches its record, passes when the run's error lines are the record's, and fails on a line
+only in the run (not-recorded) or only in the record (not-reproduced); under --full, a mutant is
+judged by the same comparison.
+
 The mutants are mutation/mutants.yaml, a list of edits to src/, each a name, file, find and
 replace. With --full, each mutant is made in a copy of the root, and the oracle must catch it:
 conform or the content checks must fail there, though they pass on the code as it is. A
@@ -128,7 +135,7 @@ func Main(args []string, stdout, stderr io.Writer) int {
 			}
 		}
 	}
-	line, code := summary(sh.failures)
+	line, code := summary(sh.failures, sh.records)
 	fmt.Fprintln(stdout, line)
 	return code
 }
@@ -141,6 +148,7 @@ type shell struct {
 	verbose  bool
 	rootEnv  []string // the environment of a root's commands
 	failures []string // the failed steps, as the summary names them
+	records  records  // what the records of the machines that matched theirs hold
 }
 
 func newShell(stdout io.Writer) (*shell, error) {
@@ -167,10 +175,8 @@ func newShell(stdout io.Writer) (*shell, error) {
 func (sh *shell) do(s step, label string) bool {
 	var o outcome
 	switch {
-	case s.cmd != nil && s.want != nil:
-		o = compared(s, sh.run(s.cmd))
 	case s.cmd != nil:
-		o = sh.run(s.cmd)
+		o = judged(s, sh.run(s.cmd))
 	case s.mutate != nil:
 		o = sh.mutate(s.mutate)
 	}
@@ -180,6 +186,10 @@ func (sh *shell) do(s step, label string) bool {
 	ok := passed(s, o)
 	if !ok {
 		sh.failures = append(sh.failures, label+s.name)
+	} else if s.record != nil {
+		sh.records.machines++
+		sh.records.divergences += s.record.divergences
+		sh.records.untried += s.record.untried
 	}
 	return ok
 }
@@ -200,19 +210,19 @@ func (sh *shell) runFrom(c *command, dir string) outcome {
 	if c.inRoot {
 		env = sh.rootEnv
 	}
-	out, ok, err := sh.start(c.argv, dir, env, c.stdin, !c.quiet)
+	out, code, err := sh.start(c.argv, dir, env, c.stdin, !c.quiet)
 	if err != nil {
 		return outcome{startErr: program.Strerror(err)}
 	}
-	return outcome{ok: ok, out: out}
+	return outcome{ok: code == 0, code: code, out: out}
 }
 
 // start runs argv from dir and gives its standard output, with its standard error too when
-// both is set, and whether it exited 0. Without stdin it reads verify's own.
-func (sh *shell) start(argv []string, dir string, env []string, stdin *string, both bool) (string, bool, error) {
+// both is set, and its exit code. Without stdin it reads verify's own.
+func (sh *shell) start(argv []string, dir string, env []string, stdin *string, both bool) (string, int, error) {
 	r, w, err := os.Pipe()
 	if err != nil {
-		return "", false, err
+		return "", 0, err
 	}
 	in := os.Stdin
 	if stdin != nil {
@@ -220,7 +230,7 @@ func (sh *shell) start(argv []string, dir string, env []string, stdin *string, b
 		if err != nil {
 			r.Close()
 			w.Close()
-			return "", false, err
+			return "", 0, err
 		}
 		go func() {
 			io.WriteString(inW, *stdin)
@@ -233,7 +243,7 @@ func (sh *shell) start(argv []string, dir string, env []string, stdin *string, b
 	if err != nil {
 		r.Close()
 		w.Close()
-		return "", false, err
+		return "", 0, err
 	}
 	defer errOut.Close()
 	if both {
@@ -243,22 +253,22 @@ func (sh *shell) start(argv []string, dir string, env []string, stdin *string, b
 	w.Close()
 	if err != nil {
 		r.Close()
-		return "", false, err
+		return "", 0, err
 	}
 	data, _ := io.ReadAll(r)
 	r.Close()
 	state, err := proc.Wait()
 	if err != nil {
-		return "", false, err
+		return "", 0, err
 	}
-	return string(data), state.Success(), nil
+	return string(data), state.ExitCode(), nil
 }
 
 // git runs git from the folder ./verify is in and gives its output without the line endings after
 // it, with its standard error too when both is set.
 func (sh *shell) git(both bool, args ...string) (string, bool, error) {
-	out, ok, err := sh.start(append([]string{"git"}, args...), sh.here, nil, nil, both)
-	return strings.TrimRight(out, "\n"), ok, err
+	out, code, err := sh.start(append([]string{"git"}, args...), sh.here, nil, nil, both)
+	return strings.TrimRight(out, "\n"), code == 0, err
 }
 
 // path is a prefix's folder, or a path under it, as an absolute path.
@@ -371,7 +381,7 @@ func (sh *shell) inCopy(root, dir, file, text string, oracle []step) ([]ran, err
 		case s.lines != nil:
 			r.out = strings.Join(s.lines, "\n")
 		default:
-			o := sh.runFrom(s.cmd, dir)
+			o := judged(s, sh.runFrom(s.cmd, dir))
 			r.failed, r.out = !o.ok, o.out
 			if o.startErr != "" {
 				r.failed, r.out = true, startFailure(s.cmd, o.startErr)
@@ -438,6 +448,9 @@ func (sh *shell) facts(p string) rootFacts {
 		}
 		if f := filepath.Join(root, "conformance", "margin_"+m); exists(f) {
 			mf.margin = readPiece(f, p+"conformance/margin_"+m)
+		}
+		if f := filepath.Join(root, "spec", m, "conform.expected"); exists(f) {
+			mf.expected = readPiece(f, p+"spec/"+m+"/conform.expected")
 		}
 		r.machines = append(r.machines, mf)
 	}

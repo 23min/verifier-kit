@@ -50,6 +50,35 @@ exit 1
 | skip  lamp: drawing matches spine (no examples/badmutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
+| == examples/badrecord
+| ok    folder: spine is sound
+| skip  folder: behaviors match spine (no examples/badrecord/spec/folder/behaviors/)
+| skip  folder: checks cite current spine (no examples/badrecord/checks/folder/)
+| FAIL  folder: code matches its record
+|       error   bad-record         examples/badrecord/spec/folder/conform.expected: cannot be read: Is a directory
+| skip  folder: drawing matches spine (no examples/badrecord/spec/folder/drawing.yaml)
+| ok    otherlines: spine is sound
+| skip  otherlines: behaviors match spine (no examples/badrecord/spec/otherlines/behaviors/)
+| skip  otherlines: checks cite current spine (no examples/badrecord/checks/otherlines/)
+| FAIL  otherlines: code matches its record
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:1: is none of a diverges or untried-case error line, a comment or a blank
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:2: is none of a diverges or untried-case error line, a comment or a blank
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:3: is none of a diverges or untried-case error line, a comment or a blank
+| skip  otherlines: drawing matches spine (no examples/badrecord/spec/otherlines/drawing.yaml)
+| ok    unclassified: spine is sound
+| skip  unclassified: behaviors match spine (no examples/badrecord/spec/unclassified/behaviors/)
+| skip  unclassified: checks cite current spine (no examples/badrecord/checks/unclassified/)
+| FAIL  unclassified: code matches its record
+|       error   bad-record         examples/badrecord/spec/unclassified/conform.expected:1: the line after a diverges line classifies it: # change, <where it is decided> or # defect, <tracker item>
+| skip  unclassified: drawing matches spine (no examples/badrecord/spec/unclassified/drawing.yaml)
+| ok    unreadable: spine is sound
+| skip  unreadable: behaviors match spine (no examples/badrecord/spec/unreadable/behaviors/)
+| skip  unreadable: checks cite current spine (no examples/badrecord/checks/unreadable/)
+| FAIL  unreadable: code matches its record
+|       error   bad-record         examples/badrecord/spec/unreadable/conform.expected: cannot be read: not UTF-8
+| skip  unreadable: drawing matches spine (no examples/badrecord/spec/unreadable/drawing.yaml)
+| ok    content checks
+| skip  mutants killed (fast mode; --full runs them)
 | == examples/commands
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/commands/spec/lamp/behaviors/)
@@ -176,6 +205,31 @@ exit 1
 | FAIL  content checks
 |       error   no-checks          examples/pythonnames/checks: no examples/pythonnames/checks/run.cmd
 | skip  mutants killed (fast mode; --full runs them)
+| == examples/record
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| ok    lamp: code matches its record at margin 1, 1 divergence and 2 untried cases
+| skip  lamp: drawing matches spine (no examples/record/spec/lamp/drawing.yaml)
+| ok    content checks
+| skip  mutants killed (fast mode; --full runs them)
+| == examples/recorddiffers
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| FAIL  lamp: code matches its record at margin 1, 2 divergences and 1 untried case
+|       error   not-recorded       examples/recorddiffers/spec/lamp/conform.expected: the run printed error untried-case lit/drop: not tried: the code diverged on the way to lit, at dark/press
+|       error   not-reproduced     examples/recorddiffers/spec/lamp/conform.expected:5: the run didn't print error diverges dark/drop: after drop(): spine expects ok in broken, code gave ok in dark
+| skip  lamp: drawing matches spine (no examples/recorddiffers/spec/lamp/drawing.yaml)
+| ok    unstarted: spine is sound
+| skip  unstarted: behaviors match spine (no examples/recorddiffers/spec/unstarted/behaviors/)
+| skip  unstarted: checks cite current spine (no examples/recorddiffers/checks/unstarted/)
+| FAIL  unstarted: code matches its record at margin 1, 1 divergence and 2 untried cases
+|       error   adapter-failed     sh -c "exit 0": exited with status 0 before replying to new
+|       -- 1 errors, 1 findings
+| skip  unstarted: drawing matches spine (no examples/recorddiffers/spec/unstarted/drawing.yaml)
+| ok    content checks
+| skip  mutants killed (fast mode; --full runs them)
 | == examples/rootfiles
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
@@ -191,7 +245,7 @@ exit 1
 | skip  lamp: other steps need a sound spine
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
-| -- 23 step(s) failed: examples/badcommands: badmargin: code conforms to spine, examples/badcommands: empty: code conforms to spine, examples/badcommands: foldermargin: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/margin: lamp: code conforms to spine, examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/unsound: lamp: spine is sound
+| -- 29 step(s) failed: examples/badcommands: badmargin: code conforms to spine, examples/badcommands: empty: code conforms to spine, examples/badcommands: foldermargin: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/badrecord: folder: code matches its record, examples/badrecord: otherlines: code matches its record, examples/badrecord: unclassified: code matches its record, examples/badrecord: unreadable: code matches its record, examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/margin: lamp: code conforms to spine, examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/recorddiffers: lamp: code matches its record, examples/recorddiffers: unstarted: code matches its record, examples/unsound: lamp: spine is sound
 |
 --- stderr
 |
@@ -279,6 +333,35 @@ exit 1
 |       error   bad-mutants        examples/badmutants/mutation/mutants.yaml: mutant 5: name is not text
 |       error   bad-mutants        examples/badmutants/mutation/mutants.yaml: mutant 5: unknown field extra
 |       error   bad-mutants        examples/badmutants/mutation/mutants.yaml: mutant 6 is not a mapping of name, file, find and replace
+| == examples/badrecord
+| ok    folder: spine is sound
+| skip  folder: behaviors match spine (no examples/badrecord/spec/folder/behaviors/)
+| skip  folder: checks cite current spine (no examples/badrecord/checks/folder/)
+| FAIL  folder: code matches its record
+|       error   bad-record         examples/badrecord/spec/folder/conform.expected: cannot be read: Is a directory
+| skip  folder: drawing matches spine (no examples/badrecord/spec/folder/drawing.yaml)
+| ok    otherlines: spine is sound
+| skip  otherlines: behaviors match spine (no examples/badrecord/spec/otherlines/behaviors/)
+| skip  otherlines: checks cite current spine (no examples/badrecord/checks/otherlines/)
+| FAIL  otherlines: code matches its record
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:1: is none of a diverges or untried-case error line, a comment or a blank
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:2: is none of a diverges or untried-case error line, a comment or a blank
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:3: is none of a diverges or untried-case error line, a comment or a blank
+| skip  otherlines: drawing matches spine (no examples/badrecord/spec/otherlines/drawing.yaml)
+| ok    unclassified: spine is sound
+| skip  unclassified: behaviors match spine (no examples/badrecord/spec/unclassified/behaviors/)
+| skip  unclassified: checks cite current spine (no examples/badrecord/checks/unclassified/)
+| FAIL  unclassified: code matches its record
+|       error   bad-record         examples/badrecord/spec/unclassified/conform.expected:1: the line after a diverges line classifies it: # change, <where it is decided> or # defect, <tracker item>
+| skip  unclassified: drawing matches spine (no examples/badrecord/spec/unclassified/drawing.yaml)
+| ok    unreadable: spine is sound
+| skip  unreadable: behaviors match spine (no examples/badrecord/spec/unreadable/behaviors/)
+| skip  unreadable: checks cite current spine (no examples/badrecord/checks/unreadable/)
+| FAIL  unreadable: code matches its record
+|       error   bad-record         examples/badrecord/spec/unreadable/conform.expected: cannot be read: not UTF-8
+| skip  unreadable: drawing matches spine (no examples/badrecord/spec/unreadable/drawing.yaml)
+| ok    content checks
+| ok    mutants killed (mutate_lamp)
 | == examples/commands
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/commands/spec/lamp/behaviors/)
@@ -420,6 +503,33 @@ exit 1
 |       error   no-checks          examples/pythonnames/checks: no examples/pythonnames/checks/run.cmd
 | FAIL  mutants killed
 |       error   no-mutation        examples/pythonnames/mutation: no examples/pythonnames/mutation/mutants.yaml or mutate_*.cmd
+| == examples/record
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| ok    lamp: code matches its record at margin 1, 1 divergence and 2 untried cases
+| skip  lamp: drawing matches spine (no examples/record/spec/lamp/drawing.yaml)
+| ok    content checks
+| ok    mutants killed (mutants.yaml)
+| == examples/recorddiffers
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| FAIL  lamp: code matches its record at margin 1, 2 divergences and 1 untried case
+|       error   not-recorded       examples/recorddiffers/spec/lamp/conform.expected: the run printed error untried-case lit/drop: not tried: the code diverged on the way to lit, at dark/press
+|       error   not-reproduced     examples/recorddiffers/spec/lamp/conform.expected:5: the run didn't print error diverges dark/drop: after drop(): spine expects ok in broken, code gave ok in dark
+| skip  lamp: drawing matches spine (no examples/recorddiffers/spec/lamp/drawing.yaml)
+| ok    unstarted: spine is sound
+| skip  unstarted: behaviors match spine (no examples/recorddiffers/spec/unstarted/behaviors/)
+| skip  unstarted: checks cite current spine (no examples/recorddiffers/checks/unstarted/)
+| FAIL  unstarted: code matches its record at margin 1, 1 divergence and 2 untried cases
+|       error   adapter-failed     sh -c "exit 0": exited with status 0 before replying to new
+|       -- 1 errors, 1 findings
+| skip  unstarted: drawing matches spine (no examples/recorddiffers/spec/unstarted/drawing.yaml)
+| ok    content checks
+| FAIL  mutants killed (mutants.yaml)
+|       error   oracle-fails       examples/recorddiffers/mutation/mutants.yaml: on the code as it is, lamp: code matches its record, unstarted: code matches its record failed; first: error not-recorded examples/recorddiffers/spec/lamp/conform.expected: the run printed error untried-case lit/drop: not tried: the code diverged on the way to lit, at dark/press
+|       -- 1 errors, 0 mutants
 | == examples/rootfiles
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
@@ -436,7 +546,7 @@ exit 1
 | ok    content checks
 | FAIL  mutants killed
 |       error   no-mutation        examples/unsound/mutation: no examples/unsound/mutation/mutants.yaml or mutate_*.cmd
-| -- 34 step(s) failed: examples/badcommands: badmargin: code conforms to spine, examples/badcommands: empty: code conforms to spine, examples/badcommands: foldermargin: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/badcommands: mutants killed (mutate_one), examples/badmutants: mutants killed (mutants.yaml), examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/empty: mutants killed, examples/emptymutants: mutants killed (mutants.yaml), examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failing: mutants killed (mutants.yaml), examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/failingcommands: mutants killed (mutate_lamp), examples/margin: lamp: code conforms to spine, examples/margin: mutants killed (mutants.yaml), examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/missing: mutants killed, examples/mutants: mutants killed (mutants.yaml), examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/pythonnames: mutants killed, examples/unsound: lamp: spine is sound, examples/unsound: mutants killed
+| -- 41 step(s) failed: examples/badcommands: badmargin: code conforms to spine, examples/badcommands: empty: code conforms to spine, examples/badcommands: foldermargin: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/badcommands: mutants killed (mutate_one), examples/badmutants: mutants killed (mutants.yaml), examples/badrecord: folder: code matches its record, examples/badrecord: otherlines: code matches its record, examples/badrecord: unclassified: code matches its record, examples/badrecord: unreadable: code matches its record, examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/empty: mutants killed, examples/emptymutants: mutants killed (mutants.yaml), examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failing: mutants killed (mutants.yaml), examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/failingcommands: mutants killed (mutate_lamp), examples/margin: lamp: code conforms to spine, examples/margin: mutants killed (mutants.yaml), examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/missing: mutants killed, examples/mutants: mutants killed (mutants.yaml), examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/pythonnames: mutants killed, examples/recorddiffers: lamp: code matches its record, examples/recorddiffers: unstarted: code matches its record, examples/recorddiffers: mutants killed (mutants.yaml), examples/unsound: lamp: spine is sound, examples/unsound: mutants killed
 |
 --- stderr
 |
@@ -469,6 +579,13 @@ exit 0
 | without the file: from the shortest path to each state, it tries every sequence of up to
 | margin+1 further steps. A larger margin finds more hidden state, at a cost that grows
 | exponentially. The conform step's line names the margin it ran at.
+|
+| A machine whose spine is ahead of its code can keep a record, spec/<machine>/conform.expected:
+| the error lines of a conform run, diverges and untried-case only, the line after each diverges
+| line classifying it as # change, <where it is decided> or # defect, <tracker item>. Its step,
+| code matches its record, passes when the run's error lines are the record's, and fails on a line
+| only in the run (not-recorded) or only in the record (not-reproduced); under --full, a mutant is
+| judged by the same comparison.
 |
 | The mutants are mutation/mutants.yaml, a list of edits to src/, each a name, file, find and
 | replace. With --full, each mutant is made in a copy of the root, and the oracle must catch it:
@@ -575,6 +692,43 @@ exit 1
 |       error   bad-mutants        examples/badmutants/mutation/mutants.yaml: mutant 5: unknown field extra
 |       error   bad-mutants        examples/badmutants/mutation/mutants.yaml: mutant 6 is not a mapping of name, file, find and replace
 | -- 1 step(s) failed: examples/badmutants: mutants killed (mutants.yaml)
+|
+--- stderr
+|
+=== examples: ./verify examples/badrecord
+exit 1
+--- stdout
+| skip  guard (VERIFY_BASE not set)
+| == examples/badrecord
+| ok    folder: spine is sound
+| skip  folder: behaviors match spine (no examples/badrecord/spec/folder/behaviors/)
+| skip  folder: checks cite current spine (no examples/badrecord/checks/folder/)
+| FAIL  folder: code matches its record
+|       error   bad-record         examples/badrecord/spec/folder/conform.expected: cannot be read: Is a directory
+| skip  folder: drawing matches spine (no examples/badrecord/spec/folder/drawing.yaml)
+| ok    otherlines: spine is sound
+| skip  otherlines: behaviors match spine (no examples/badrecord/spec/otherlines/behaviors/)
+| skip  otherlines: checks cite current spine (no examples/badrecord/checks/otherlines/)
+| FAIL  otherlines: code matches its record
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:1: is none of a diverges or untried-case error line, a comment or a blank
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:2: is none of a diverges or untried-case error line, a comment or a blank
+|       error   bad-record         examples/badrecord/spec/otherlines/conform.expected:3: is none of a diverges or untried-case error line, a comment or a blank
+| skip  otherlines: drawing matches spine (no examples/badrecord/spec/otherlines/drawing.yaml)
+| ok    unclassified: spine is sound
+| skip  unclassified: behaviors match spine (no examples/badrecord/spec/unclassified/behaviors/)
+| skip  unclassified: checks cite current spine (no examples/badrecord/checks/unclassified/)
+| FAIL  unclassified: code matches its record
+|       error   bad-record         examples/badrecord/spec/unclassified/conform.expected:1: the line after a diverges line classifies it: # change, <where it is decided> or # defect, <tracker item>
+| skip  unclassified: drawing matches spine (no examples/badrecord/spec/unclassified/drawing.yaml)
+| ok    unreadable: spine is sound
+| skip  unreadable: behaviors match spine (no examples/badrecord/spec/unreadable/behaviors/)
+| skip  unreadable: checks cite current spine (no examples/badrecord/checks/unreadable/)
+| FAIL  unreadable: code matches its record
+|       error   bad-record         examples/badrecord/spec/unreadable/conform.expected: cannot be read: not UTF-8
+| skip  unreadable: drawing matches spine (no examples/badrecord/spec/unreadable/drawing.yaml)
+| ok    content checks
+| skip  mutants killed (fast mode; --full runs them)
+| -- 4 step(s) failed: examples/badrecord: folder: code matches its record, examples/badrecord: otherlines: code matches its record, examples/badrecord: unclassified: code matches its record, examples/badrecord: unreadable: code matches its record
 |
 --- stderr
 |
@@ -969,6 +1123,91 @@ exit 1
 | FAIL  mutants killed
 |       error   no-mutation        examples/pythonnames/mutation: no examples/pythonnames/mutation/mutants.yaml or mutate_*.cmd
 | -- 3 step(s) failed: examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/pythonnames: mutants killed
+|
+--- stderr
+|
+=== examples: ./verify examples/record --full with VERIFY_VERBOSE=1
+exit 0
+--- stdout
+| skip  guard (VERIFY_BASE not set)
+| == examples/record
+| ok    lamp: spine is sound
+|       -- 0 errors, 0 findings
+| ok    lamp: behaviors match spine
+|       info    behaviors          examples/record/spec/lamp/behaviors: 2 behavior files checked
+|       -- 0 errors, 1 findings
+| ok    lamp: checks cite current spine
+|       info    uncovered          dark/drop: no check cites this transition; conformance still exercises it
+|       info    uncovered          dark/press: no check cites this transition; conformance still exercises it
+|       info    uncovered          lit/drop: no check cites this transition; conformance still exercises it
+|       info    uncovered          lit/press: no check cites this transition; conformance still exercises it
+|       -- 0 errors, 4 findings
+| ok    lamp: code matches its record at margin 1, 1 divergence and 2 untried cases
+|       error   diverges           dark/press: after press(): spine expects ok in lit, code gave rejected in dark
+|       error   untried-case       lit/press: not tried: the code diverged on the way to lit, at dark/press
+|       error   untried-case       lit/drop: not tried: the code diverged on the way to lit, at dark/press
+|       info    coverage           6 sequences, margin 1: 4 of 6 state/event/variable cases exercised
+|       -- 3 errors, 4 findings
+| skip  lamp: drawing matches spine (no examples/record/spec/lamp/drawing.yaml)
+| ok    content checks
+|       -- 0 errors, 1 checks run
+| ok    mutants killed (mutants.yaml)
+|       info    mutant-killed      a dropped lamp still works: caught by lamp: code matches its record, content checks; first: error not-recorded examples/record/spec/lamp/conform.expected: the run printed error diverges dark/drop: after drop(): spine expects ok in broken, code gave ok in dark
+|       -- 0 errors, 1 mutants
+| -- all steps passed, with 1 divergence and 2 untried cases recorded
+|
+--- stderr
+|
+=== examples: ./verify examples/record with VERIFY_REPORTS=reports
+exit 0
+--- stdout
+| skip  guard (VERIFY_BASE not set)
+| == examples/record
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| ok    lamp: code matches its record at margin 1, 1 divergence and 2 untried cases
+| skip  lamp: drawing matches spine (no examples/record/spec/lamp/drawing.yaml)
+| ok    content checks
+| skip  mutants killed (fast mode; --full runs them)
+| -- all steps passed, with 1 divergence and 2 untried cases recorded
+|
+--- stderr
+|
+--- report/examples-record-lamp-behaviors.xml
+| <?xml version="1.0" encoding="UTF-8"?>
+| <testsuite name="spine behaviors" tests="1" failures="0"><testcase classname="spine behaviors" name="no errors" /></testsuite>
+--- report/examples-record-lamp-check.xml
+| <?xml version="1.0" encoding="UTF-8"?>
+| <testsuite name="spine check" tests="1" failures="0"><testcase classname="spine check" name="no errors" /></testsuite>
+--- report/examples-record-lamp-conform.xml
+| <?xml version="1.0" encoding="UTF-8"?>
+| <testsuite name="spine conform" tests="3" failures="3"><testcase classname="spine conform" name="diverges dark/press"><failure message="after press(): spine expects ok in lit, code gave rejected in dark">after press(): spine expects ok in lit, code gave rejected in dark</failure></testcase><testcase classname="spine conform" name="untried-case lit/press"><failure message="not tried: the code diverged on the way to lit, at dark/press">not tried: the code diverged on the way to lit, at dark/press</failure></testcase><testcase classname="spine conform" name="untried-case lit/drop"><failure message="not tried: the code diverged on the way to lit, at dark/press">not tried: the code diverged on the way to lit, at dark/press</failure></testcase></testsuite>
+--- report/examples-record-lamp-stale.xml
+| <?xml version="1.0" encoding="UTF-8"?>
+| <testsuite name="spine stale" tests="1" failures="0"><testcase classname="spine stale" name="no errors" /></testsuite>
+=== examples: ./verify examples/recorddiffers
+exit 1
+--- stdout
+| skip  guard (VERIFY_BASE not set)
+| == examples/recorddiffers
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| FAIL  lamp: code matches its record at margin 1, 2 divergences and 1 untried case
+|       error   not-recorded       examples/recorddiffers/spec/lamp/conform.expected: the run printed error untried-case lit/drop: not tried: the code diverged on the way to lit, at dark/press
+|       error   not-reproduced     examples/recorddiffers/spec/lamp/conform.expected:5: the run didn't print error diverges dark/drop: after drop(): spine expects ok in broken, code gave ok in dark
+| skip  lamp: drawing matches spine (no examples/recorddiffers/spec/lamp/drawing.yaml)
+| ok    unstarted: spine is sound
+| skip  unstarted: behaviors match spine (no examples/recorddiffers/spec/unstarted/behaviors/)
+| skip  unstarted: checks cite current spine (no examples/recorddiffers/checks/unstarted/)
+| FAIL  unstarted: code matches its record at margin 1, 1 divergence and 2 untried cases
+|       error   adapter-failed     sh -c "exit 0": exited with status 0 before replying to new
+|       -- 1 errors, 1 findings
+| skip  unstarted: drawing matches spine (no examples/recorddiffers/spec/unstarted/drawing.yaml)
+| ok    content checks
+| skip  mutants killed (fast mode; --full runs them)
+| -- 2 step(s) failed: examples/recorddiffers: lamp: code matches its record, examples/recorddiffers: unstarted: code matches its record
 |
 --- stderr
 |

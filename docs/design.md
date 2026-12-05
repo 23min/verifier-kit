@@ -93,6 +93,12 @@ and never sees holdout scenarios. Its own unit tests are welcome but don't count
 gate. A Stop hook runs `./verify` when the builder tries to finish and sends back the failing
 lines; after a set number of attempts it hands over to a person. CI is the gate.
 
+While a ratified spine is ahead of the code, a machine can keep a record of where the code
+departs from it, each divergence classified as a change not built yet or a defect (#136).
+`./verify` then passes while conform gives exactly the recorded lines, and fails on a new one or
+on one that no longer occurs, so CI, the gates and mutants work before the build. A build
+un-pends the lines it is to fix.
+
 The builder needs a dispute channel: a file it may write that makes CI fail with "open
 dispute" until a person resolves it, which then becomes an issue.
 

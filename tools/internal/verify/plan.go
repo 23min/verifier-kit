@@ -84,6 +84,7 @@ type machineFacts struct {
 	checks    bool       // checks/<machine>/ is a folder
 	adapter   *pieceFile // conformance/adapter_<machine>.cmd, or nil when there is none
 	margin    *pieceFile // conformance/margin_<machine>, or nil when there is none
+	expected  *pieceFile // spec/<machine>/conform.expected, or nil when there is none
 	layout    bool       // spec/<machine>/drawing.yaml exists
 	drawing   *pieceFile // spec/<machine>/drawing.svg, or nil when there is none
 }
@@ -125,8 +126,9 @@ type command struct {
 // step is one line of the run, and the lines under it. Exactly one of skip, lines, cmd and
 // mutate is set: a step that doesn't run, a step that fails without running, a program to run,
 // or the mutants in mutants.yaml to make and judge. With cmd, want is the drawing the program
-// must print, when it is spine draw, and detail follows the name on the step's own line, such as
-// the margin conform runs at.
+// must print, when it is spine draw; record is the machine's record its run must match, when it
+// is conform and the machine has one; and detail follows the name on the step's own line, such
+// as the margin conform runs at.
 type step struct {
 	name   string
 	detail string
@@ -135,6 +137,7 @@ type step struct {
 	cmd    *command
 	mutate *mutation
 	want   *pieceFile
+	record *conformRecord
 }
 
 // group is steps run in turn. When the first fails and unsound is set, the rest don't run and
@@ -211,9 +214,12 @@ func planRoot(r rootFacts, c config) []group {
 }
 
 // conformStep runs conform on a machine with its adapter's line, at its margin, from the root at
-// prefix p.
+// prefix p. A machine with a record is held to it (#136).
 func conformStep(m machineFacts, p, spine string, junit []string) step {
 	s := step{name: m.name + ": code conforms to spine"}
+	if m.expected != nil {
+		s.name = m.name + ": code matches its record"
+	}
 	var line string
 	if m.adapter == nil {
 		s.lines = append(s.lines, errorLine("no-adapter", m.name, p+"conformance/adapter_"+m.name+".cmd not found"))
@@ -226,12 +232,20 @@ func conformStep(m machineFacts, p, spine string, junit []string) step {
 	if bad != "" {
 		s.lines = append(s.lines, bad)
 	}
+	if m.expected != nil {
+		r, problems := readRecord(*m.expected)
+		s.lines = append(s.lines, problems...)
+		s.record = r
+	}
 	if s.lines != nil {
-		return s
+		return step{name: s.name, lines: s.lines}
 	}
 	argv := append([]string{spine, "conform", "spec/" + m.name + "/spine.yaml", "--adapter-cmd", line, "--margin", k}, junit...)
 	s.cmd = &command{argv: argv, dir: p, inRoot: true}
 	s.detail = " at margin " + k
+	if s.record != nil {
+		s.detail += ", " + count(s.record.divergences, "divergence", "divergences") + " and " + count(s.record.untried, "untried case", "untried cases")
+	}
 	return s
 }
 
@@ -256,6 +270,143 @@ func conformMargin(f *pieceFile) (k, bad string) {
 		return "", errorLine("bad-margin", f.shown, "holds no whole number of 0 or more on one line")
 	}
 	return strconv.Itoa(n), ""
+}
+
+// conformRecord is a machine's spec/<machine>/conform.expected, read (#136): the error lines of
+// a conform run that the code must give, kept while the spine is ahead of the code.
+type conformRecord struct {
+	shown       string
+	lines       []recordLine // its diverges and untried-case lines, in its order
+	divergences int          // its different diverges lines
+	untried     int          // its different untried-case lines
+}
+
+// recordLine is a line of a record, with its runs of spaces made one, and its line number.
+type recordLine struct {
+	text string
+	n    int
+}
+
+// readRecord reads a record: lines that are diverges or untried-case error lines, comments, which
+// start with #, or blank. The line after a diverges line classifies it, as # change, <where it is
+// decided> or # defect, <tracker item>. problems are its bad-record lines; with any, there is no
+// record and conform doesn't run.
+func readRecord(f pieceFile) (r *conformRecord, problems []string) {
+	if f.err != nil {
+		return nil, []string{errorLine("bad-record", f.shown, "cannot be read: "+f.err.Error())}
+	}
+	if !utf8.Valid(f.data) {
+		return nil, []string{errorLine("bad-record", f.shown, "cannot be read: not UTF-8")}
+	}
+	r = &conformRecord{shown: f.shown}
+	lines := strings.Split(strings.TrimSuffix(strings.ReplaceAll(string(f.data), "\r\n", "\n"), "\n"), "\n")
+	held := map[string]bool{}
+	for i, l := range lines {
+		at := f.shown + ":" + strconv.Itoa(i+1)
+		w := strings.Fields(l)
+		switch {
+		case len(w) == 0 || strings.HasPrefix(w[0], "#"):
+			continue
+		case len(w) < 3 || w[0] != "error" || w[1] != "diverges" && w[1] != "untried-case":
+			problems = append(problems, errorLine("bad-record", at, "is none of a diverges or untried-case error line, a comment or a blank"))
+			continue
+		case w[1] == "diverges" && !classifies(lines, i+1):
+			problems = append(problems, errorLine("bad-record", at, "the line after a diverges line classifies it: # change, <where it is decided> or # defect, <tracker item>"))
+		}
+		text := strings.Join(w, " ")
+		r.lines = append(r.lines, recordLine{text: text, n: i + 1})
+		switch {
+		case held[text]:
+		case w[1] == "diverges":
+			r.divergences++
+		default:
+			r.untried++
+		}
+		held[text] = true
+	}
+	if problems != nil {
+		return nil, problems
+	}
+	return r, nil
+}
+
+// classifies is whether lines[i] is there and classifies a divergence.
+func classifies(lines []string, i int) bool {
+	if i >= len(lines) {
+		return false
+	}
+	l := strings.TrimSpace(lines[i])
+	for _, kind := range []string{"# change, ", "# defect, "} {
+		if rest, ok := strings.CutPrefix(l, kind); ok && strings.TrimSpace(rest) != "" {
+			return true
+		}
+	}
+	return false
+}
+
+// matched is a conform step's outcome when its machine has a record: conform's own when it
+// couldn't start, exited other than 0 or 1, or stopped at adapter-failed, which a record can't
+// hold, as there is nothing to compare; otherwise whether the run's error lines are the record's,
+// as sets, with runs of spaces made one, with a not-recorded line for each line only in the run
+// and a not-reproduced line for each line only in the record.
+func matched(s step, o outcome) outcome {
+	if o.startErr != "" || o.code != 0 && o.code != 1 {
+		return o
+	}
+	var ran []string
+	printed := map[string]bool{}
+	for _, l := range strings.Split(o.out, "\n") {
+		w := strings.Fields(l)
+		if len(w) < 2 || w[0] != "error" {
+			continue
+		}
+		if w[1] == "adapter-failed" {
+			return o
+		}
+		line := strings.Join(w, " ")
+		ran = append(ran, line)
+		printed[line] = true
+	}
+	r := s.record
+	held := map[string]bool{}
+	for _, l := range r.lines {
+		held[l.text] = true
+	}
+	var differ []string
+	for _, l := range ran {
+		if !held[l] {
+			differ = append(differ, errorLine("not-recorded", r.shown, "the run printed "+l))
+		}
+	}
+	for _, l := range r.lines {
+		if !printed[l.text] {
+			differ = append(differ, errorLine("not-reproduced", r.shown+":"+strconv.Itoa(l.n), "the run didn't print "+l.text))
+		}
+	}
+	if differ != nil {
+		return outcome{code: o.code, out: strings.Join(differ, "\n") + "\n"}
+	}
+	return outcome{ok: true, code: o.code, out: o.out}
+}
+
+// count is n and the word for that many.
+func count(n int, one, many string) string {
+	if n == 1 {
+		return "1 " + one
+	}
+	return strconv.Itoa(n) + " " + many
+}
+
+// judged is a step's outcome from its program's: the drawing it printed compared with the one the
+// step wants, the run of conform compared with the machine's record, or the program's own.
+func judged(s step, o outcome) outcome {
+	switch {
+	case s.want != nil:
+		return compared(s, o)
+	case s.record != nil:
+		return matched(s, o)
+	}
+	return o
 }
 
 // drawingStep checks that a machine's drawing.svg is what spine draw makes of its spine and
@@ -360,11 +511,12 @@ func commandLine(f pieceFile) (line string, words []string, bad string) {
 	return line, words, ""
 }
 
-// outcome is how a step's program ended.
+// outcome is how a step's program ended, and whether the step passed.
 type outcome struct {
 	startErr string // why it couldn't be started, or empty
-	ok       bool   // it exited 0
-	out      string // its standard output and standard error, as written
+	ok       bool   // the step passed: the program exited 0, unless the step judges its run
+	code     int    // the program's exit code, when it ran
+	out      string // its standard output and standard error, as written, or the step's lines
 }
 
 // verdict is what a step prints: its line, then the lines under it, indented. A failing step
@@ -416,9 +568,18 @@ func passed(s step, o outcome) bool {
 	return s.skip != "" || (s.lines == nil && o.startErr == "" && o.ok)
 }
 
-// summary is the last line, and the exit code, from the steps that failed.
-func summary(failures []string) (string, int) {
-	if len(failures) == 0 {
+// records is what the records of the machines that matched theirs hold, over every root.
+type records struct {
+	machines, divergences, untried int
+}
+
+// summary is the last line, and the exit code, from the steps that failed and what the records
+// that matched hold.
+func summary(failures []string, r records) (string, int) {
+	switch {
+	case len(failures) == 0 && r.machines > 0:
+		return "-- all steps passed, with " + count(r.divergences, "divergence", "divergences") + " and " + count(r.untried, "untried case", "untried cases") + " recorded", 0
+	case len(failures) == 0:
 		return "-- all steps passed", 0
 	}
 	return fmt.Sprintf("-- %d step(s) failed: %s", len(failures), strings.Join(failures, ", ")), 1

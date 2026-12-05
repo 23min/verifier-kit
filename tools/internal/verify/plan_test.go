@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -114,6 +115,102 @@ func TestConformMargin(t *testing.T) {
 	}
 }
 
+// fanRecord is a record of two divergences, the second given twice, and a case they block.
+const fanRecord = `# The fan's run at margin 1, before the build.
+error   diverges           off/spin: after spin(): spine expects ok in on, code gave rejected in off
+# change, chapter.md §2
+
+error diverges on/stop: after spin() -> stop(): spine expects ok in off, code gave ok in on
+# defect, #12
+error   untried-case       on/spin: not tried: the code diverged on the way to on, at off/spin
+error   diverges           on/stop: after spin() -> stop(): spine expects ok in off, code gave ok in on
+# defect, #12
+`
+
+func TestReadRecord(t *testing.T) {
+	r, problems := readRecord(pieceFile{shown: "spec/fan/conform.expected", data: []byte(fanRecord)})
+	want := &conformRecord{shown: "spec/fan/conform.expected", divergences: 2, untried: 1, lines: []recordLine{
+		{"error diverges off/spin: after spin(): spine expects ok in on, code gave rejected in off", 2},
+		{"error diverges on/stop: after spin() -> stop(): spine expects ok in off, code gave ok in on", 5},
+		{"error untried-case on/spin: not tried: the code diverged on the way to on, at off/spin", 7},
+		{"error diverges on/stop: after spin() -> stop(): spine expects ok in off, code gave ok in on", 8},
+	}}
+	if problems != nil || !reflect.DeepEqual(r, want) {
+		t.Errorf("readRecord(fanRecord) = %+v, %q; want %+v", r, problems, want)
+	}
+	if r, problems := readRecord(pieceFile{shown: "e", data: []byte("\r\n# nothing recorded\r\n")}); problems != nil || len(r.lines) != 0 {
+		t.Errorf("readRecord of comments alone = %+v, %q", r, problems)
+	}
+
+	bad := func(at, why string) string { return errorLine("bad-record", at, why) }
+	unclassified := "the line after a diverges line classifies it: # change, <where it is decided> or # defect, <tracker item>"
+	none := "is none of a diverges or untried-case error line, a comment or a blank"
+	for _, c := range []struct {
+		data string
+		err  error
+		want []string
+	}{
+		{err: errors.New("Is a directory"), want: []string{bad("e", "cannot be read: Is a directory")}},
+		{data: "\xff\n", want: []string{bad("e", "cannot be read: not UTF-8")}},
+		{data: "error diverges a/b: x\n", want: []string{bad("e:1", unclassified)}},
+		{data: "error diverges a/b: x\n\n# change, here\n", want: []string{bad("e:1", unclassified)}},
+		{data: "error diverges a/b: x\n#change, here\n", want: []string{bad("e:1", unclassified)}},
+		{data: "error diverges a/b: x\n# change,\n", want: []string{bad("e:1", unclassified)}},
+		{data: "error diverges a/b: x\n# fixed, later\n", want: []string{bad("e:1", unclassified)}},
+		{data: "error diverges a/b: x\n# defect, #3\n", want: nil},
+		{data: "error   adapter-failed     notes: the adapter exited\n", want: []string{bad("e:1", none)}},
+		{data: "info    coverage           25 sequences\n-- 1 errors, 2 findings\n", want: []string{bad("e:1", none), bad("e:2", none)}},
+		{data: "error diverges\nerror untried-case a/b: x\n", want: []string{bad("e:1", none)}},
+	} {
+		_, problems := readRecord(pieceFile{shown: "e", data: []byte(c.data), err: c.err})
+		if !reflect.DeepEqual(problems, c.want) {
+			t.Errorf("readRecord(%q) gave %q, want %q", c.data, problems, c.want)
+		}
+	}
+}
+
+func TestMatched(t *testing.T) {
+	r, _ := readRecord(pieceFile{shown: "spec/fan/conform.expected", data: []byte(fanRecord)})
+	s := step{name: "fan: code matches its record", cmd: &command{argv: []string{"/s", "conform"}}, record: r}
+	same := `error   diverges           off/spin: after spin(): spine expects ok in on, code gave rejected in off
+error   untried-case       on/spin: not tried: the code diverged on the way to on, at off/spin
+error   diverges           on/stop: after spin() -> stop(): spine expects ok in off, code gave ok in on
+info    coverage           9 sequences, margin 1: 4 of 6 state/event/variable cases exercised
+-- 3 errors, 4 findings
+`
+	notRecorded := errorLine("not-recorded", "spec/fan/conform.expected", "the run printed error diverges on/spin: after spin() -> spin(): spine expects ok in on, code gave ok in off")
+	notReproduced := func(n int, line string) string {
+		return errorLine("not-reproduced", "spec/fan/conform.expected:"+strconv.Itoa(n), "the run didn't print "+line)
+	}
+	stop := "error diverges on/stop: after spin() -> stop(): spine expects ok in off, code gave ok in on"
+	for _, c := range []struct {
+		o, want outcome
+	}{
+		{outcome{code: 1, out: same}, outcome{ok: true, code: 1, out: same}},
+		{outcome{code: 1, out: strings.Replace(same, "error   untried-case       on/spin: not tried: the code diverged on the way to on, at off/spin\n", "", 1) +
+			"error   diverges           on/spin: after spin() -> spin(): spine expects ok in on, code gave ok in off\n"},
+			outcome{code: 1, out: notRecorded + "\n" + notReproduced(7, "error untried-case on/spin: not tried: the code diverged on the way to on, at off/spin") + "\n"}},
+		{outcome{ok: true, out: "info    coverage           9 sequences\n-- 0 errors, 1 findings\n"},
+			outcome{out: notReproduced(2, "error diverges off/spin: after spin(): spine expects ok in on, code gave rejected in off") + "\n" +
+				notReproduced(5, stop) + "\n" + notReproduced(7, "error untried-case on/spin: not tried: the code diverged on the way to on, at off/spin") + "\n" + notReproduced(8, stop) + "\n"}},
+		{outcome{code: 1, out: "error   adapter-failed     notes: the adapter exited\n-- 1 errors, 1 findings\n"},
+			outcome{code: 1, out: "error   adapter-failed     notes: the adapter exited\n-- 1 errors, 1 findings\n"}},
+		{outcome{code: 2, out: "panic: x\n"}, outcome{code: 2, out: "panic: x\n"}},
+		{outcome{code: -1}, outcome{code: -1}},
+		{outcome{startErr: "Permission denied"}, outcome{startErr: "Permission denied"}},
+	} {
+		if got := matched(s, c.o); got != c.want {
+			t.Errorf("matched(%+v) =\n%+v, want\n%+v", c.o, got, c.want)
+		}
+		if got := judged(s, c.o); got != c.want {
+			t.Errorf("judged(%+v) = %+v, want %+v", c.o, got, c.want)
+		}
+	}
+	if o := (outcome{code: 1, out: "error x\n"}); judged(step{cmd: s.cmd}, o) != o {
+		t.Errorf("judged changed the outcome of a step that doesn't judge its run")
+	}
+}
+
 func TestPlanRoot(t *testing.T) {
 	c := config{spine: "/kit/tools/bin/spine", reports: "/reports", full: true}
 	r := rootFacts{
@@ -123,6 +220,10 @@ func TestPlanRoot(t *testing.T) {
 				margin: &pieceFile{shown: "examples/x/conformance/margin_lamp", data: []byte("2\n")},
 				layout: true, drawing: &pieceFile{shown: "examples/x/spec/lamp/drawing.svg", data: []byte("<svg/>\n")}},
 			{name: "door", checks: true, layout: true, margin: &pieceFile{shown: "examples/x/conformance/margin_door", data: []byte("two\n")}},
+			{name: "fan", adapter: &pieceFile{shown: "examples/x/conformance/adapter_fan.cmd", data: []byte("adapt\n")},
+				expected: &pieceFile{shown: "examples/x/spec/fan/conform.expected", data: []byte(fanRecord)}},
+			{name: "bell", adapter: &pieceFile{shown: "examples/x/conformance/adapter_bell.cmd", data: []byte("adapt\n")},
+				expected: &pieceFile{shown: "examples/x/spec/bell/conform.expected", data: []byte("error   diverges           a/b: x\n")}},
 		},
 		mutations: []pieceFile{{shown: "examples/x/mutation/mutate_one.cmd", data: []byte("mutate\n")}},
 	}
@@ -139,6 +240,18 @@ func TestPlanRoot(t *testing.T) {
 		"door: checks cite current spine: /kit/tools/bin/spine stale examples/x/spec/door/spine.yaml examples/x/checks/door --junit /reports/examples-x-door-stale.xml",
 		"door: code conforms to spine: fails error   no-adapter         door: examples/x/conformance/adapter_door.cmd not found | error   bad-margin         examples/x/conformance/margin_door: holds no whole number of 0 or more on one line",
 		"door: drawing matches spine: fails error   no-drawing         examples/x/spec/door/drawing.svg: not found; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/x/spec/door",
+		"unless sound: fan: other steps need a sound spine",
+		"fan: spine is sound: /kit/tools/bin/spine check examples/x/spec/fan/spine.yaml --junit /reports/examples-x-fan-check.xml",
+		"fan: behaviors match spine: skip no examples/x/spec/fan/behaviors/",
+		"fan: checks cite current spine: skip no examples/x/checks/fan/",
+		"fan: code matches its record at margin 1, 2 divergences and 1 untried case: in examples/x/: /kit/tools/bin/spine conform spec/fan/spine.yaml --adapter-cmd adapt --margin 1 --junit /reports/examples-x-fan-conform.xml",
+		"fan: drawing matches spine: skip no examples/x/spec/fan/drawing.yaml",
+		"unless sound: bell: other steps need a sound spine",
+		"bell: spine is sound: /kit/tools/bin/spine check examples/x/spec/bell/spine.yaml --junit /reports/examples-x-bell-check.xml",
+		"bell: behaviors match spine: skip no examples/x/spec/bell/behaviors/",
+		"bell: checks cite current spine: skip no examples/x/checks/bell/",
+		"bell: code matches its record: fails error   bad-record         examples/x/spec/bell/conform.expected:1: the line after a diverges line classifies it: # change, <where it is decided> or # defect, <tracker item>",
+		"bell: drawing matches spine: skip no examples/x/spec/bell/drawing.yaml",
 		"content checks: fails error   no-checks          examples/x/checks: no examples/x/checks/run.cmd",
 		"mutants killed (mutate_one): in examples/x/: mutate",
 	}
@@ -197,7 +310,8 @@ func TestVerdict(t *testing.T) {
 	run := step{name: "content checks", cmd: &command{argv: []string{"prog"}, shown: "checks/run.cmd"}}
 	spine := step{name: "lamp: spine is sound", cmd: &command{argv: []string{"/s"}}}
 	conform := step{name: "lamp: code conforms to spine", detail: " at margin 2", cmd: &command{argv: []string{"/s"}}}
-	output :="info    one\nerror   two\n-- 1 errors\n\n"
+	recorded := step{name: "fan: code matches its record", detail: " at margin 1, 2 divergences and 1 untried case", cmd: &command{argv: []string{"/s"}}}
+	output := "info    one\nerror   two\n-- 1 errors\n\n"
 	for _, c := range []struct {
 		s       step
 		o       outcome
@@ -213,6 +327,8 @@ func TestVerdict(t *testing.T) {
 		{conform, outcome{ok: true, out: output}, false, []string{"ok    lamp: code conforms to spine at margin 2"}},
 		{conform, outcome{out: output}, false, []string{"FAIL  lamp: code conforms to spine at margin 2", "      error   two", "      -- 1 errors"}},
 		{conform, outcome{startErr: "Permission denied"}, false, []string{"FAIL  lamp: code conforms to spine at margin 2", "      Permission denied"}},
+		{recorded, outcome{ok: true, out: output}, false, []string{"ok    fan: code matches its record at margin 1, 2 divergences and 1 untried case"}},
+		{recorded, outcome{out: "error   not-recorded       x\n"}, false, []string{"FAIL  fan: code matches its record at margin 1, 2 divergences and 1 untried case", "      error   not-recorded       x"}},
 		{step{name: "guard", skip: "VERIFY_BASE not set"}, outcome{}, true, []string{"skip  guard (VERIFY_BASE not set)"}},
 		{step{name: "spines found", lines: []string{"error a", "error b"}}, outcome{}, false, []string{"FAIL  spines found", "      error a", "      error b"}},
 	} {
@@ -256,11 +372,22 @@ func TestCompared(t *testing.T) {
 }
 
 func TestSummary(t *testing.T) {
-	if line, code := summary(nil); line != "-- all steps passed" || code != 0 {
-		t.Errorf("summary(nil) = %q, %d", line, code)
-	}
-	if line, code := summary([]string{"a: x", "y"}); line != "-- 2 step(s) failed: a: x, y" || code != 1 {
-		t.Errorf("summary = %q, %d", line, code)
+	for _, c := range []struct {
+		failures []string
+		r        records
+		line     string
+		code     int
+	}{
+		{nil, records{}, "-- all steps passed", 0},
+		{nil, records{machines: 2, divergences: 17, untried: 14}, "-- all steps passed, with 17 divergences and 14 untried cases recorded", 0},
+		{nil, records{machines: 1, divergences: 1, untried: 1}, "-- all steps passed, with 1 divergence and 1 untried case recorded", 0},
+		{nil, records{machines: 1}, "-- all steps passed, with 0 divergences and 0 untried cases recorded", 0},
+		{[]string{"a: x", "y"}, records{}, "-- 2 step(s) failed: a: x, y", 1},
+		{[]string{"a: x"}, records{machines: 1, divergences: 3}, "-- 1 step(s) failed: a: x", 1},
+	} {
+		if line, code := summary(c.failures, c.r); line != c.line || code != c.code {
+			t.Errorf("summary(%q, %+v) = %q, %d; want %q, %d", c.failures, c.r, line, code, c.line, c.code)
+		}
 	}
 	if label("examples/x/") != "examples/x: " || label("") != "" {
 		t.Errorf("label gave %q and %q", label("examples/x/"), label(""))

@@ -105,6 +105,31 @@ const lampFourthPress = `class Lamp:
         self.state = "broken"
 `
 
+// lampUnlit is the lamp before the build that makes it light: a press in the dark is refused, so
+// conform can't reach lit (#136).
+const lampUnlit = `class Lamp:
+    def __init__(self):
+        self.state = "dark"
+
+    def press(self):
+        if self.state != "lit":
+            raise ValueError("it won't light")
+        self.state = "dark"
+
+    def drop(self):
+        if self.state == "broken":
+            raise ValueError("broken")
+        self.state = "broken"
+`
+
+// lampRecord is lampUnlit's run, kept while the spine is ahead of it.
+const lampRecord = `# The lamp before the build that makes it light, at margin 1.
+error   diverges           dark/press: after press(): spine expects ok in lit, code gave rejected in dark
+# change, the lamp's chapter
+error   untried-case       lit/press: not tried: the code diverged on the way to lit, at dark/press
+error   untried-case       lit/drop: not tried: the code diverged on the way to lit, at dark/press
+`
+
 const lampAdapter = `from lamp import Lamp
 
 
@@ -131,6 +156,16 @@ def test_a_press_lights_it():
     lamp = Lamp()
     lamp.press()
     assert lamp.state == "lit"
+`
+
+// lampDropCheck is a check lampUnlit passes.
+const lampDropCheck = `from lamp import Lamp
+
+
+def test_a_drop_breaks_it():
+    lamp = Lamp()
+    lamp.drop()
+    assert lamp.state == "broken"
 `
 
 // pythonLamp is a root in Python, each piece a command line that calls a helper in the toolkit.
@@ -219,6 +254,40 @@ func examplesProject() files {
 	commands := commandLamp()
 	commands["conformance/margin_lamp"] = "0\n"
 
+	// a lamp that matches its record, under --full with a mutant only a difference shows (#136)
+	record := pythonLamp(false)
+	record["src/lamp.py"] = lampUnlit
+	record["spec/lamp/conform.expected"] = lampRecord
+	record["checks/lamp/test_lamp.py"] = lampDropCheck
+	record["mutation/mutants.yaml"] = "- name: a dropped lamp still works\n  file: src/lamp.py\n  find: 'self.state = \"broken\"'\n  replace: pass\n"
+
+	// a record the run differs from both ways, and one under an adapter that fails
+	recordDiffers := pythonLamp(false)
+	recordDiffers["src/lamp.py"] = lampUnlit
+	recordDiffers["checks/lamp/test_lamp.py"] = lampDropCheck
+	recordDiffers["spec/lamp/conform.expected"] = strings.Replace(lampRecord,
+		"error   untried-case       lit/drop: not tried: the code diverged on the way to lit, at dark/press\n",
+		"error   diverges           dark/drop: after drop(): spine expects ok in broken, code gave ok in dark\n# defect, #7\n", 1)
+	recordDiffers["spec/unstarted/spine.yaml"] = lampSpine
+	recordDiffers["spec/unstarted/conform.expected"] = lampRecord
+	recordDiffers["conformance/adapter_unstarted.cmd"] = "sh -c \"exit 0\"\n"
+
+	// a record for each way one can be bad; conform doesn't run
+	badRecord := commandLamp()
+	delete(badRecord, "spec/lamp/spine.yaml")
+	for m, content := range map[string]string{
+		"unreadable":   "\xff\n",
+		"unclassified": "error   diverges           dark/press: after press(): spine expects ok in lit, code gave rejected in dark\n\n# change, the lamp's chapter\n",
+		"otherlines":   "error   adapter-failed     x: exited\ninfo    coverage           6 sequences, margin 1: 4 of 6 state/event/variable cases exercised\n-- 3 errors, 4 findings\n",
+	} {
+		badRecord["spec/"+m+"/conform.expected"] = content
+	}
+	badRecord["spec/folder/conform.expected/README"] = "A folder, not a record.\n"
+	for _, m := range []string{"unreadable", "unclassified", "otherlines", "folder"} {
+		badRecord["spec/"+m+"/spine.yaml"] = lampSpine
+		badRecord["conformance/adapter_"+m+".cmd"] = "python3 conformance/lamp.py\n"
+	}
+
 	// a mutant that survives, three that are stale, and a mutation command beside them
 	mutants := pythonLamp(false)
 	mutants["mutation/mutants.yaml"] = lampMutants + `
@@ -304,6 +373,9 @@ func examplesProject() files {
 		with("examples/drawings", drawings).
 		with("examples/commands", commands).
 		with("examples/margin", margin).
+		with("examples/record", record).
+		with("examples/recorddiffers", recordDiffers).
+		with("examples/badrecord", badRecord).
 		with("examples/failing", failing).
 		with("examples/failingcommands", failingCommands).
 		with("examples/pythonnames", pythonNames(false)).
@@ -374,6 +446,8 @@ func projects(tmp string) []project {
 			r("examples/rootfiles", "--full"),
 			r("examples/drawings"), withEnv("VERIFY_VERBOSE=1", "examples/drawings"),
 			r("examples/margin"), withEnv("VERIFY_VERBOSE=1", "examples/commands"),
+			withEnv("VERIFY_VERBOSE=1", "examples/record", "--full"), withEnv("VERIFY_REPORTS=reports", "examples/record"),
+			r("examples/recorddiffers"), r("examples/badrecord"),
 			r("../outside"), r(filepath.Join(tmp, "outside"), "--full"),
 			{from: "examples", args: []string{"python"}},
 			withEnv("VERIFY_REPORTS=reports", "examples/python"),
