@@ -238,6 +238,14 @@ guarantees"):
   (prompt [F](#f-the-adapter)).
 - **You** check that it only translates, and review it like the spine: it is part of the oracle.
 
+**The margin.** Conform reaches each state by a shortest path, then tries every sequence of up to
+the margin plus one further steps. The margin is 1, unless `conformance/margin_<machine>` holds
+another whole number. Code that keeps state the adapter can't see, such as a counter, can go
+wrong only after a longer run, which a larger margin reaches, at a cost that grows exponentially
+with it (`docs/adr/0008-conform-margin.md`). The file is part of the oracle, kept from the
+builder with the adapter (step 11), and every run of the machine's conform uses it, the mutants'
+too.
+
 **When existing code disagrees with the spine,** `./verify` reports each case where it does. Most
 are tasks for the builder: the code doesn't do what you want. A divergence can also mean that the
 code's result depends on something no state records, such as an earlier event; then either the

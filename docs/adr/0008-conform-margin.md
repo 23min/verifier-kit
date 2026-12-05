@@ -1,6 +1,7 @@
 # 0008. Conform tries every case: a shortest path to each state, then a margin
 
-- Status: accepted; decision 1 extended by #93 (the empty sequence when there is no case to try)
+- Status: accepted; decision 1 extended by #93 (the empty sequence when there is no case to try);
+  decision 2 extended by #144 (a margin per machine for `./verify`)
 - Date: 2026-11-01
 - Issue: #89
 
@@ -42,6 +43,10 @@ every stop.
    so that a broken adapter or a wrong start still fails.)
 2. **`--margin K` replaces `--depth N` on `conform`:** a whole number, 0 or more, 1 unless given.
    `spine diff --depth` stays: its case-by-case comparison already covers every case.
+   (Extended on 2026-12-05, #144: `./verify` gives each machine's conform the margin in
+   `conformance/margin_<machine>`, 1 without it, on every run, the mutants' too, and names it on
+   the step's line. A project's run showed the need: margin 1 passed two divergences that margin
+   2 found, each shown only by a run of four or five steps.)
 3. **A case left untried is an error,** `untried-case`, one per case, naming it. Every case is
    tried one step past its state's path, so a case is untried only when the code diverged on the
    way there.

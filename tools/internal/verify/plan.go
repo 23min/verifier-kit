@@ -7,6 +7,7 @@ package verify
 import (
 	"fmt"
 	"path"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -82,6 +83,7 @@ type machineFacts struct {
 	behaviors bool       // spec/<machine>/behaviors/ is a folder
 	checks    bool       // checks/<machine>/ is a folder
 	adapter   *pieceFile // conformance/adapter_<machine>.cmd, or nil when there is none
+	margin    *pieceFile // conformance/margin_<machine>, or nil when there is none
 	layout    bool       // spec/<machine>/drawing.yaml exists
 	drawing   *pieceFile // spec/<machine>/drawing.svg, or nil when there is none
 }
@@ -123,9 +125,11 @@ type command struct {
 // step is one line of the run, and the lines under it. Exactly one of skip, lines, cmd and
 // mutate is set: a step that doesn't run, a step that fails without running, a program to run,
 // or the mutants in mutants.yaml to make and judge. With cmd, want is the drawing the program
-// must print, when it is spine draw.
+// must print, when it is spine draw, and detail follows the name on the step's own line, such as
+// the margin conform runs at.
 type step struct {
 	name   string
+	detail string
 	skip   string
 	lines  []string
 	cmd    *command
@@ -206,21 +210,52 @@ func planRoot(r rootFacts, c config) []group {
 	return out
 }
 
-// conformStep runs conform on a machine with its adapter's line, from the root at prefix p.
+// conformStep runs conform on a machine with its adapter's line, at its margin, from the root at
+// prefix p.
 func conformStep(m machineFacts, p, spine string, junit []string) step {
 	s := step{name: m.name + ": code conforms to spine"}
-	switch {
-	case m.adapter == nil:
-		s.lines = []string{errorLine("no-adapter", m.name, p+"conformance/adapter_"+m.name+".cmd not found")}
-	default:
-		if line, _, bad := commandLine(*m.adapter); bad != "" {
-			s.lines = []string{bad}
-		} else {
-			argv := append([]string{spine, "conform", "spec/" + m.name + "/spine.yaml", "--adapter-cmd", line}, junit...)
-			s.cmd = &command{argv: argv, dir: p, inRoot: true}
-		}
+	var line string
+	if m.adapter == nil {
+		s.lines = append(s.lines, errorLine("no-adapter", m.name, p+"conformance/adapter_"+m.name+".cmd not found"))
+	} else if l, _, bad := commandLine(*m.adapter); bad != "" {
+		s.lines = append(s.lines, bad)
+	} else {
+		line = l
 	}
+	k, bad := conformMargin(m.margin)
+	if bad != "" {
+		s.lines = append(s.lines, bad)
+	}
+	if s.lines != nil {
+		return s
+	}
+	argv := append([]string{spine, "conform", "spec/" + m.name + "/spine.yaml", "--adapter-cmd", line, "--margin", k}, junit...)
+	s.cmd = &command{argv: argv, dir: p, inRoot: true}
+	s.detail = " at margin " + k
 	return s
+}
+
+// conformMargin reads a machine's margin file, conformance/margin_<machine>: one whole number of
+// 0 or more, in the digits 0 to 9, on one line, with one line ending after it at most. Without
+// the file the margin is 1, conform's own. bad is the bad-margin error line when the file holds
+// no such number.
+func conformMargin(f *pieceFile) (k, bad string) {
+	if f == nil {
+		return "1", ""
+	}
+	if f.err != nil {
+		return "", errorLine("bad-margin", f.shown, "cannot be read: "+f.err.Error())
+	}
+	text := string(f.data)
+	line, found := strings.CutSuffix(text, "\r\n")
+	if !found {
+		line = strings.TrimSuffix(text, "\n")
+	}
+	n, err := strconv.Atoi(line)
+	if line == "" || strings.Trim(line, "0123456789") != "" || err != nil {
+		return "", errorLine("bad-margin", f.shown, "holds no whole number of 0 or more on one line")
+	}
+	return strconv.Itoa(n), ""
 }
 
 // drawingStep checks that a machine's drawing.svg is what spine draw makes of its spine and
@@ -341,11 +376,11 @@ func verdict(s step, o outcome, verbose bool) []string {
 	case s.lines != nil:
 		return failed(s.name, s.lines)
 	case o.startErr != "":
-		return failed(s.name, []string{startFailure(s.cmd, o.startErr)})
+		return failed(s.name+s.detail, []string{startFailure(s.cmd, o.startErr)})
 	}
-	head := "ok    " + s.name
+	head := "ok    " + s.name + s.detail
 	if !o.ok {
-		head = "FAIL  " + s.name
+		head = "FAIL  " + s.name + s.detail
 	} else if !verbose {
 		return []string{head}
 	}

@@ -82,14 +82,47 @@ func TestCommandLine(t *testing.T) {
 	}
 }
 
+func TestConformMargin(t *testing.T) {
+	bad := errorLine("bad-margin", "r/conformance/margin_x", "holds no whole number of 0 or more on one line")
+	for _, c := range []struct {
+		data string
+		err  error
+		k    string
+		bad  string
+	}{
+		{data: "2\n", k: "2"},
+		{data: "0", k: "0"},
+		{data: "007\r\n", k: "7"},
+		{data: "", bad: bad},
+		{data: "\n", bad: bad},
+		{data: " 2\n", bad: bad},
+		{data: "+2\n", bad: bad},
+		{data: "-1\n", bad: bad},
+		{data: "2\n\n", bad: bad},
+		{data: "1\n2\n", bad: bad},
+		{data: "two\n", bad: bad},
+		{data: "99999999999999999999\n", bad: bad},
+		{err: errors.New("Is a directory"), bad: errorLine("bad-margin", "r/conformance/margin_x", "cannot be read: Is a directory")},
+	} {
+		k, b := conformMargin(&pieceFile{shown: "r/conformance/margin_x", data: []byte(c.data), err: c.err})
+		if k != c.k || b != c.bad {
+			t.Errorf("conformMargin(%q) = %q, %q; want %q, %q", c.data, k, b, c.k, c.bad)
+		}
+	}
+	if k, b := conformMargin(nil); k != "1" || b != "" {
+		t.Errorf("conformMargin(nil) = %q, %q; want 1", k, b)
+	}
+}
+
 func TestPlanRoot(t *testing.T) {
 	c := config{spine: "/kit/tools/bin/spine", reports: "/reports", full: true}
 	r := rootFacts{
 		prefix: "examples/x/",
 		machines: []machineFacts{
 			{name: "lamp", behaviors: true, adapter: &pieceFile{shown: "examples/x/conformance/adapter_lamp.cmd", data: []byte("adapt 'a b'\n")},
+				margin: &pieceFile{shown: "examples/x/conformance/margin_lamp", data: []byte("2\n")},
 				layout: true, drawing: &pieceFile{shown: "examples/x/spec/lamp/drawing.svg", data: []byte("<svg/>\n")}},
-			{name: "door", checks: true, layout: true},
+			{name: "door", checks: true, layout: true, margin: &pieceFile{shown: "examples/x/conformance/margin_door", data: []byte("two\n")}},
 		},
 		mutations: []pieceFile{{shown: "examples/x/mutation/mutate_one.cmd", data: []byte("mutate\n")}},
 	}
@@ -98,13 +131,13 @@ func TestPlanRoot(t *testing.T) {
 		"lamp: spine is sound: /kit/tools/bin/spine check examples/x/spec/lamp/spine.yaml --junit /reports/examples-x-lamp-check.xml",
 		"lamp: behaviors match spine: /kit/tools/bin/spine behaviors examples/x/spec/lamp/spine.yaml examples/x/spec/lamp/behaviors --junit /reports/examples-x-lamp-behaviors.xml",
 		"lamp: checks cite current spine: skip no examples/x/checks/lamp/",
-		"lamp: code conforms to spine: in examples/x/: /kit/tools/bin/spine conform spec/lamp/spine.yaml --adapter-cmd adapt 'a b' --junit /reports/examples-x-lamp-conform.xml",
+		"lamp: code conforms to spine at margin 2: in examples/x/: /kit/tools/bin/spine conform spec/lamp/spine.yaml --adapter-cmd adapt 'a b' --margin 2 --junit /reports/examples-x-lamp-conform.xml",
 		"lamp: drawing matches spine: /kit/tools/bin/spine draw examples/x/spec/lamp/spine.yaml examples/x/spec/lamp/drawing.yaml, printing examples/x/spec/lamp/drawing.svg",
 		"unless sound: door: other steps need a sound spine",
 		"door: spine is sound: /kit/tools/bin/spine check examples/x/spec/door/spine.yaml --junit /reports/examples-x-door-check.xml",
 		"door: behaviors match spine: skip no examples/x/spec/door/behaviors/",
 		"door: checks cite current spine: /kit/tools/bin/spine stale examples/x/spec/door/spine.yaml examples/x/checks/door --junit /reports/examples-x-door-stale.xml",
-		"door: code conforms to spine: fails error   no-adapter         door: examples/x/conformance/adapter_door.cmd not found",
+		"door: code conforms to spine: fails error   no-adapter         door: examples/x/conformance/adapter_door.cmd not found | error   bad-margin         examples/x/conformance/margin_door: holds no whole number of 0 or more on one line",
 		"door: drawing matches spine: fails error   no-drawing         examples/x/spec/door/drawing.svg: not found; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/x/spec/door",
 		"content checks: fails error   no-checks          examples/x/checks: no examples/x/checks/run.cmd",
 		"mutants killed (mutate_one): in examples/x/: mutate",
@@ -151,7 +184,7 @@ func describe(groups []group) []string {
 			case s.want != nil:
 				out = append(out, s.name+": "+strings.Join(s.cmd.argv, " ")+", printing "+s.want.shown)
 			case s.cmd.inRoot:
-				out = append(out, s.name+": in "+s.cmd.dir+": "+strings.Join(s.cmd.argv, " "))
+				out = append(out, s.name+s.detail+": in "+s.cmd.dir+": "+strings.Join(s.cmd.argv, " "))
 			default:
 				out = append(out, s.name+": "+strings.Join(s.cmd.argv, " "))
 			}
@@ -163,7 +196,8 @@ func describe(groups []group) []string {
 func TestVerdict(t *testing.T) {
 	run := step{name: "content checks", cmd: &command{argv: []string{"prog"}, shown: "checks/run.cmd"}}
 	spine := step{name: "lamp: spine is sound", cmd: &command{argv: []string{"/s"}}}
-	output := "info    one\nerror   two\n-- 1 errors\n\n"
+	conform := step{name: "lamp: code conforms to spine", detail: " at margin 2", cmd: &command{argv: []string{"/s"}}}
+	output :="info    one\nerror   two\n-- 1 errors\n\n"
 	for _, c := range []struct {
 		s       step
 		o       outcome
@@ -176,6 +210,9 @@ func TestVerdict(t *testing.T) {
 		{run, outcome{}, false, []string{"FAIL  content checks", "      "}},
 		{run, outcome{startErr: "No such file or directory"}, false, []string{"FAIL  content checks", "      error   bad-command        checks/run.cmd: cannot run prog: No such file or directory"}},
 		{spine, outcome{startErr: "Permission denied"}, false, []string{"FAIL  lamp: spine is sound", "      Permission denied"}},
+		{conform, outcome{ok: true, out: output}, false, []string{"ok    lamp: code conforms to spine at margin 2"}},
+		{conform, outcome{out: output}, false, []string{"FAIL  lamp: code conforms to spine at margin 2", "      error   two", "      -- 1 errors"}},
+		{conform, outcome{startErr: "Permission denied"}, false, []string{"FAIL  lamp: code conforms to spine at margin 2", "      Permission denied"}},
 		{step{name: "guard", skip: "VERIFY_BASE not set"}, outcome{}, true, []string{"skip  guard (VERIFY_BASE not set)"}},
 		{step{name: "spines found", lines: []string{"error a", "error b"}}, outcome{}, false, []string{"FAIL  spines found", "      error a", "      error b"}},
 	} {
@@ -249,7 +286,7 @@ func TestPlanMutants(t *testing.T) {
 	got := describe(planRoot(r, config{spine: "/s", reports: "/reports", full: true}))
 	want := []string{
 		"mutants killed (mutants.yaml): 1 mutants of x/mutation/mutants.yaml, each through " +
-			"lamp: code conforms to spine: in x/: /s conform spec/lamp/spine.yaml --adapter-cmd adapt | " +
+			"lamp: code conforms to spine at margin 1: in x/: /s conform spec/lamp/spine.yaml --adapter-cmd adapt --margin 1 | " +
 			"door: code conforms to spine: fails error   no-adapter         door: x/conformance/adapter_door.cmd not found | " +
 			"content checks: in x/: run",
 		"mutants killed (mutate_tool): in x/: tool",

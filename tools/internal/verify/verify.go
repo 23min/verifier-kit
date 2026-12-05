@@ -39,6 +39,11 @@ shell, with the toolkit's folder first on its PATH, so a line can name a helper 
 adapter_shim.py or run_checks.py, and with VERIFY_SPINE set to the command line that runs
 spine; checks pass when it exits 0.
 
+Conform runs at each machine's margin, conformance/margin_<machine>, one whole number, or 1
+without the file: from the shortest path to each state, it tries every sequence of up to
+margin+1 further steps. A larger margin finds more hidden state, at a cost that grows
+exponentially. The conform step's line names the margin it ran at.
+
 The mutants are mutation/mutants.yaml, a list of edits to src/, each a name, file, find and
 replace. With --full, each mutant is made in a copy of the root, and the oracle must catch it:
 conform or the content checks must fail there, though they pass on the code as it is. A
@@ -430,6 +435,9 @@ func (sh *shell) facts(p string) rootFacts {
 		}
 		if f := filepath.Join(root, "conformance", "adapter_"+m+".cmd"); isFile(f) {
 			mf.adapter = readPiece(f, p+"conformance/adapter_"+m+".cmd")
+		}
+		if f := filepath.Join(root, "conformance", "margin_"+m); exists(f) {
+			mf.margin = readPiece(f, p+"conformance/margin_"+m)
 		}
 		r.machines = append(r.machines, mf)
 	}

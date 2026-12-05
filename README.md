@@ -97,7 +97,7 @@ git checkout examples/notes/src  # put it back
 The second run fails with lines such as:
 
 ```
-FAIL  notes: code conforms to spine
+FAIL  notes: code conforms to spine at margin 1
       error   diverges           draft/trash role=owner: after trash(role=owner): spine expects rejected in draft, code gave ok in trashed
 ```
 
