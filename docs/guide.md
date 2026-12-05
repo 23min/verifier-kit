@@ -246,31 +246,46 @@ with it (`docs/adr/0008-conform-margin.md`). The file is part of the oracle, kep
 builder with the adapter (step 11), and every run of the machine's conform uses it, the mutants'
 too.
 
-**When existing code disagrees with the spine,** `./verify` reports each case where it does. Most
-are tasks for the builder: the code doesn't do what you want. A divergence can also mean that the
-code's result depends on something no state records, such as an earlier event; then either the
-code is wrong or the spine lacks a state, and that decision is yours. A spine that lacks a state
-changes through its chapter (step 13). Until the first build fixes every disagreement,
-`./verify` fails on your main branch. Write the checks first (step 9), then have the
-builder fix the code (step 12), and only then add mutants (step 10) and turn on the gates
-(step 11): mutants can't run while the code fails the oracle, and a gate would block your own
-oracle changes.
+**When existing code disagrees with the spine,** `./verify` reports each case where it does. Each
+is a change the spine makes that isn't built yet, or a defect in the code. A divergence can also
+mean that the code's result depends on something no state records, such as an earlier event;
+then either the code is wrong or the spine lacks a state, and that decision is yours. A spine that
+lacks a state changes through its chapter (step 13).
 
-**When the spine describes a design you haven't built,** today's code departs from it on
-purpose, and a run against it is a record of where. Keep one in `spec/<machine>/conform.md`
-(`docs/reference/records.md`, "A conform run kept before building"), run with the toolkit's
-folder first on `PATH`, as `./verify` runs it:
+Until a build fixes them, `./verify` fails on your main branch, unless you record them. Without a
+record, write the checks first (step 9), then have the builder fix the code (step 12), and only
+then add mutants (step 10) and turn on the gates (step 11): mutants can't run while the code fails
+the oracle, and a gate would block your own oracle changes.
+
+**A record** is `spec/<machine>/conform.expected`: the error lines of one conform run, which
+`./verify` then holds the code to (the tool contract, `./verify`). It passes while the code gives
+exactly those lines and fails on a new one or on one that no longer occurs, so you can add mutants
+and turn on the gates before the build. Make it from a run at the machine's margin, with the
+toolkit's folder first on `PATH`, as `./verify` runs it:
 
 ```sh
 PATH="$PWD/.verifier-kit:$PATH" .verifier-kit/bin/spine conform spec/<machine>/spine.yaml \
-  --adapter-cmd "$(cat conformance/adapter_<machine>.cmd)"
+  --adapter-cmd "$(cat conformance/adapter_<machine>.cmd)" --margin <K> | grep '^error'
 ```
 
-Each divergence is a change the design makes, citing where it is decided, or a defect, with its
-tracker item. A case conform couldn't try names the divergence that blocks it: it is listed
-with that divergence, not classified, and is tried once the code no longer diverges there.
-Remove the record in a change of your own once conform passes; the builder can't, as it is
-under `spec/`.
+After each `diverges` line, add a line that says what it is: `# change, <where it is decided>`, or
+`# defect, <tracker item>`. A case conform couldn't try names the divergence that blocks it and
+needs no line of its own; it is tried once the code no longer diverges there. Keep the facts of the
+run beside it in `spec/<machine>/conform.md` (`docs/reference/records.md`, "A conform run kept
+before building"). Both are under `spec/`, so the builder can't change them. A build un-pends the
+lines it is to fix (step 12), and you remove both files once conform passes.
+
+**Choosing the margin.** A record shows the lowest margin that finds what a deeper run finds:
+
+1. Make the record from one deep run, such as `--margin 4`.
+2. Set `conformance/margin_<machine>` to 1 and run `./verify`. A `not-reproduced` line is a
+   divergence that margin misses.
+3. Raise the margin until `./verify` passes. The lowest margin that passes finds everything the
+   deep run found, at the least cost.
+
+Run it again before calling a machine done. If a lower margin reaches a divergence by another
+path, the same case shows as two lines, one `not-recorded` and one `not-reproduced`. `conform.md`
+records the deep run and the margin chosen.
 
 ## 9. Content checks
 
@@ -372,6 +387,16 @@ the Stop hook runs `./verify` and sends it back with the failing lines; after fi
   mutant that survives on the builder's pull request is a gap in the oracle, not in the code:
   close it on a branch of your own (steps 9 and 10), and the builder's branch picks it up.
 - **After the merge,** add mutants for the rules the code now enforces (step 10).
+
+**When a machine has a record** (step 8), a build first un-pends what it is to fix. At its start,
+you delete from `conform.expected` the lines it is to make go away, with the `untried-case` lines
+they block, on the branch the build merges into, such as an epic's; the builder works until
+`./verify` passes there. Every other line stays, on every machine, so a build that touches code
+behind several machines is checked against all of them. The cases those lines blocked are tried
+once the code gets there, and must conform too. Without such a branch, delete the lines on main,
+which then fails on exactly those lines until the build merges. When a fix changes the path by
+which conform reaches a recorded case, its line changes and shows twice, `not-recorded` and
+`not-reproduced`: make the record again.
 
 **When the builder is a person,** they work on a branch of their own and change `src/` until
 `./verify` passes. The git hook runs the fast checks before each commit, and CI runs
@@ -586,5 +611,7 @@ mutant that survives. Don't change anything else.
 <the task>. You are on the branch build/<task>; change only src/, and the manifest and lock
 file when you need a package. ./verify decides when you are done: when you try to finish, it
 runs and sends you back with what fails. The spec, the checks, the adapter, the mutants and the
-toolkit are fixed. If the spec looks wrong, stop and say so instead of working around it.
+toolkit are fixed. If the spec looks wrong, stop and say so instead of working around it. A
+not-reproduced line is a recorded case the code no longer gives, which is for the owner of the
+record: stop and report it.
 ```
