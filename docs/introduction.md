@@ -233,8 +233,9 @@ finish: four lines changed in `src/`. The agent never chose to run the checks; t
 
 - **What the adapter can't see.** Conform's guarantee holds as long as what `observe` reports
   decides what the code does next. A counter the adapter can't see can hide a bug, such as one
-  that only a third restore of a note sets off. Each step of `--margin` rules out one more such
-  hidden state, at about four times the runs, and state that only a refusal changes, such as a
+  that only a third restore of a note sets off. Each step of the margin, set for a machine in
+  `conformance/margin_<machine>`, rules out one more such hidden state, at about four times the
+  runs, and state that only a refusal changes, such as a
   lockout after three refused attempts, is never reached
   ([ADR 0008](adr/0008-conform-margin.md)). Making such state observable rules it out instead.
 - **One lifecycle at a time.** Conform doesn't run clients against each other. Concurrency needs

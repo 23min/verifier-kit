@@ -168,7 +168,8 @@ language is its own program. Details in `docs/reference/tool-contract.md`.
 `spine conform` tries every case of every live state, every event with every combination of
 variable values: it reaches each state by the first shortest path to it, then runs every sequence
 of up to K+1 further steps, K being the margin, 1 unless `--margin` says otherwise
-(`docs/adr/0008-conform-margin.md`). When the spine declares outputs, each step is compared by
+(`docs/adr/0008-conform-margin.md`); `./verify` gives each machine the margin in
+`conformance/margin_<machine>`, when there is one (#144). When the spine declares outputs, each step is compared by
 what it sent as well as by its answer and the state it left. A case it couldn't try, because the
 code diverged on the way there, is an `untried-case` error, which names that divergence. That
 catches every implementation with up to K states the spine doesn't have (Vasilevskii 1973, Chow

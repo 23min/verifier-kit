@@ -86,6 +86,25 @@ func lampCode(stuck bool) string {
 `
 }
 
+// lampFourthPress is the lamp; its fourth press leaves it lit. Only a run of four presses shows
+// it: one to reach lit, then three more, which takes margin 2 (#144).
+const lampFourthPress = `class Lamp:
+    def __init__(self):
+        self.state = "dark"
+        self.presses = 0
+
+    def press(self):
+        if self.state == "broken":
+            raise ValueError("broken")
+        self.presses += 1
+        self.state = "lit" if self.state == "dark" or self.presses == 4 else "dark"
+
+    def drop(self):
+        if self.state == "broken":
+            raise ValueError("broken")
+        self.state = "broken"
+`
+
 const lampAdapter = `from lamp import Lamp
 
 
@@ -186,6 +205,19 @@ func examplesProject() files {
 		badCommands["spec/"+m+"/spine.yaml"] = lampSpine
 		badCommands["conformance/adapter_"+m+".cmd"] = line
 	}
+	for _, m := range []string{"badmargin", "foldermargin"} {
+		badCommands["spec/"+m+"/spine.yaml"] = lampSpine
+		badCommands["conformance/adapter_"+m+".cmd"] = "python3 conformance/lamp.py\n"
+	}
+	badCommands["conformance/margin_badmargin"] = "two\n"
+	badCommands["conformance/margin_foldermargin/README"] = "A folder, not a margin.\n"
+
+	// a margin that sees what the default doesn't, and one below it that passes (#144)
+	margin := pythonLamp(false)
+	margin["src/lamp.py"] = lampFourthPress
+	margin["conformance/margin_lamp"] = "2\n"
+	commands := commandLamp()
+	commands["conformance/margin_lamp"] = "0\n"
 
 	// a mutant that survives, three that are stale, and a mutation command beside them
 	mutants := pythonLamp(false)
@@ -270,7 +302,8 @@ func examplesProject() files {
 		with("examples/emptymutants", emptyMutants).
 		with("examples/rootfiles", rootFiles).
 		with("examples/drawings", drawings).
-		with("examples/commands", commandLamp()).
+		with("examples/commands", commands).
+		with("examples/margin", margin).
 		with("examples/failing", failing).
 		with("examples/failingcommands", failingCommands).
 		with("examples/pythonnames", pythonNames(false)).
@@ -340,6 +373,7 @@ func projects(tmp string) []project {
 			r("examples/emptymutants", "--full"),
 			r("examples/rootfiles", "--full"),
 			r("examples/drawings"), withEnv("VERIFY_VERBOSE=1", "examples/drawings"),
+			r("examples/margin"), withEnv("VERIFY_VERBOSE=1", "examples/commands"),
 			r("../outside"), r(filepath.Join(tmp, "outside"), "--full"),
 			{from: "examples", args: []string{"python"}},
 			withEnv("VERIFY_REPORTS=reports", "examples/python"),

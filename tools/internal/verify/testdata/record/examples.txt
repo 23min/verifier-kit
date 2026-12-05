@@ -3,12 +3,24 @@ exit 1
 --- stdout
 | skip  guard (VERIFY_BASE not set)
 | == examples/badcommands
+| ok    badmargin: spine is sound
+| skip  badmargin: behaviors match spine (no examples/badcommands/spec/badmargin/behaviors/)
+| skip  badmargin: checks cite current spine (no examples/badcommands/checks/badmargin/)
+| FAIL  badmargin: code conforms to spine
+|       error   bad-margin         examples/badcommands/conformance/margin_badmargin: holds no whole number of 0 or more on one line
+| skip  badmargin: drawing matches spine (no examples/badcommands/spec/badmargin/drawing.yaml)
 | ok    empty: spine is sound
 | skip  empty: behaviors match spine (no examples/badcommands/spec/empty/behaviors/)
 | skip  empty: checks cite current spine (no examples/badcommands/checks/empty/)
 | FAIL  empty: code conforms to spine
 |       error   bad-command        examples/badcommands/conformance/adapter_empty.cmd: the command is empty
 | skip  empty: drawing matches spine (no examples/badcommands/spec/empty/drawing.yaml)
+| ok    foldermargin: spine is sound
+| skip  foldermargin: behaviors match spine (no examples/badcommands/spec/foldermargin/behaviors/)
+| skip  foldermargin: checks cite current spine (no examples/badcommands/checks/foldermargin/)
+| FAIL  foldermargin: code conforms to spine
+|       error   bad-margin         examples/badcommands/conformance/margin_foldermargin: cannot be read: Is a directory
+| skip  foldermargin: drawing matches spine (no examples/badcommands/spec/foldermargin/drawing.yaml)
 | ok    twolines: spine is sound
 | skip  twolines: behaviors match spine (no examples/badcommands/spec/twolines/behaviors/)
 | skip  twolines: checks cite current spine (no examples/badcommands/checks/twolines/)
@@ -34,7 +46,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/badmutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -42,7 +54,7 @@ exit 1
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/commands/spec/lamp/behaviors/)
 | skip  lamp: checks cite current spine (no examples/commands/checks/lamp/)
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 0
 | skip  lamp: drawing matches spine (no examples/commands/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -50,18 +62,18 @@ exit 1
 | ok    folder: spine is sound
 | skip  folder: behaviors match spine (no examples/drawings/spec/folder/behaviors/)
 | skip  folder: checks cite current spine (no examples/drawings/checks/folder/)
-| ok    folder: code conforms to spine
+| ok    folder: code conforms to spine at margin 1
 | FAIL  folder: drawing matches spine
 |       error   no-drawing         examples/drawings/spec/folder/drawing.svg: cannot be read: Is a directory
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | ok    lamp: drawing matches spine
 | ok    refused: spine is sound
 | skip  refused: behaviors match spine (no examples/drawings/spec/refused/behaviors/)
 | skip  refused: checks cite current spine (no examples/drawings/checks/refused/)
-| ok    refused: code conforms to spine
+| ok    refused: code conforms to spine at margin 1
 | FAIL  refused: drawing matches spine
 |       error   missing-key        examples/drawings/spec/refused/drawing.yaml: states: "lit" has no centre
 |       error   missing-key        examples/drawings/spec/refused/drawing.yaml: states: "broken" has no centre
@@ -69,13 +81,13 @@ exit 1
 | ok    stale: spine is sound
 | skip  stale: behaviors match spine (no examples/drawings/spec/stale/behaviors/)
 | skip  stale: checks cite current spine (no examples/drawings/checks/stale/)
-| ok    stale: code conforms to spine
+| ok    stale: code conforms to spine at margin 1
 | FAIL  stale: drawing matches spine
 |       error   stale-drawing      examples/drawings/spec/stale/drawing.svg: differs from what spine draw makes of spine.yaml and drawing.yaml; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/drawings/spec/stale
 | ok    undrawn: spine is sound
 | skip  undrawn: behaviors match spine (no examples/drawings/spec/undrawn/behaviors/)
 | skip  undrawn: checks cite current spine (no examples/drawings/checks/undrawn/)
-| ok    undrawn: code conforms to spine
+| ok    undrawn: code conforms to spine at margin 1
 | FAIL  undrawn: drawing matches spine
 |       error   no-drawing         examples/drawings/spec/undrawn/drawing.svg: not found; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/drawings/spec/undrawn
 | ok    content checks
@@ -90,7 +102,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/emptymutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -98,7 +110,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| FAIL  lamp: code conforms to spine
+| FAIL  lamp: code conforms to spine at margin 1
 |       error   diverges           lit/press: after press() -> press(): spine expects ok in dark, code gave ok in lit
 |       -- 1 errors, 2 findings
 | skip  lamp: drawing matches spine (no examples/failing/spec/lamp/drawing.yaml)
@@ -111,12 +123,22 @@ exit 1
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/failingcommands/spec/lamp/behaviors/)
 | skip  lamp: checks cite current spine (no examples/failingcommands/checks/lamp/)
-| FAIL  lamp: code conforms to spine
+| FAIL  lamp: code conforms to spine at margin 1
 |       error   diverges           lit/press: after press() -> press(): spine expects ok in dark, code gave ok in lit
 |       -- 1 errors, 2 findings
 | skip  lamp: drawing matches spine (no examples/failingcommands/spec/lamp/drawing.yaml)
 | FAIL  content checks
 |       1 of 2 checks failed
+| skip  mutants killed (fast mode; --full runs them)
+| == examples/margin
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| FAIL  lamp: code conforms to spine at margin 2
+|       error   diverges           lit/press: after press() -> press() -> press() -> press(): spine expects ok in dark, code gave ok in lit
+|       -- 1 errors, 2 findings
+| skip  lamp: drawing matches spine (no examples/margin/spec/lamp/drawing.yaml)
+| ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
 | == examples/missing
 | ok    lamp: spine is sound
@@ -132,7 +154,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/mutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -140,7 +162,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/python/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -158,7 +180,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/rootfiles/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -169,7 +191,7 @@ exit 1
 | skip  lamp: other steps need a sound spine
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
-| -- 20 step(s) failed: examples/badcommands: empty: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/unsound: lamp: spine is sound
+| -- 23 step(s) failed: examples/badcommands: badmargin: code conforms to spine, examples/badcommands: empty: code conforms to spine, examples/badcommands: foldermargin: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/margin: lamp: code conforms to spine, examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/unsound: lamp: spine is sound
 |
 --- stderr
 |
@@ -181,7 +203,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no $TMP/outside/spec/lamp/drawing.yaml)
 | ok    content checks
 | ok    mutants killed (mutants.yaml)
@@ -201,12 +223,24 @@ exit 1
 --- stdout
 | skip  guard (VERIFY_BASE not set)
 | == examples/badcommands
+| ok    badmargin: spine is sound
+| skip  badmargin: behaviors match spine (no examples/badcommands/spec/badmargin/behaviors/)
+| skip  badmargin: checks cite current spine (no examples/badcommands/checks/badmargin/)
+| FAIL  badmargin: code conforms to spine
+|       error   bad-margin         examples/badcommands/conformance/margin_badmargin: holds no whole number of 0 or more on one line
+| skip  badmargin: drawing matches spine (no examples/badcommands/spec/badmargin/drawing.yaml)
 | ok    empty: spine is sound
 | skip  empty: behaviors match spine (no examples/badcommands/spec/empty/behaviors/)
 | skip  empty: checks cite current spine (no examples/badcommands/checks/empty/)
 | FAIL  empty: code conforms to spine
 |       error   bad-command        examples/badcommands/conformance/adapter_empty.cmd: the command is empty
 | skip  empty: drawing matches spine (no examples/badcommands/spec/empty/drawing.yaml)
+| ok    foldermargin: spine is sound
+| skip  foldermargin: behaviors match spine (no examples/badcommands/spec/foldermargin/behaviors/)
+| skip  foldermargin: checks cite current spine (no examples/badcommands/checks/foldermargin/)
+| FAIL  foldermargin: code conforms to spine
+|       error   bad-margin         examples/badcommands/conformance/margin_foldermargin: cannot be read: Is a directory
+| skip  foldermargin: drawing matches spine (no examples/badcommands/spec/foldermargin/drawing.yaml)
 | ok    twolines: spine is sound
 | skip  twolines: behaviors match spine (no examples/badcommands/spec/twolines/behaviors/)
 | skip  twolines: checks cite current spine (no examples/badcommands/checks/twolines/)
@@ -233,7 +267,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/badmutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | FAIL  mutants killed (mutants.yaml)
@@ -249,7 +283,7 @@ exit 1
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/commands/spec/lamp/behaviors/)
 | skip  lamp: checks cite current spine (no examples/commands/checks/lamp/)
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 0
 | skip  lamp: drawing matches spine (no examples/commands/spec/lamp/drawing.yaml)
 | ok    content checks
 | ok    mutants killed (mutate_lamp)
@@ -257,18 +291,18 @@ exit 1
 | ok    folder: spine is sound
 | skip  folder: behaviors match spine (no examples/drawings/spec/folder/behaviors/)
 | skip  folder: checks cite current spine (no examples/drawings/checks/folder/)
-| ok    folder: code conforms to spine
+| ok    folder: code conforms to spine at margin 1
 | FAIL  folder: drawing matches spine
 |       error   no-drawing         examples/drawings/spec/folder/drawing.svg: cannot be read: Is a directory
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | ok    lamp: drawing matches spine
 | ok    refused: spine is sound
 | skip  refused: behaviors match spine (no examples/drawings/spec/refused/behaviors/)
 | skip  refused: checks cite current spine (no examples/drawings/checks/refused/)
-| ok    refused: code conforms to spine
+| ok    refused: code conforms to spine at margin 1
 | FAIL  refused: drawing matches spine
 |       error   missing-key        examples/drawings/spec/refused/drawing.yaml: states: "lit" has no centre
 |       error   missing-key        examples/drawings/spec/refused/drawing.yaml: states: "broken" has no centre
@@ -276,13 +310,13 @@ exit 1
 | ok    stale: spine is sound
 | skip  stale: behaviors match spine (no examples/drawings/spec/stale/behaviors/)
 | skip  stale: checks cite current spine (no examples/drawings/checks/stale/)
-| ok    stale: code conforms to spine
+| ok    stale: code conforms to spine at margin 1
 | FAIL  stale: drawing matches spine
 |       error   stale-drawing      examples/drawings/spec/stale/drawing.svg: differs from what spine draw makes of spine.yaml and drawing.yaml; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/drawings/spec/stale
 | ok    undrawn: spine is sound
 | skip  undrawn: behaviors match spine (no examples/drawings/spec/undrawn/behaviors/)
 | skip  undrawn: checks cite current spine (no examples/drawings/checks/undrawn/)
-| ok    undrawn: code conforms to spine
+| ok    undrawn: code conforms to spine at margin 1
 | FAIL  undrawn: drawing matches spine
 |       error   no-drawing         examples/drawings/spec/undrawn/drawing.svg: not found; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/drawings/spec/undrawn
 | ok    content checks
@@ -298,7 +332,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/emptymutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | FAIL  mutants killed (mutants.yaml)
@@ -307,7 +341,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| FAIL  lamp: code conforms to spine
+| FAIL  lamp: code conforms to spine at margin 1
 |       error   diverges           lit/press: after press() -> press(): spine expects ok in dark, code gave ok in lit
 |       -- 1 errors, 2 findings
 | skip  lamp: drawing matches spine (no examples/failing/spec/lamp/drawing.yaml)
@@ -322,7 +356,7 @@ exit 1
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/failingcommands/spec/lamp/behaviors/)
 | skip  lamp: checks cite current spine (no examples/failingcommands/checks/lamp/)
-| FAIL  lamp: code conforms to spine
+| FAIL  lamp: code conforms to spine at margin 1
 |       error   diverges           lit/press: after press() -> press(): spine expects ok in dark, code gave ok in lit
 |       -- 1 errors, 2 findings
 | skip  lamp: drawing matches spine (no examples/failingcommands/spec/lamp/drawing.yaml)
@@ -330,6 +364,18 @@ exit 1
 |       1 of 2 checks failed
 | FAIL  mutants killed (mutate_lamp)
 |       1 mutant survived
+| == examples/margin
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| FAIL  lamp: code conforms to spine at margin 2
+|       error   diverges           lit/press: after press() -> press() -> press() -> press(): spine expects ok in dark, code gave ok in lit
+|       -- 1 errors, 2 findings
+| skip  lamp: drawing matches spine (no examples/margin/spec/lamp/drawing.yaml)
+| ok    content checks
+| FAIL  mutants killed (mutants.yaml)
+|       error   oracle-fails       examples/margin/mutation/mutants.yaml: on the code as it is, lamp: code conforms to spine failed; first: error diverges lit/press: after press() -> press() -> press() -> press(): spine expects ok in dark, code gave ok in lit
+|       -- 1 errors, 0 mutants
 | == examples/missing
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/missing/spec/lamp/behaviors/)
@@ -345,7 +391,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/mutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | FAIL  mutants killed (mutants.yaml)
@@ -359,7 +405,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/python/spec/lamp/drawing.yaml)
 | ok    content checks
 | ok    mutants killed (mutants.yaml)
@@ -378,7 +424,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/rootfiles/spec/lamp/drawing.yaml)
 | ok    content checks
 | ok    mutants killed (mutants.yaml)
@@ -390,7 +436,7 @@ exit 1
 | ok    content checks
 | FAIL  mutants killed
 |       error   no-mutation        examples/unsound/mutation: no examples/unsound/mutation/mutants.yaml or mutate_*.cmd
-| -- 30 step(s) failed: examples/badcommands: empty: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/badcommands: mutants killed (mutate_one), examples/badmutants: mutants killed (mutants.yaml), examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/empty: mutants killed, examples/emptymutants: mutants killed (mutants.yaml), examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failing: mutants killed (mutants.yaml), examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/failingcommands: mutants killed (mutate_lamp), examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/missing: mutants killed, examples/mutants: mutants killed (mutants.yaml), examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/pythonnames: mutants killed, examples/unsound: lamp: spine is sound, examples/unsound: mutants killed
+| -- 34 step(s) failed: examples/badcommands: badmargin: code conforms to spine, examples/badcommands: empty: code conforms to spine, examples/badcommands: foldermargin: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/badcommands: mutants killed (mutate_one), examples/badmutants: mutants killed (mutants.yaml), examples/drawings: folder: drawing matches spine, examples/drawings: refused: drawing matches spine, examples/drawings: stale: drawing matches spine, examples/drawings: undrawn: drawing matches spine, examples/empty: spines found, examples/empty: content checks, examples/empty: mutants killed, examples/emptymutants: mutants killed (mutants.yaml), examples/failing: lamp: code conforms to spine, examples/failing: content checks, examples/failing: mutants killed (mutants.yaml), examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/failingcommands: mutants killed (mutate_lamp), examples/margin: lamp: code conforms to spine, examples/margin: mutants killed (mutants.yaml), examples/missing: lamp: code conforms to spine, examples/missing: content checks, examples/missing: mutants killed, examples/mutants: mutants killed (mutants.yaml), examples/pythonnames: lamp: code conforms to spine, examples/pythonnames: content checks, examples/pythonnames: mutants killed, examples/unsound: lamp: spine is sound, examples/unsound: mutants killed
 |
 --- stderr
 |
@@ -419,6 +465,11 @@ exit 0
 | adapter_shim.py or run_checks.py, and with VERIFY_SPINE set to the command line that runs
 | spine; checks pass when it exits 0.
 |
+| Conform runs at each machine's margin, conformance/margin_<machine>, one whole number, or 1
+| without the file: from the shortest path to each state, it tries every sequence of up to
+| margin+1 further steps. A larger margin finds more hidden state, at a cost that grows
+| exponentially. The conform step's line names the margin it ran at.
+|
 | The mutants are mutation/mutants.yaml, a list of edits to src/, each a name, file, find and
 | replace. With --full, each mutant is made in a copy of the root, and the oracle must catch it:
 | conform or the content checks must fail there, though they pass on the code as it is. A
@@ -446,7 +497,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no $TMP/outside/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -459,12 +510,24 @@ exit 1
 --- stdout
 | skip  guard (VERIFY_BASE not set)
 | == examples/badcommands
+| ok    badmargin: spine is sound
+| skip  badmargin: behaviors match spine (no examples/badcommands/spec/badmargin/behaviors/)
+| skip  badmargin: checks cite current spine (no examples/badcommands/checks/badmargin/)
+| FAIL  badmargin: code conforms to spine
+|       error   bad-margin         examples/badcommands/conformance/margin_badmargin: holds no whole number of 0 or more on one line
+| skip  badmargin: drawing matches spine (no examples/badcommands/spec/badmargin/drawing.yaml)
 | ok    empty: spine is sound
 | skip  empty: behaviors match spine (no examples/badcommands/spec/empty/behaviors/)
 | skip  empty: checks cite current spine (no examples/badcommands/checks/empty/)
 | FAIL  empty: code conforms to spine
 |       error   bad-command        examples/badcommands/conformance/adapter_empty.cmd: the command is empty
 | skip  empty: drawing matches spine (no examples/badcommands/spec/empty/drawing.yaml)
+| ok    foldermargin: spine is sound
+| skip  foldermargin: behaviors match spine (no examples/badcommands/spec/foldermargin/behaviors/)
+| skip  foldermargin: checks cite current spine (no examples/badcommands/checks/foldermargin/)
+| FAIL  foldermargin: code conforms to spine
+|       error   bad-margin         examples/badcommands/conformance/margin_foldermargin: cannot be read: Is a directory
+| skip  foldermargin: drawing matches spine (no examples/badcommands/spec/foldermargin/drawing.yaml)
 | ok    twolines: spine is sound
 | skip  twolines: behaviors match spine (no examples/badcommands/spec/twolines/behaviors/)
 | skip  twolines: checks cite current spine (no examples/badcommands/checks/twolines/)
@@ -487,7 +550,7 @@ exit 1
 |       error   bad-command        examples/badcommands/checks/run.cmd: cannot run no-such-program: No such file or directory
 | FAIL  mutants killed (mutate_one)
 |       error   bad-command        examples/badcommands/mutation/mutate_one.cmd: cannot run no-such-program: No such file or directory
-| -- 6 step(s) failed: examples/badcommands: empty: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/badcommands: mutants killed (mutate_one)
+| -- 8 step(s) failed: examples/badcommands: badmargin: code conforms to spine, examples/badcommands: empty: code conforms to spine, examples/badcommands: foldermargin: code conforms to spine, examples/badcommands: twolines: code conforms to spine, examples/badcommands: unreadable: code conforms to spine, examples/badcommands: unsplit: code conforms to spine, examples/badcommands: content checks, examples/badcommands: mutants killed (mutate_one)
 |
 --- stderr
 |
@@ -499,7 +562,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/badmutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | FAIL  mutants killed (mutants.yaml)
@@ -523,10 +586,30 @@ exit 0
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/commands/spec/lamp/behaviors/)
 | skip  lamp: checks cite current spine (no examples/commands/checks/lamp/)
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 0
 | skip  lamp: drawing matches spine (no examples/commands/spec/lamp/drawing.yaml)
 | ok    content checks
 | ok    mutants killed (mutate_lamp)
+| -- all steps passed
+|
+--- stderr
+|
+=== examples: ./verify examples/commands with VERIFY_VERBOSE=1
+exit 0
+--- stdout
+| skip  guard (VERIFY_BASE not set)
+| == examples/commands
+| ok    lamp: spine is sound
+|       -- 0 errors, 0 findings
+| skip  lamp: behaviors match spine (no examples/commands/spec/lamp/behaviors/)
+| skip  lamp: checks cite current spine (no examples/commands/checks/lamp/)
+| ok    lamp: code conforms to spine at margin 0
+|       info    coverage           6 sequences, margin 0: 6 of 6 state/event/variable cases exercised
+|       -- 0 errors, 1 findings
+| skip  lamp: drawing matches spine (no examples/commands/spec/lamp/drawing.yaml)
+| ok    content checks
+|       1 check ran
+| skip  mutants killed (fast mode; --full runs them)
 | -- all steps passed
 |
 --- stderr
@@ -539,18 +622,18 @@ exit 1
 | ok    folder: spine is sound
 | skip  folder: behaviors match spine (no examples/drawings/spec/folder/behaviors/)
 | skip  folder: checks cite current spine (no examples/drawings/checks/folder/)
-| ok    folder: code conforms to spine
+| ok    folder: code conforms to spine at margin 1
 | FAIL  folder: drawing matches spine
 |       error   no-drawing         examples/drawings/spec/folder/drawing.svg: cannot be read: Is a directory
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | ok    lamp: drawing matches spine
 | ok    refused: spine is sound
 | skip  refused: behaviors match spine (no examples/drawings/spec/refused/behaviors/)
 | skip  refused: checks cite current spine (no examples/drawings/checks/refused/)
-| ok    refused: code conforms to spine
+| ok    refused: code conforms to spine at margin 1
 | FAIL  refused: drawing matches spine
 |       error   missing-key        examples/drawings/spec/refused/drawing.yaml: states: "lit" has no centre
 |       error   missing-key        examples/drawings/spec/refused/drawing.yaml: states: "broken" has no centre
@@ -558,13 +641,13 @@ exit 1
 | ok    stale: spine is sound
 | skip  stale: behaviors match spine (no examples/drawings/spec/stale/behaviors/)
 | skip  stale: checks cite current spine (no examples/drawings/checks/stale/)
-| ok    stale: code conforms to spine
+| ok    stale: code conforms to spine at margin 1
 | FAIL  stale: drawing matches spine
 |       error   stale-drawing      examples/drawings/spec/stale/drawing.svg: differs from what spine draw makes of spine.yaml and drawing.yaml; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/drawings/spec/stale
 | ok    undrawn: spine is sound
 | skip  undrawn: behaviors match spine (no examples/drawings/spec/undrawn/behaviors/)
 | skip  undrawn: checks cite current spine (no examples/drawings/checks/undrawn/)
-| ok    undrawn: code conforms to spine
+| ok    undrawn: code conforms to spine at margin 1
 | FAIL  undrawn: drawing matches spine
 |       error   no-drawing         examples/drawings/spec/undrawn/drawing.svg: not found; write it with spine draw spine.yaml drawing.yaml > drawing.svg, run in examples/drawings/spec/undrawn
 | ok    content checks
@@ -582,7 +665,7 @@ exit 1
 |       -- 0 errors, 0 findings
 | skip  folder: behaviors match spine (no examples/drawings/spec/folder/behaviors/)
 | skip  folder: checks cite current spine (no examples/drawings/checks/folder/)
-| ok    folder: code conforms to spine
+| ok    folder: code conforms to spine at margin 1
 |       info    coverage           10 sequences, margin 1: 6 of 6 state/event/variable cases exercised
 |       -- 0 errors, 1 findings
 | FAIL  folder: drawing matches spine
@@ -598,7 +681,7 @@ exit 1
 |       info    uncovered          lit/drop: no check cites this transition; conformance still exercises it
 |       info    uncovered          lit/press: no check cites this transition; conformance still exercises it
 |       -- 0 errors, 4 findings
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 |       info    coverage           10 sequences, margin 1: 6 of 6 state/event/variable cases exercised
 |       -- 0 errors, 1 findings
 | ok    lamp: drawing matches spine
@@ -607,7 +690,7 @@ exit 1
 |       -- 0 errors, 0 findings
 | skip  refused: behaviors match spine (no examples/drawings/spec/refused/behaviors/)
 | skip  refused: checks cite current spine (no examples/drawings/checks/refused/)
-| ok    refused: code conforms to spine
+| ok    refused: code conforms to spine at margin 1
 |       info    coverage           10 sequences, margin 1: 6 of 6 state/event/variable cases exercised
 |       -- 0 errors, 1 findings
 | FAIL  refused: drawing matches spine
@@ -618,7 +701,7 @@ exit 1
 |       -- 0 errors, 0 findings
 | skip  stale: behaviors match spine (no examples/drawings/spec/stale/behaviors/)
 | skip  stale: checks cite current spine (no examples/drawings/checks/stale/)
-| ok    stale: code conforms to spine
+| ok    stale: code conforms to spine at margin 1
 |       info    coverage           10 sequences, margin 1: 6 of 6 state/event/variable cases exercised
 |       -- 0 errors, 1 findings
 | FAIL  stale: drawing matches spine
@@ -627,7 +710,7 @@ exit 1
 |       -- 0 errors, 0 findings
 | skip  undrawn: behaviors match spine (no examples/drawings/spec/undrawn/behaviors/)
 | skip  undrawn: checks cite current spine (no examples/drawings/checks/undrawn/)
-| ok    undrawn: code conforms to spine
+| ok    undrawn: code conforms to spine at margin 1
 |       info    coverage           10 sequences, margin 1: 6 of 6 state/event/variable cases exercised
 |       -- 0 errors, 1 findings
 | FAIL  undrawn: drawing matches spine
@@ -662,7 +745,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/emptymutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | FAIL  mutants killed (mutants.yaml)
@@ -679,7 +762,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| FAIL  lamp: code conforms to spine
+| FAIL  lamp: code conforms to spine at margin 1
 |       error   diverges           lit/press: after press() -> press(): spine expects ok in dark, code gave ok in lit
 |       -- 1 errors, 2 findings
 | skip  lamp: drawing matches spine (no examples/failing/spec/lamp/drawing.yaml)
@@ -702,7 +785,7 @@ exit 1
 | ok    lamp: spine is sound
 | skip  lamp: behaviors match spine (no examples/failingcommands/spec/lamp/behaviors/)
 | skip  lamp: checks cite current spine (no examples/failingcommands/checks/lamp/)
-| FAIL  lamp: code conforms to spine
+| FAIL  lamp: code conforms to spine at margin 1
 |       error   diverges           lit/press: after press() -> press(): spine expects ok in dark, code gave ok in lit
 |       -- 1 errors, 2 findings
 | skip  lamp: drawing matches spine (no examples/failingcommands/spec/lamp/drawing.yaml)
@@ -711,6 +794,24 @@ exit 1
 | FAIL  mutants killed (mutate_lamp)
 |       1 mutant survived
 | -- 3 step(s) failed: examples/failingcommands: lamp: code conforms to spine, examples/failingcommands: content checks, examples/failingcommands: mutants killed (mutate_lamp)
+|
+--- stderr
+|
+=== examples: ./verify examples/margin
+exit 1
+--- stdout
+| skip  guard (VERIFY_BASE not set)
+| == examples/margin
+| ok    lamp: spine is sound
+| ok    lamp: behaviors match spine
+| ok    lamp: checks cite current spine
+| FAIL  lamp: code conforms to spine at margin 2
+|       error   diverges           lit/press: after press() -> press() -> press() -> press(): spine expects ok in dark, code gave ok in lit
+|       -- 1 errors, 2 findings
+| skip  lamp: drawing matches spine (no examples/margin/spec/lamp/drawing.yaml)
+| ok    content checks
+| skip  mutants killed (fast mode; --full runs them)
+| -- 1 step(s) failed: examples/margin: lamp: code conforms to spine
 |
 --- stderr
 |
@@ -741,7 +842,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/mutants/spec/lamp/drawing.yaml)
 | ok    content checks
 | FAIL  mutants killed (mutants.yaml)
@@ -763,7 +864,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/python/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -779,7 +880,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/python/spec/lamp/drawing.yaml)
 | ok    content checks
 | ok    mutants killed (mutants.yaml)
@@ -803,7 +904,7 @@ exit 0
 |       info    uncovered          lit/drop: no check cites this transition; conformance still exercises it
 |       info    uncovered          lit/press: no check cites this transition; conformance still exercises it
 |       -- 0 errors, 4 findings
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 |       info    coverage           10 sequences, margin 1: 6 of 6 state/event/variable cases exercised
 |       -- 0 errors, 1 findings
 | skip  lamp: drawing matches spine (no examples/python/spec/lamp/drawing.yaml)
@@ -832,7 +933,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/python/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -879,7 +980,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/rootfiles/spec/lamp/drawing.yaml)
 | ok    content checks
 | ok    mutants killed (mutants.yaml)
@@ -918,7 +1019,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no examples/python/spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)

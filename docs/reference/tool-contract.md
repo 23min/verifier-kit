@@ -236,7 +236,7 @@ the reason and exits 1 before any other step. Otherwise it runs `bin/verify` in 
 its arguments, which does the rest.
 
 Runs, per `spec/<machine>/spine.yaml`: `check`, then `behaviors` over `spec/<machine>/behaviors`,
-`stale` over `checks/<machine>`, `conform` with the machine's adapter, and `draw` with
+`stale` over `checks/<machine>`, `conform` with the machine's adapter at its margin, and `draw` with
 `spec/<machine>/drawing.yaml`, whose output must be `spec/<machine>/drawing.svg` byte for byte;
 `draw`'s warnings are not shown. Then the content
 checks, and with `--full` the mutants. The adapter and the content checks are commands, in any
@@ -245,6 +245,7 @@ language; the mutants are data, or a mutation tool's command:
 | Piece | File | Run |
 |---|---|---|
 | the adapter, per machine | `conformance/adapter_<machine>.cmd` | its line given to `conform --adapter-cmd`, with `conform` run from the root |
+| the margin, per machine, if set | `conformance/margin_<machine>` | its number given to `conform --margin`; 1 without the file |
 | the content checks | `checks/run.cmd` | from the root |
 | mutation, under `--full` | `mutation/mutants.yaml`, and each `mutation/mutate_<name>.cmd` | the list by `verify`, below; each command from the root |
 
@@ -264,6 +265,12 @@ mutation tool, passes when it exits 0, which must mean that at least one mutant 
 was caught; it runs the oracle on each mutant itself, through `VERIFY_SPINE`. Either one's output
 is shown when it fails.
 
+A margin file holds one whole number of 0 or more, in the digits 0 to 9, on one line, with one
+line ending at most after it (#144). A larger margin finds hidden state a smaller one misses, at
+a cost that grows exponentially with it (`docs/adr/0008-conform-margin.md`). Every run of a
+machine's `conform` uses it, under `--full` too. A file that can't be read or holds anything else
+is `bad-margin`, and `conform` doesn't run.
+
 `mutation/mutants.yaml` is a YAML list of mutants, read as the spine format reads every file
 (`spine-format.md`, "Text only": quote a `find` or `replace` YAML would read as something else),
 each a mapping of exactly four texts: `name`, which no other mutant in the list has; `file`, a
@@ -277,8 +284,8 @@ takes its place:
   replace: 'note.text = text.upper()'
 ```
 
-Under `--full`, `verify` runs the steps that read `src/`, each machine's `conform` and the
-content checks, without JUnit reports, on the code as it is and then on each mutant. They run
+Under `--full`, `verify` runs the steps that read `src/`, each machine's `conform` at its margin
+and the content checks, without JUnit reports, on the code as it is and then on each mutant. They run
 from one temporary copy of the root, but for its `.git`, made once per run and removed after, so
 that they find every file and folder they find in the root, such as a manifest, its
 dependencies and its build (#113). Before each run the copy gets a fresh copy of the root's
@@ -295,7 +302,8 @@ list and commands both; each runs as its own step.
 With `VERIFY_BASE` set it
 first runs `guard` over the diff, once, with the `policy.yaml` next to `verify`, whatever the
 roots are. Output is one `ok`, `FAIL` or `skip` line per step, with error lines under failing
-steps, and a final `--` summary line. A root other than the folder `verify` is in starts with a
+steps, and a final `--` summary line. The line of a `conform` step that runs names its margin,
+as `ok    notes: code conforms to spine at margin 1`; the summary names the step without it. A root other than the folder `verify` is in starts with a
 `== <root>` line, and its failed steps are named `<root>: <step>` in the summary. JUnit
 report names then start with the root, slashes turned into dashes. Environment:
 `VERIFY_BASE`, `VERIFY_BRANCH`, `VERIFY_REPORTS`, `VERIFY_VERBOSE`. Exit codes as above; more
@@ -311,6 +319,7 @@ instead, reported per root, and so is a mutant the oracle doesn't catch:
 |---|---|---|---|
 | `no-machines` | error | `./verify` | no `spec/*/spine.yaml` at all, including an `examples/*/` folder without `spec/` |
 | `no-adapter` | error | `./verify` | a machine has no `conformance/adapter_<machine>.cmd` |
+| `bad-margin` | error | `./verify` | `conformance/margin_<machine>` can't be read, or holds no whole number of 0 or more on one line |
 | `no-drawing` | error | `./verify` | a machine has `spec/<machine>/drawing.yaml` but no `drawing.svg` beside it, or it can't be read |
 | `stale-drawing` | error | `./verify` | `spec/<machine>/drawing.svg` is not what `spine draw` prints from the spine and its layout; the message says how to write it again |
 | `no-checks` | error | `./verify`; `run_checks.py` | from `./verify`: no `checks/run.cmd`; from `run_checks.py`: no `test_*` functions under the folder, which may be missing |

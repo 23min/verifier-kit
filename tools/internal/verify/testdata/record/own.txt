@@ -5,7 +5,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -20,7 +20,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -35,7 +35,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| FAIL  lamp: code conforms to spine
+| FAIL  lamp: code conforms to spine at margin 1
 |       env: 'python3': No such file or directory
 |       error   adapter-failed     env PYTHONPATH=src adapter_shim.py conformance/adapter_lamp.py: exited with status 127 before replying to new
 |       -- 1 errors, 1 findings
@@ -56,7 +56,7 @@ exit 1
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -71,7 +71,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -86,7 +86,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -125,7 +125,7 @@ exit 0
 | ok    lamp: spine is sound
 | ok    lamp: behaviors match spine
 | ok    lamp: checks cite current spine
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 | skip  lamp: drawing matches spine (no spec/lamp/drawing.yaml)
 | ok    content checks
 | skip  mutants killed (fast mode; --full runs them)
@@ -160,7 +160,7 @@ exit 0
 |       info    uncovered          lit/drop: no check cites this transition; conformance still exercises it
 |       info    uncovered          lit/press: no check cites this transition; conformance still exercises it
 |       -- 0 errors, 4 findings
-| ok    lamp: code conforms to spine
+| ok    lamp: code conforms to spine at margin 1
 |       info    coverage           10 sequences, margin 1: 6 of 6 state/event/variable cases exercised
 |       -- 0 errors, 1 findings
 | skip  lamp: drawing matches spine (no spec/lamp/drawing.yaml)
