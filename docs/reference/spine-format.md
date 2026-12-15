@@ -15,7 +15,7 @@ permissions and outputs only. Computations, content and timing belong in other v
 | `machine` | yes | the machine's name |
 | `section` | no | the chapter section it was ratified from |
 | `vars` | no | each variable mapped to a short, finite list of values, each listed once (a repeat is a `listed-twice`) |
-| `states` | yes | each state mapped to `{kind: fact|policy|design, terminal: true}` (`terminal` optional) |
+| `states` | yes | each state mapped to `{kind: fact|policy|design, terminal: true}`, both optional, or `{}` |
 | `initial` | yes | the starting state |
 | `events` | yes | the list of event names, each listed once (a repeat is a `listed-twice`) |
 | `outputs` | no | the list of output names, each listed once (a repeat is a `listed-twice`); see "Outputs" |
@@ -46,6 +46,10 @@ rules:
 
 ## State kinds
 
+A state's `kind` is optional (#148). It labels how costly a change to the state should be, for
+the people who review one; only the drawing uses it, as the state's fill, and `check`, `hash`,
+`diff` and `conform` ignore it.
+
 - **fact:** records something irreversible in the world (a book written off as lost). Changes
   should be rare and need a decision.
 - **policy:** a business choice, expected to change, with a decision behind each change.
@@ -65,6 +69,12 @@ declares outputs, a rule that moves or stays also says what it sends (see "Outpu
 
 For every non-terminal state, every event and every combination of variable values, exactly
 one rule must match. `check` reports `undecided-cell`, `missing-case` and `overlap` otherwise.
+
+`conform` can't tell `stay` from `ignore`: both answer ok and leave the state as it was, and a
+`stay` that sends nothing looks the same as an `ignore` (#148). The difference is for the people
+reading the spine. `stay` says something happens that the state doesn't show, such as an edit to
+a note's text; `ignore` says nothing happens, such as restoring a note that is already active. A
+content check can test it.
 
 ## Conditions
 

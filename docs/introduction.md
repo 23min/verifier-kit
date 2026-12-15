@@ -47,9 +47,10 @@ ignores the event or refuses it.](../examples/notes/spec/notes/drawing.svg)
 
 A spine has four parts:
 
-- **States** the thing can be in: `draft`, `active`, `trashed`, `purged`. Each has a kind: a
-  *fact* records something that can't be undone in the world (a note purged for good), a
-  *policy* is a business choice that may change, and a *design* is an implementation choice.
+- **States** the thing can be in: `draft`, `active`, `trashed`, `purged`. A state may carry a
+  kind, which says how costly a change to it should be and only colours the drawing: a *fact*
+  can't be undone in the world (a note purged for good), a *policy* is a business choice that
+  may change, and a *design* is an implementation choice.
 - **Events** that happen to it: `publish`, `edit`, `trash`, `restore`, `purge`.
 - **Variables**, each with a few values: here `role`, which is `owner`, `editor` or `viewer`.
 - **Rules.** For every state, event and value, exactly one rule says what happens: the event

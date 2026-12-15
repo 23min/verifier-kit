@@ -219,8 +219,9 @@ Guidance for whoever writes the system under test:
 
 Blast radius, cheapest first: a guard changes; a transition is added; a state is added; a state
 is removed, merged or split; the model is reframed. The last two need a migration table that
-maps every old state to a new one, and the gate checks it is total. Changing a fact state needs
-a decision; a policy change cites one; a design change needs none while facts and policy hold.
+maps every old state to a new one, and the gate checks it is total. Where a state has a kind,
+changing a fact state needs a decision, a policy change cites one, and a design change needs
+none while facts and policy hold; no tool enforces this.
 `spine stale` marks every check that cites a changed cell, or a spine that has changed.
 
 ## One change, end to end

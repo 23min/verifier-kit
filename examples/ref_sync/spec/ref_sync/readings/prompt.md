@@ -15,8 +15,7 @@ Rules:
    rules.
 3. Where the chapter does not decide a case, do not guess. Leave that rule out and write, where
    it would go, a comment `# undecided: <what the chapter does not say>`.
-4. Give every state a `kind` (fact, policy or design) and mark the final ones `terminal: true`.
-   Set `initial`.
+4. Mark the final states `terminal: true`, and set `initial`.
 5. Answer with the YAML file only, nothing before or after it.
 
 ## Chapter
