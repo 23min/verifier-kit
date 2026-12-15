@@ -82,10 +82,11 @@ behaviors and paths, and run `conform`'s search. The search is a step function: 
 adapter's reply to its last request, it gives the next request, or the findings when it is done.
 
 A step that cannot run because a piece is missing is an error, not a skip, reported per root:
-no spine at all (`no-machines`), no adapter for a machine (`no-adapter`), no `checks/run.cmd`
-(`no-checks`), or no mutants under `--full` (`no-mutation`). So is a `.cmd` file that
-holds no single command line, or whose program can't be started (`bad-command`). A root other than the repo
-itself starts with a `== <root>` line.
+no spine at all (`no-machines`), no adapter for a machine (`no-adapter`), or no mutants under
+`--full` (`no-mutation`). So is a `.cmd` file that holds no single command line, or whose
+program can't be started (`bad-command`). The content checks are the exception: without
+`checks/run.cmd` they are skipped, and the skip line says that data, counts and timing go
+unchecked (#148). A root other than the repo itself starts with a `== <root>` line.
 
 ## The notes example
 
@@ -237,7 +238,7 @@ faults.sh exits 1.](architecture/8-faults.svg)
 | 5 | none (two readings) | `spine diff` on the notes readings | two `case-disagrees` lines |
 | 6 | notes content checks replaced by one that never looks at the text | `./verify --full` | `mutant-survived` for the upper-case mutant |
 | 7 | the service as first written | the Stop hook, twice | a block, then the attempt-cap warning |
-| 8 | the notes adapter, content checks and mutants removed | `./verify --full` | `no-adapter`, `no-checks`, `no-mutation` |
+| 8 | the notes adapter, content checks and mutants removed | `./verify --full` | `no-adapter`, the content checks' skip line, `no-mutation` |
 | 9 | the notes service imports a module that doesn't exist | `./verify examples/notes` | `adapter-failed`, `check-unloadable` |
 | 10 | unused since #69, when notes' adapter became a command line: scenario 1 runs it through the adapter protocol | | |
 | 11 | the job retries after its last attempt fails | `./verify examples/elixir_job` | `diverges running/fail attempts=last` |

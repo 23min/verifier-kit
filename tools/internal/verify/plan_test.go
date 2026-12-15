@@ -252,7 +252,7 @@ func TestPlanRoot(t *testing.T) {
 		"bell: checks cite current spine: skip no examples/x/checks/bell/",
 		"bell: code matches its record: fails error   bad-record         examples/x/spec/bell/conform.expected:1: the line after a diverges line classifies it: # change, <where it is decided> or # defect, <tracker item>",
 		"bell: drawing matches spine: skip no examples/x/spec/bell/drawing.yaml",
-		"content checks: fails error   no-checks          examples/x/checks: no examples/x/checks/run.cmd",
+		"content checks: skip no examples/x/checks/run.cmd: data, counts and timing are unchecked",
 		"mutants killed (mutate_one): in examples/x/: mutate",
 	}
 	if got := describe(planRoot(r, c)); !reflect.DeepEqual(got, want) {

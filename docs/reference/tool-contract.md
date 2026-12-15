@@ -248,7 +248,7 @@ language; the mutants are data, or a mutation tool's command:
 | the adapter, per machine | `conformance/adapter_<machine>.cmd` | its line given to `conform --adapter-cmd`, with `conform` run from the root |
 | the margin, per machine, if set | `conformance/margin_<machine>` | its number given to `conform --margin`; 1 without the file |
 | the record, per machine, if kept | `spec/<machine>/conform.expected` | compared with `conform`'s run, which then passes or fails by it (below) |
-| the content checks | `checks/run.cmd` | from the root |
+| the content checks, if written | `checks/run.cmd` | from the root; skipped without the file |
 | mutation, under `--full` | `mutation/mutants.yaml`, and each `mutation/mutate_<name>.cmd` | the list by `verify`, below; each command from the root |
 
 A `.cmd` file holds one command line, read as `--adapter-cmd` reads one: split by shell quoting
@@ -339,7 +339,9 @@ than one ROOT, or a ROOT that is not a folder, is a usage error.
 
 Every step that does not run prints `skip  <step> (<reason>)`: the guard without `VERIFY_BASE`,
 behaviors without `spec/<machine>/behaviors/`, `stale` without `checks/<machine>/`, the drawing
-without `spec/<machine>/drawing.yaml`, mutation without `--full`, and (in one line) a machine's
+without `spec/<machine>/drawing.yaml`, the content checks without `checks/run.cmd`, as
+`skip  content checks (no checks/run.cmd: data, counts and timing are unchecked)` (#148),
+mutation without `--full`, and (in one line) a machine's
 remaining steps when its spine is not sound. A missing piece, or one given wrongly, is an error
 instead, reported per root, and so is a mutant the oracle doesn't catch:
 
@@ -353,7 +355,7 @@ instead, reported per root, and so is a mutant the oracle doesn't catch:
 | `not-reproduced` | error | `./verify` | a line of a machine's record that its `conform` run didn't print; `where` is the record and the line's number |
 | `no-drawing` | error | `./verify` | a machine has `spec/<machine>/drawing.yaml` but no `drawing.svg` beside it, or it can't be read |
 | `stale-drawing` | error | `./verify` | `spec/<machine>/drawing.svg` is not what `spine draw` prints from the spine and its layout; the message says how to write it again |
-| `no-checks` | error | `./verify`; `run_checks.py` | from `./verify`: no `checks/run.cmd`; from `run_checks.py`: no `test_*` functions under the folder, which may be missing |
+| `no-checks` | error | `run_checks.py` | no `test_*` functions under the folder, which may be missing; `./verify` reported it for a missing `checks/run.cmd` until #148, and now skips the step |
 | `no-mutation` | error | `./verify --full` | no `mutation/mutants.yaml` and no `mutation/mutate_*.cmd` |
 | `bad-command` | error | `./verify` | a `.cmd` file can't be read, is empty, holds more than one line, or can't be split; or a checks or mutation command's program can't be started |
 | `bad-mutants` | error | `./verify --full` | `mutation/mutants.yaml` can't be read, isn't YAML, isn't a list of mutants or holds none; or a mutant lacks `name`, `file`, `find` or `replace`, holds another field or a value that isn't text, has an empty `name` or `find`, a `file` outside `src/`, or another mutant's name |

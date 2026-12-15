@@ -135,12 +135,12 @@ if scenario 7 "The agent's Stop hook on a failing tree" \
 fi
 
 if scenario 8 "The adapter, the content checks and the mutants are removed" \
-   "each missing piece is an error; nothing is skipped silently"; then
+   "a missing adapter or mutants is an error, and missing content checks a skip that says what goes unchecked; nothing is skipped silently"; then
   rm "$W/examples/notes/conformance/adapter_notes.cmd" "$W/examples/notes/checks/run.cmd"
   rm -r "$W/examples/notes/mutation"
   show ./verify --full
   expect 1 "no-adapter         notes: examples/notes/conformance/adapter_notes.cmd not found" \
-    "no-checks          examples/notes/checks: no examples/notes/checks/run.cmd" \
+    "skip  content checks (no examples/notes/checks/run.cmd: data, counts and timing are unchecked)" \
     "no-mutation        examples/notes/mutation: no examples/notes/mutation/mutants.yaml or mutate_*.cmd"
 fi
 

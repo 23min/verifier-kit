@@ -254,6 +254,11 @@ func examplesProject() files {
 	commands := commandLamp()
 	commands["conformance/margin_lamp"] = "0\n"
 
+	// the least a root needs to pass: a spine and its adapter (#148)
+	minimal := commandLamp()
+	delete(minimal, "checks/run.cmd")
+	delete(minimal, "mutation/mutate_lamp.cmd")
+
 	// a lamp that matches its record, under --full with a mutant only a difference shows (#136)
 	record := pythonLamp(false)
 	record["src/lamp.py"] = lampUnlit
@@ -372,6 +377,7 @@ func examplesProject() files {
 		with("examples/rootfiles", rootFiles).
 		with("examples/drawings", drawings).
 		with("examples/commands", commands).
+		with("examples/minimal", minimal).
 		with("examples/margin", margin).
 		with("examples/record", record).
 		with("examples/recorddiffers", recordDiffers).
@@ -434,6 +440,7 @@ func projects(tmp string) []project {
 			r(), r("--full"),
 			r("examples/python"), r("examples/python", "--full"),
 			r("examples/commands", "--full"),
+			r("examples/minimal"),
 			r("examples/failing", "--full"),
 			r("examples/failingcommands", "--full"),
 			r("examples/pythonnames", "--full"),

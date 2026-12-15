@@ -4,10 +4,9 @@ exit 1
 | skip  guard (VERIFY_BASE not set)
 | FAIL  spines found
 |       error   no-machines        spec: no spec/*/spine.yaml
-| FAIL  content checks
-|       error   no-checks          checks: no checks/run.cmd
+| skip  content checks (no checks/run.cmd: data, counts and timing are unchecked)
 | skip  mutants killed (fast mode; --full runs them)
-| -- 2 step(s) failed: spines found, content checks
+| -- 1 step(s) failed: spines found
 |
 --- stderr
 |

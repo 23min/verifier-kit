@@ -29,8 +29,8 @@ ROOT is a folder laid out like a project: spec/, checks/, conformance/, src/, mu
 Without ROOT: this folder when it has spec/, otherwise every examples/*/ in turn.
 
 Nothing is skipped silently: a step that does not run prints a skip line with the reason,
-and a missing piece (no spine, no adapter, a layout with no drawing, no content checks, no
-mutants under --full) is an error. A machine's drawing, spec/<machine>/drawing.svg, must be
+such as content checks without checks/run.cmd, and a missing piece (no spine, no adapter, a
+layout with no drawing, no mutants under --full) is an error. A machine's drawing, spec/<machine>/drawing.svg, must be
 what spine draw makes of its spine and spec/<machine>/drawing.yaml.
 
 The adapter and the content checks are .cmd files holding one command line, in any language:

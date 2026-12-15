@@ -445,10 +445,11 @@ func compared(s step, o outcome) outcome {
 	return outcome{out: errorLine("stale-drawing", s.want.shown, "differs from what spine draw makes of spine.yaml and drawing.yaml; "+redraw(dir)) + "\n"}
 }
 
-// checksStep runs the content checks, from the root at prefix p.
+// checksStep runs the content checks, from the root at prefix p, and skips them when the root has
+// none (#148): the spine's verdict doesn't use them, and the skip line says what goes unchecked.
 func checksStep(f *pieceFile, p string) step {
 	if f == nil {
-		return step{name: "content checks", lines: []string{errorLine("no-checks", p+"checks", "no "+p+"checks/run.cmd")}}
+		return step{name: "content checks", skip: "no " + p + "checks/run.cmd: data, counts and timing are unchecked"}
 	}
 	return rootCommand("content checks", *f, p)
 }
