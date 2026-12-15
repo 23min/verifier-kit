@@ -44,7 +44,7 @@ mechanical: `go -C examples test ./...`.
   `reading-a.yaml` and `reading-b.yaml`, by two different models. Each reading is the reader's
   reply, unedited, under its header (`docs/reference/records.md`, "A reading's header").
 - `spec/<machine>/spine.yaml`, under its header (`docs/reference/records.md`, "The spine's
-  header"). It has no worked examples: sample runs go in `spec/<machine>/behaviors/`.
+  header").
 - `spec/<machine>/drawing.yaml` and `drawing.svg`, the spine drawn
   (`docs/reference/drawing-layout.md`) with no warnings, shown at the top of the README's "What
   it shows".

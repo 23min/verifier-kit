@@ -18,5 +18,3 @@ rules:
   - {from: open, event: open, when: "role == 'owner'", stay: true, outputs: [chime]}
   - {from: open, event: open, when: "role != 'owner'", stay: true, outputs: []}
   - {from: open, event: remove, ignore: true}
-examples:
-  - {name: owner opens, steps: ["open role=owner"], expect: open}

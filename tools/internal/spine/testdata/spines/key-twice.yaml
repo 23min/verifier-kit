@@ -17,5 +17,3 @@ rules:
   - {from: closed, event: remove, to: gone}
   - {from: open, event: open, stay: true}
   - {from: open, event: remove, ignore: true}
-examples:
-  - {name: owner opens, steps: ["open role=owner"], expect: open}

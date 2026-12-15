@@ -306,8 +306,7 @@ exit 0
 | usage: spine check SPEC [--format text|json] [--junit FILE]
 |
 | Validates SPEC, then checks that every state, event and variable combination has exactly one
-| rule, every state is reachable, terminal states have no exits, and worked examples end where
-| they say.
+| rule, every state is reachable, and terminal states have no exits.
 |
 | options:
 |   --format text|json       how the findings are printed; text unless given
@@ -360,8 +359,7 @@ exit 0
 | usage: spine check SPEC [--format text|json] [--junit FILE]
 |
 | Validates SPEC, then checks that every state, event and variable combination has exactly one
-| rule, every state is reachable, terminal states have no exits, and worked examples end where
-| they say.
+| rule, every state is reachable, and terminal states have no exits.
 |
 | options:
 |   --format text|json       how the findings are printed; text unless given

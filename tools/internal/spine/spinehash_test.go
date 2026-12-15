@@ -27,8 +27,6 @@ rules:
   - {from: closed, event: remove, to: gone, outputs: []}
   - {from: open, event: open, stay: true, outputs: [bell]}
   - {from: open, event: remove, ignore: true}
-examples:
-  - {name: owner opens, steps: ["open role=owner mood=calm"], expect: open}
 `
 
 func hashOf(t *testing.T, text string) string {
@@ -52,7 +50,6 @@ func TestSpineHash(t *testing.T) {
 		{"the machine's name", "machine: door", "machine: gate", true},
 		{"the section", `section: "1.2"`, `section: "3"`, true},
 		{"a state's kind", "closed: {kind: fact}", "closed: {kind: policy}", true},
-		{"the worked examples", "examples:\n  - {name: owner opens, steps: [\"open role=owner mood=calm\"], expect: open}\n", "", true},
 		{"a comment", "rules:\n", "rules:\n  # who may open\n", true},
 		{"the order of states", "  closed: {kind: fact}\n  open: {}\n", "  open: {}\n  closed: {kind: fact}\n", true},
 		{"the order of events", "events: [open, remove]", "events: [remove, open]", true},

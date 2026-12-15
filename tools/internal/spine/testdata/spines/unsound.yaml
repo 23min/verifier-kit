@@ -1,5 +1,5 @@
 # Valid, but check finds something of every kind: unknown states and events, undecided cells,
-# missing cases, overlaps, a terminal exit, an unreachable state and failing examples.
+# missing cases, overlaps, a terminal exit and an unreachable state.
 machine: unsound
 vars:
   role: [owner, guest, "édi tor"]
@@ -21,8 +21,3 @@ rules:
   - {from: end, event: stop, ignore: true}
   - {from: nowhere, event: go, to: elsewhere}
   - {from: s, event: fly, ignore: true}
-examples:
-  - {name: wrong end, steps: ["go role=owner mode=b"], expect: s}
-  - {name: refused, steps: ["go mode=b role=owner", "stop role=guest mode=a"], expect: rejected}
-  - {name: undecided, steps: ["stop role=guest mode=b"], expect: undefined}
-  - {name: empty, steps: [], expect: s}

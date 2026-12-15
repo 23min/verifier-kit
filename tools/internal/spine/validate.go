@@ -13,13 +13,12 @@ import (
 // ---------- loading and validation ----------
 
 var (
-	topKeys      = names("machine", "section", "vars", "states", "initial", "events", "outputs", "rules", "examples")
+	topKeys      = names("machine", "section", "vars", "states", "initial", "events", "outputs", "rules")
 	requiredKeys = []string{"events", "initial", "machine", "rules", "states"} // sorted, as reported
 	stateKeys    = names("kind", "terminal")
 	stateKinds   = names("fact", "policy", "design")
 	ruleKeys     = names("from", "event", "when", "to", "reject", "ignore", "stay", "outputs")
 	outcomes     = []string{"to", "reject", "ignore", "stay"}
-	exampleKeys  = []string{"expect", "name", "steps"} // sorted, as reported
 	behaviorKeys = names("steps", "expect")
 	policyKeys   = []string{"branches", "roles"} // sorted, as reported
 	roleKeys     = []string{"allow", "deny"}     // sorted, as checked
@@ -441,7 +440,6 @@ func validate(spec *yamldoc.Value, path string) Findings {
 		out.Add("spec-shape", "vars", "vars must map each variable to its list of values")
 		return out
 	}
-	errorsBefore := out.Errors()
 	checkKeys(variables.Map, nil, "vars", "variable", &out, quoteHint)
 	varNames := map[string]bool{}
 	for i, k := range variables.Map.Keys {
@@ -460,10 +458,6 @@ func validate(spec *yamldoc.Value, path string) Findings {
 		default:
 			listedTwice(textValues(values), where, &out)
 		}
-	}
-	var known []Var // steps can't be checked against bad vars
-	if out.Errors() == errorsBefore {
-		known = specVars(variables)
 	}
 	initial, _ := top.Get("initial")
 	if checkText(initial, "initial", "initial", &out) && !states.Map.Has(initial.Str) {
@@ -523,37 +517,6 @@ func validate(spec *yamldoc.Value, path string) Findings {
 		}
 	}
 
-	examples, hasExamples := top.Get("examples")
-	if hasExamples && examples.Kind != yamldoc.KNull && !isList(examples) {
-		out.Add("spec-shape", "examples", "examples must be a list")
-		return out
-	}
-	if !hasExamples || examples.Kind == yamldoc.KNull {
-		return out
-	}
-	for i, ex := range examples.Items {
-		where := fmt.Sprintf("examples[%d]", i+1)
-		if !isMap(ex) {
-			out.Add("spec-shape", where, "each example must be a mapping")
-			continue
-		}
-		checkKeys(ex.Map, names(exampleKeys...), where, "example", &out, quoteHint)
-		for _, k := range exampleKeys {
-			if !ex.Map.Has(k) {
-				out.Add("missing-key", where, fmt.Sprintf(`example needs %q`, k))
-			}
-		}
-		if name, ok := ex.Map.Get("name"); ok {
-			checkText(name, where, `"name"`, &out)
-		}
-		if expect, ok := ex.Map.Get("expect"); ok && checkText(expect, where, `"expect"`, &out) &&
-			!states.Map.Has(expect.Str) && expect.Str != "rejected" && expect.Str != "undefined" {
-			out.Add("bad-value", where, fmt.Sprintf(`expect %q is not a declared state, rejected or undefined`, expect.Str))
-		}
-		if steps, ok := ex.Map.Get("steps"); ok {
-			checkSteps(steps, where, &out, textValues(events), known)
-		}
-	}
 	return out
 }
 

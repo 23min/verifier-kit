@@ -53,7 +53,7 @@ are part of the contract: new codes may be added, existing codes are never renam
 
 | Command | Arguments | Does |
 |---|---|---|
-| `check` | `SPEC` | Validates the file, then: every state, event and variable combination has exactly one rule; every state is reachable; terminal states have no exits; worked examples replay to their expected end |
+| `check` | `SPEC` | Validates the file, then: every state, event and variable combination has exactly one rule; every state is reachable; terminal states have no exits |
 | `diff` | `A B [--depth N]` | Compares two spines case by case, what each case sends included, then by behavior over every sequence up to N events (default 4), reporting the shortest witness for each difference |
 | `hash` | `SPEC` | Prints the whole spine's hash, `spine@hash`, then one content hash per state/event cell: `state/event@hash`. Text only: `--format` and `--junit` are usage errors |
 | `draw` | `SPEC LAYOUT` | Prints the spine as an SVG drawing, its states where the layout file puts them (`drawing-layout.md`): each move to another state an edge, labelled with its event, what it sends and its condition, and every other rule an entry in a table of events by state. The same spine and layout give the same bytes. When the layout can't be drawn it prints the findings instead and exits 1. A label that overlaps something or leaves the drawing is a warning, printed on stderr in the text format, and the drawing is printed all the same. Like `hash`, `--format` and `--junit` are usage errors |
@@ -91,14 +91,13 @@ is a usage error: one line on stderr, naming the command and what is wrong, and 
 | `listed-twice` | error | all | an event, an output, or a value of one variable, listed more than once in a spine or reading |
 | `bad-outcome` | error | all | a rule without exactly one outcome |
 | `bad-condition` | error | all | a condition outside the condition language (`spine-format.md`) |
-| `bad-step` | error | all | a step in a worked example or behavior file that isn't `event var=value ...`, names an undeclared event, or doesn't give each declared variable exactly once, with one of its values, and no other variable |
+| `bad-step` | error | all | a step in a behavior file that isn't `event var=value ...`, names an undeclared event, or doesn't give each declared variable exactly once, with one of its values, and no other variable |
 | `unknown-state`, `unknown-event`, `unknown-output` | error | `check` | a rule or `initial` names something undeclared |
 | `undecided-cell` | error | `check` | no rule at all for a state and event |
 | `missing-case` | error | `check` | no rule matches some variable values |
 | `overlap` | error | `check` | two rules with different outcomes match the same case |
 | `terminal-has-exit` | error | `check` | a terminal state has a transition out |
 | `unreachable` | error | `check` | no event sequence reaches a state |
-| `example-fails` | error | `check` | a worked example ends somewhere else |
 | `only-in-a`, `only-in-b` | error | `diff` | a state, event or output exists in one reading only |
 | `initial-differs` | error | `diff` | the readings start in different states; every sequence then starts apart, so the behavior comparison stops there |
 | `vars-differ` | error | `diff` | the readings declare different variable names, or different values for one; the order of the values doesn't count |
@@ -124,7 +123,9 @@ is a usage error: one line on stderr, naming the command and what is wrong, and 
 | `role` | info | `guard` | which role the branch mapped to |
 
 `refused` and `spine-unsound` are retired with `trace`, which replayed one behavior file and had
-no caller (#148); `behaviors` replays a folder of them. They are never reused.
+no caller (#148); `behaviors` replays a folder of them. `example-fails` is retired with a spine's
+worked examples, `examples:`, whose sample runs go in behavior files instead (#148). None of the
+three is reused.
 
 ## The adapter
 

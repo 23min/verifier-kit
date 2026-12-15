@@ -5688,19 +5688,13 @@ exit 1
 |       "severity": "error",
 |       "where": "rules[2]",
 |       "message": "condition \"role != 'owner'\" uses undeclared variable \"role\""
-|     },
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"role\" is not a declared variable"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="bad-condition rules[1]"><failure message="condition &quot;role == 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role == 'owner'" uses undeclared variable "role"</failure></testcase><testcase classname="spine check" name="bad-condition rules[2]"><failure message="condition &quot;role != 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role != 'owner'" uses undeclared variable "role"</failure></testcase><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;role&quot; is not a declared variable">step 1 "open role=owner": "role" is not a declared variable</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="2" failures="2"><testcase classname="spine check" name="bad-condition rules[1]"><failure message="condition &quot;role == 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role == 'owner'" uses undeclared variable "role"</failure></testcase><testcase classname="spine check" name="bad-condition rules[2]"><failure message="condition &quot;role != 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role != 'owner'" uses undeclared variable "role"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0032.yaml
 exit 1
 --- stdout
@@ -5757,19 +5751,13 @@ exit 1
 |       "severity": "error",
 |       "where": "rules[2]",
 |       "message": "condition \"role != 'owner'\" uses undeclared variable \"role\""
-|     },
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"role\" is not a declared variable"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="bad-condition rules[1]"><failure message="condition &quot;role == 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role == 'owner'" uses undeclared variable "role"</failure></testcase><testcase classname="spine check" name="bad-condition rules[2]"><failure message="condition &quot;role != 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role != 'owner'" uses undeclared variable "role"</failure></testcase><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;role&quot; is not a declared variable">step 1 "open role=owner": "role" is not a declared variable</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="2" failures="2"><testcase classname="spine check" name="bad-condition rules[1]"><failure message="condition &quot;role == 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role == 'owner'" uses undeclared variable "role"</failure></testcase><testcase classname="spine check" name="bad-condition rules[2]"><failure message="condition &quot;role != 'owner'&quot; uses undeclared variable &quot;role&quot;">condition "role != 'owner'" uses undeclared variable "role"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0035.yaml
 exit 1
 --- stdout
@@ -6094,17 +6082,17 @@ exit 1
 |   "command": "check",
 |   "findings": [
 |     {
-|       "code": "bad-step",
+|       "code": "unreachable",
 |       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"owner\" is not a value of \"role\""
+|       "where": "open",
+|       "message": "no sequence of events reaches \"open\" from \"closed\""
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;owner&quot; is not a value of &quot;role&quot;">step 1 "open role=owner": "owner" is not a value of "role"</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0052.yaml
 exit 1
 --- stdout
@@ -6455,17 +6443,17 @@ exit 1
 |   "command": "check",
 |   "findings": [
 |     {
-|       "code": "bad-step",
+|       "code": "unreachable",
 |       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"owner\" is not a value of \"role\""
+|       "where": "open",
+|       "message": "no sequence of events reaches \"open\" from \"closed\""
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;owner&quot; is not a value of &quot;role&quot;">step 1 "open role=owner": "owner" is not a value of "role"</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0071.yaml
 exit 1
 --- stdout
@@ -6474,17 +6462,17 @@ exit 1
 |   "command": "check",
 |   "findings": [
 |     {
-|       "code": "bad-step",
+|       "code": "unreachable",
 |       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"owner\" is not a value of \"role\""
+|       "where": "open",
+|       "message": "no sequence of events reaches \"open\" from \"closed\""
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;owner&quot; is not a value of &quot;role&quot;">step 1 "open role=owner": "owner" is not a value of "role"</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0072.yaml
 exit 1
 --- stdout
@@ -6812,19 +6800,13 @@ exit 1
 |       "severity": "error",
 |       "where": "initial",
 |       "message": "initial state \"closed\" is not declared"
-|     },
-|     {
-|       "code": "bad-value",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "expect \"open\" is not a declared state, rejected or undefined"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="spec-shape states/a"><failure message="state details must be a mapping">state details must be a mapping</failure></testcase><testcase classname="spine check" name="unknown-state initial"><failure message="initial state &quot;closed&quot; is not declared">initial state "closed" is not declared</failure></testcase><testcase classname="spine check" name="bad-value examples[1]"><failure message="expect &quot;open&quot; is not a declared state, rejected or undefined">expect "open" is not a declared state, rejected or undefined</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="2" failures="2"><testcase classname="spine check" name="spec-shape states/a"><failure message="state details must be a mapping">state details must be a mapping</failure></testcase><testcase classname="spine check" name="unknown-state initial"><failure message="initial state &quot;closed&quot; is not declared">initial state "closed" is not declared</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0090.yaml
 exit 1
 --- stdout
@@ -9020,17 +9002,53 @@ exit 1
 |   "command": "check",
 |   "findings": [
 |     {
-|       "code": "bad-step",
+|       "code": "unknown-event",
 |       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"open\" is not a declared event"
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "closed/remove",
+|       "message": "rule uses undeclared event \"remove\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "open/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "open/remove",
+|       "message": "rule uses undeclared event \"remove\""
+|     },
+|     {
+|       "code": "unreachable",
+|       "severity": "error",
+|       "where": "open",
+|       "message": "no sequence of events reaches \"open\" from \"closed\""
+|     },
+|     {
+|       "code": "unreachable",
+|       "severity": "error",
+|       "where": "gone",
+|       "message": "no sequence of events reaches \"gone\" from \"closed\""
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;open&quot; is not a declared event">step 1 "open role=owner": "open" is not a declared event</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="7" failures="7"><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event closed/remove"><failure message="rule uses undeclared event &quot;remove&quot;">rule uses undeclared event "remove"</failure></testcase><testcase classname="spine check" name="unknown-event open/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event open/remove"><failure message="rule uses undeclared event &quot;remove&quot;">rule uses undeclared event "remove"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="unreachable gone"><failure message="no sequence of events reaches &quot;gone&quot; from &quot;closed&quot;">no sequence of events reaches "gone" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0207.yaml
 exit 1
 --- stdout
@@ -9039,17 +9057,65 @@ exit 1
 |   "command": "check",
 |   "findings": [
 |     {
-|       "code": "bad-step",
+|       "code": "unknown-event",
 |       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"open\" is not a declared event"
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "closed/remove",
+|       "message": "rule uses undeclared event \"remove\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "open/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "open/remove",
+|       "message": "rule uses undeclared event \"remove\""
+|     },
+|     {
+|       "code": "undecided-cell",
+|       "severity": "error",
+|       "where": "closed/a",
+|       "message": "nothing says what \"a\" does in \"closed\""
+|     },
+|     {
+|       "code": "undecided-cell",
+|       "severity": "error",
+|       "where": "open/a",
+|       "message": "nothing says what \"a\" does in \"open\""
+|     },
+|     {
+|       "code": "unreachable",
+|       "severity": "error",
+|       "where": "open",
+|       "message": "no sequence of events reaches \"open\" from \"closed\""
+|     },
+|     {
+|       "code": "unreachable",
+|       "severity": "error",
+|       "where": "gone",
+|       "message": "no sequence of events reaches \"gone\" from \"closed\""
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;open&quot; is not a declared event">step 1 "open role=owner": "open" is not a declared event</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="9" failures="9"><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event closed/remove"><failure message="rule uses undeclared event &quot;remove&quot;">rule uses undeclared event "remove"</failure></testcase><testcase classname="spine check" name="unknown-event open/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event open/remove"><failure message="rule uses undeclared event &quot;remove&quot;">rule uses undeclared event "remove"</failure></testcase><testcase classname="spine check" name="undecided-cell closed/a"><failure message="nothing says what &quot;a&quot; does in &quot;closed&quot;">nothing says what "a" does in "closed"</failure></testcase><testcase classname="spine check" name="undecided-cell open/a"><failure message="nothing says what &quot;a&quot; does in &quot;open&quot;">nothing says what "a" does in "open"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="unreachable gone"><failure message="no sequence of events reaches &quot;gone&quot; from &quot;closed&quot;">no sequence of events reaches "gone" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0208.yaml
 exit 1
 --- stdout
@@ -9400,17 +9466,47 @@ exit 1
 |   "command": "check",
 |   "findings": [
 |     {
-|       "code": "bad-step",
+|       "code": "unknown-event",
 |       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"open\" is not a declared event"
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "open/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "undecided-cell",
+|       "severity": "error",
+|       "where": "closed/",
+|       "message": "nothing says what \"\" does in \"closed\""
+|     },
+|     {
+|       "code": "undecided-cell",
+|       "severity": "error",
+|       "where": "open/",
+|       "message": "nothing says what \"\" does in \"open\""
+|     },
+|     {
+|       "code": "unreachable",
+|       "severity": "error",
+|       "where": "open",
+|       "message": "no sequence of events reaches \"open\" from \"closed\""
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;open&quot; is not a declared event">step 1 "open role=owner": "open" is not a declared event</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="6" failures="6"><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event open/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="undecided-cell closed/"><failure message="nothing says what &quot;&quot; does in &quot;closed&quot;">nothing says what "" does in "closed"</failure></testcase><testcase classname="spine check" name="undecided-cell open/"><failure message="nothing says what &quot;&quot; does in &quot;open&quot;">nothing says what "" does in "open"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0227.yaml
 exit 1
 --- stdout
@@ -9419,17 +9515,47 @@ exit 1
 |   "command": "check",
 |   "findings": [
 |     {
-|       "code": "bad-step",
+|       "code": "unknown-event",
 |       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"open role=owner\": \"open\" is not a declared event"
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "closed/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "unknown-event",
+|       "severity": "error",
+|       "where": "open/open",
+|       "message": "rule uses undeclared event \"open\""
+|     },
+|     {
+|       "code": "undecided-cell",
+|       "severity": "error",
+|       "where": "closed/x y",
+|       "message": "nothing says what \"x y\" does in \"closed\""
+|     },
+|     {
+|       "code": "undecided-cell",
+|       "severity": "error",
+|       "where": "open/x y",
+|       "message": "nothing says what \"x y\" does in \"open\""
+|     },
+|     {
+|       "code": "unreachable",
+|       "severity": "error",
+|       "where": "open",
+|       "message": "no sequence of events reaches \"open\" from \"closed\""
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;open role=owner&quot;: &quot;open&quot; is not a declared event">step 1 "open role=owner": "open" is not a declared event</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="6" failures="6"><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event closed/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="unknown-event open/open"><failure message="rule uses undeclared event &quot;open&quot;">rule uses undeclared event "open"</failure></testcase><testcase classname="spine check" name="undecided-cell closed/x y"><failure message="nothing says what &quot;x y&quot; does in &quot;closed&quot;">nothing says what "x y" does in "closed"</failure></testcase><testcase classname="spine check" name="undecided-cell open/x y"><failure message="nothing says what &quot;x y&quot; does in &quot;open&quot;">nothing says what "x y" does in "open"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0228.yaml
 exit 1
 --- stdout
@@ -9786,19 +9912,13 @@ exit 1
 |       "severity": "error",
 |       "where": "gone",
 |       "message": "no sequence of events reaches \"gone\" from \"closed\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got undefined"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="7" failures="7"><testcase classname="spine check" name="undecided-cell closed/open"><failure message="nothing says what &quot;open&quot; does in &quot;closed&quot;">nothing says what "open" does in "closed"</failure></testcase><testcase classname="spine check" name="undecided-cell closed/remove"><failure message="nothing says what &quot;remove&quot; does in &quot;closed&quot;">nothing says what "remove" does in "closed"</failure></testcase><testcase classname="spine check" name="undecided-cell open/open"><failure message="nothing says what &quot;open&quot; does in &quot;open&quot;">nothing says what "open" does in "open"</failure></testcase><testcase classname="spine check" name="undecided-cell open/remove"><failure message="nothing says what &quot;remove&quot; does in &quot;open&quot;">nothing says what "remove" does in "open"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="unreachable gone"><failure message="no sequence of events reaches &quot;gone&quot; from &quot;closed&quot;">no sequence of events reaches "gone" from "closed"</failure></testcase><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got undefined">expected open, got undefined</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="6" failures="6"><testcase classname="spine check" name="undecided-cell closed/open"><failure message="nothing says what &quot;open&quot; does in &quot;closed&quot;">nothing says what "open" does in "closed"</failure></testcase><testcase classname="spine check" name="undecided-cell closed/remove"><failure message="nothing says what &quot;remove&quot; does in &quot;closed&quot;">nothing says what "remove" does in "closed"</failure></testcase><testcase classname="spine check" name="undecided-cell open/open"><failure message="nothing says what &quot;open&quot; does in &quot;open&quot;">nothing says what "open" does in "open"</failure></testcase><testcase classname="spine check" name="undecided-cell open/remove"><failure message="nothing says what &quot;remove&quot; does in &quot;open&quot;">nothing says what "remove" does in "open"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="unreachable gone"><failure message="no sequence of events reaches &quot;gone&quot; from &quot;closed&quot;">no sequence of events reaches "gone" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0243.yaml
 exit 1
 --- stdout
@@ -10556,19 +10676,13 @@ exit 1
 |       "severity": "error",
 |       "where": "open",
 |       "message": "no sequence of events reaches \"open\" from \"closed\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got undefined"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="4" failures="4"><testcase classname="spine check" name="unknown-state /open"><failure message="rule starts in undeclared state &quot;&quot;">rule starts in undeclared state ""</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got undefined">expected open, got undefined</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="unknown-state /open"><failure message="rule starts in undeclared state &quot;&quot;">rule starts in undeclared state ""</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0281.yaml
 exit 1
 --- stdout
@@ -10593,19 +10707,13 @@ exit 1
 |       "severity": "error",
 |       "where": "open",
 |       "message": "no sequence of events reaches \"open\" from \"closed\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got undefined"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="4" failures="4"><testcase classname="spine check" name="unknown-state x y/open"><failure message="rule starts in undeclared state &quot;x y&quot;">rule starts in undeclared state "x y"</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got undefined">expected open, got undefined</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="unknown-state x y/open"><failure message="rule starts in undeclared state &quot;x y&quot;">rule starts in undeclared state "x y"</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0282.yaml
 exit 1
 --- stdout
@@ -10820,19 +10928,13 @@ exit 1
 |       "severity": "error",
 |       "where": "open",
 |       "message": "no sequence of events reaches \"open\" from \"closed\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got undefined"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="4" failures="4"><testcase classname="spine check" name="unknown-event closed/"><failure message="rule uses undeclared event &quot;&quot;">rule uses undeclared event ""</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got undefined">expected open, got undefined</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="unknown-event closed/"><failure message="rule uses undeclared event &quot;&quot;">rule uses undeclared event ""</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0293.yaml
 exit 1
 --- stdout
@@ -10857,19 +10959,13 @@ exit 1
 |       "severity": "error",
 |       "where": "open",
 |       "message": "no sequence of events reaches \"open\" from \"closed\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got undefined"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="4" failures="4"><testcase classname="spine check" name="unknown-event closed/x y"><failure message="rule uses undeclared event &quot;x y&quot;">rule uses undeclared event "x y"</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got undefined">expected open, got undefined</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="unknown-event closed/x y"><failure message="rule uses undeclared event &quot;x y&quot;">rule uses undeclared event "x y"</failure></testcase><testcase classname="spine check" name="missing-case closed/open"><failure message="no rule covers role=owner">no rule covers role=owner</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0294.yaml
 exit 1
 --- stdout
@@ -11306,19 +11402,13 @@ exit 1
 |       "severity": "error",
 |       "where": "open",
 |       "message": "no sequence of events reaches \"open\" from \"closed\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got "
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="unknown-state closed/open"><failure message="rule goes to undeclared state &quot;&quot;">rule goes to undeclared state ""</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got ">expected open, got </failure></testcase></testsuite>
+| <testsuite name="spine check" tests="2" failures="2"><testcase classname="spine check" name="unknown-state closed/open"><failure message="rule goes to undeclared state &quot;&quot;">rule goes to undeclared state ""</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0317.yaml
 exit 1
 --- stdout
@@ -11337,19 +11427,13 @@ exit 1
 |       "severity": "error",
 |       "where": "open",
 |       "message": "no sequence of events reaches \"open\" from \"closed\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got x y"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="unknown-state closed/open"><failure message="rule goes to undeclared state &quot;x y&quot;">rule goes to undeclared state "x y"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got x y">expected open, got x y</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="2" failures="2"><testcase classname="spine check" name="unknown-state closed/open"><failure message="rule goes to undeclared state &quot;x y&quot;">rule goes to undeclared state "x y"</failure></testcase><testcase classname="spine check" name="unreachable open"><failure message="no sequence of events reaches &quot;open&quot; from &quot;closed&quot;">no sequence of events reaches "open" from "closed"</failure></testcase></testsuite>
 === in $TMP/spine: spine check --format json --junit REPORT v0318.yaml
 exit 1
 --- stdout
@@ -15932,1487 +16016,3 @@ exit 1
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
 | <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-outcome rules[5]"><failure message="ignore must be true">ignore must be true</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0547.yaml
-exit 0
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": []
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="0"><testcase classname="spine check" name="no errors" /></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0548.yaml
-exit 0
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": []
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="0"><testcase classname="spine check" name="no errors" /></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0549.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0550.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0551.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0552.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0553.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0554.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0555.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0556.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0557.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0558.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples",
-|       "message": "examples must be a list"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples"><failure message="examples must be a list">examples must be a list</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0559.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0560.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0561.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0562.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "missing-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "example needs \"expect\""
-|     },
-|     {
-|       "code": "missing-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "example needs \"name\""
-|     },
-|     {
-|       "code": "missing-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "example needs \"steps\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="3" failures="3"><testcase classname="spine check" name="missing-key examples[1]"><failure message="example needs &quot;expect&quot;">example needs "expect"</failure></testcase><testcase classname="spine check" name="missing-key examples[1]"><failure message="example needs &quot;name&quot;">example needs "name"</failure></testcase><testcase classname="spine check" name="missing-key examples[1]"><failure message="example needs &quot;steps&quot;">example needs "steps"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0563.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "unknown example key \"a\""
-|     },
-|     {
-|       "code": "missing-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "example needs \"expect\""
-|     },
-|     {
-|       "code": "missing-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "example needs \"name\""
-|     },
-|     {
-|       "code": "missing-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "example needs \"steps\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="4" failures="4"><testcase classname="spine check" name="unknown-key examples[1]"><failure message="unknown example key &quot;a&quot;">unknown example key "a"</failure></testcase><testcase classname="spine check" name="missing-key examples[1]"><failure message="example needs &quot;expect&quot;">example needs "expect"</failure></testcase><testcase classname="spine check" name="missing-key examples[1]"><failure message="example needs &quot;name&quot;">example needs "name"</failure></testcase><testcase classname="spine check" name="missing-key examples[1]"><failure message="example needs &quot;steps&quot;">example needs "steps"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0564.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0565.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0566.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0567.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0568.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0569.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0570.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "each example must be a mapping"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="each example must be a mapping">each example must be a mapping</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0571.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "yaml-boolean-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "example key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="yaml-boolean-key examples[1]"><failure message="example key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it">example key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0572.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "a example key is not text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unknown-key examples[1]"><failure message="a example key is not text">a example key is not text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0573.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "a example key is not text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unknown-key examples[1]"><failure message="a example key is not text">a example key is not text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0574.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "a example key is not text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unknown-key examples[1]"><failure message="a example key is not text">a example key is not text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0575.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "a example key is not text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unknown-key examples[1]"><failure message="a example key is not text">a example key is not text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0576.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "unknown example key \"zz\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unknown-key examples[1]"><failure message="unknown example key &quot;zz&quot;">unknown example key "zz"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0577.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0578.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0579.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0580.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0581.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0582.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "yaml-boolean-value",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" was read as true or false; quote it"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="yaml-boolean-value examples[1]"><failure message="&quot;name&quot; was read as true or false; quote it">"name" was read as true or false; quote it</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0583.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "yaml-boolean-value",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" was read as true or false; quote it"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="yaml-boolean-value examples[1]"><failure message="&quot;name&quot; was read as true or false; quote it">"name" was read as true or false; quote it</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0584.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0585.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0586.yaml
-exit 0
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": []
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="0"><testcase classname="spine check" name="no errors" /></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0587.yaml
-exit 0
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": []
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="0"><testcase classname="spine check" name="no errors" /></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0588.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"name\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;name&quot; must be text">"name" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0589.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0590.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "owner opens",
-|       "message": "expected open, got closed"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="example-fails owner opens"><failure message="expected open, got closed">expected open, got closed</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0591.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"a\": \"a\" is not a declared event"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;a&quot;: &quot;a&quot; is not a declared event">step 1 "a": "a" is not a declared event</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0592.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0593.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0594.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0595.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0596.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0597.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0598.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0599.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0600.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0601.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0602.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0603.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0604.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0605.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0606.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0607.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0608.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0609.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0610.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"\": a step needs an event"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;&quot;: a step needs an event">step 1 "": a step needs an event</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0611.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"x y\": \"y\" is not variable=value"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;x y&quot;: &quot;y&quot; is not variable=value">step 1 "x y": "y" is not variable=value</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0612.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0613.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0614.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0615.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0616.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0617.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0618.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "yaml-boolean-value",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" was read as true or false; quote it"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="yaml-boolean-value examples[1]"><failure message="&quot;expect&quot; was read as true or false; quote it">"expect" was read as true or false; quote it</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0619.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "yaml-boolean-value",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" was read as true or false; quote it"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="yaml-boolean-value examples[1]"><failure message="&quot;expect&quot; was read as true or false; quote it">"expect" was read as true or false; quote it</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0620.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0621.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0622.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "bad-value",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "expect \"\" is not a declared state, rejected or undefined"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-value examples[1]"><failure message="expect &quot;&quot; is not a declared state, rejected or undefined">expect "" is not a declared state, rejected or undefined</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0623.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "bad-value",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "expect \"x y\" is not a declared state, rejected or undefined"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="bad-value examples[1]"><failure message="expect &quot;x y&quot; is not a declared state, rejected or undefined">expect "x y" is not a declared state, rejected or undefined</failure></testcase></testsuite>
-=== in $TMP/spine: spine check --format json --junit REPORT v0624.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="spec-shape examples[1]"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>

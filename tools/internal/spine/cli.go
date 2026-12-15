@@ -23,8 +23,7 @@ type command struct {
 var commands = []command{
 	{"check", []string{"SPEC"}, []string{"--format", "--junit"},
 		"Validates SPEC, then checks that every state, event and variable combination has exactly one\n" +
-			"rule, every state is reachable, terminal states have no exits, and worked examples end where\n" +
-			"they say."},
+			"rule, every state is reachable, and terminal states have no exits."},
 	{"hash", []string{"SPEC"}, nil,
 		"Prints the whole spine's hash, spine@hash, then one hash per state/event cell, state/event@hash."},
 	{"draw", []string{"SPEC", "LAYOUT"}, nil,

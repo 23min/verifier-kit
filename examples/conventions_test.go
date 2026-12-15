@@ -134,14 +134,11 @@ func checkReadings(t *testing.T, dir string) {
 	}
 }
 
-// checkSpine: the header docs/reference/records.md defines, and no worked examples.
+// checkSpine: the header docs/reference/records.md defines.
 func checkSpine(t *testing.T, path string) {
 	t.Helper()
 	if !spineHeader.MatchString(comment(t, path)) {
 		t.Errorf("%s doesn't start with the header docs/reference/records.md defines", path)
-	}
-	if regexp.MustCompile(`(?m)^examples:`).MatchString(read(t, path)) {
-		t.Errorf("%s has worked examples; sample runs go in behaviors/", path)
 	}
 }
 

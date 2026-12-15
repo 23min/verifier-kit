@@ -53,6 +53,25 @@ exit 1
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
 | <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="listed-twice events"><failure message="&quot;open&quot; is listed more than once">"open" is listed more than once</failure></testcase></testsuite>
+=== in tools/internal/spine/testdata: spine check --format json --junit REPORT spines/examples.yaml
+exit 1
+--- stdout
+| {
+|   "tool": "spine",
+|   "command": "check",
+|   "findings": [
+|     {
+|       "code": "unknown-key",
+|       "severity": "error",
+|       "where": "spines/examples.yaml",
+|       "message": "unknown top-level key \"examples\""
+|     }
+|   ]
+| }
+|
+--- junit
+| <?xml version="1.0" encoding="UTF-8"?>
+| <testsuite name="spine check" tests="1" failures="1"><testcase classname="spine check" name="unknown-key spines/examples.yaml"><failure message="unknown top-level key &quot;examples&quot;">unknown top-level key "examples"</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine check --format json --junit REPORT spines/key-twice.yaml
 exit 1
 --- stdout
@@ -294,43 +313,6 @@ exit 0
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
 | <testsuite name="spine check" tests="1" failures="0"><testcase classname="spine check" name="no errors" /></testsuite>
-=== in tools/internal/spine/testdata: spine check --format json --junit REPORT spines/typos.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "check",
-|   "findings": [
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "examples[1]",
-|       "message": "step 1 \"publsh role=owner\": \"publsh\" is not a declared event"
-|     },
-|     {
-|       "code": "bad-value",
-|       "severity": "error",
-|       "where": "examples[2]",
-|       "message": "expect \"activ\" is not a declared state, rejected or undefined"
-|     },
-|     {
-|       "code": "bad-value",
-|       "severity": "error",
-|       "where": "examples[3]",
-|       "message": "expect \"Active\" is not a declared state, rejected or undefined"
-|     },
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "examples[3]",
-|       "message": "step 1 \"publsh rol=owner\": \"publsh\" is not a declared event"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="4" failures="4"><testcase classname="spine check" name="bad-step examples[1]"><failure message="step 1 &quot;publsh role=owner&quot;: &quot;publsh&quot; is not a declared event">step 1 "publsh role=owner": "publsh" is not a declared event</failure></testcase><testcase classname="spine check" name="bad-value examples[2]"><failure message="expect &quot;activ&quot; is not a declared state, rejected or undefined">expect "activ" is not a declared state, rejected or undefined</failure></testcase><testcase classname="spine check" name="bad-value examples[3]"><failure message="expect &quot;Active&quot; is not a declared state, rejected or undefined">expect "Active" is not a declared state, rejected or undefined</failure></testcase><testcase classname="spine check" name="bad-step examples[3]"><failure message="step 1 &quot;publsh rol=owner&quot;: &quot;publsh&quot; is not a declared event">step 1 "publsh rol=owner": "publsh" is not a declared event</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine check --format json --junit REPORT spines/unsound.yaml
 exit 1
 --- stdout
@@ -433,25 +415,13 @@ exit 1
 |       "severity": "error",
 |       "where": "island",
 |       "message": "no sequence of events reaches \"island\" from \"s\""
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "wrong end",
-|       "message": "expected s, got t"
-|     },
-|     {
-|       "code": "example-fails",
-|       "severity": "error",
-|       "where": "refused",
-|       "message": "expected rejected, got t"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine check" tests="18" failures="18"><testcase classname="spine check" name="unknown-state nowhere/go"><failure message="rule starts in undeclared state &quot;nowhere&quot;">rule starts in undeclared state "nowhere"</failure></testcase><testcase classname="spine check" name="unknown-state nowhere/go"><failure message="rule goes to undeclared state &quot;elsewhere&quot;">rule goes to undeclared state "elsewhere"</failure></testcase><testcase classname="spine check" name="unknown-event s/fly"><failure message="rule uses undeclared event &quot;fly&quot;">rule uses undeclared event "fly"</failure></testcase><testcase classname="spine check" name="overlap s/go"><failure message="mode=a, role=owner matches conflicting rules: reject and -&gt; t">mode=a, role=owner matches conflicting rules: reject and -&gt; t</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=a, role=guest">no rule covers mode=a, role=guest</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=a, role=édi tor">no rule covers mode=a, role=édi tor</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=b, role=guest">no rule covers mode=b, role=guest</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=b, role=édi tor">no rule covers mode=b, role=édi tor</failure></testcase><testcase classname="spine check" name="undecided-cell s/stop"><failure message="nothing says what &quot;stop&quot; does in &quot;s&quot;">nothing says what "stop" does in "s"</failure></testcase><testcase classname="spine check" name="missing-case t/go"><failure message="no rule covers mode=b, role=owner">no rule covers mode=b, role=owner</failure></testcase><testcase classname="spine check" name="missing-case t/go"><failure message="no rule covers mode=b, role=guest">no rule covers mode=b, role=guest</failure></testcase><testcase classname="spine check" name="missing-case t/go"><failure message="no rule covers mode=b, role=édi tor">no rule covers mode=b, role=édi tor</failure></testcase><testcase classname="spine check" name="undecided-cell island/go"><failure message="nothing says what &quot;go&quot; does in &quot;island&quot;">nothing says what "go" does in "island"</failure></testcase><testcase classname="spine check" name="undecided-cell island/stop"><failure message="nothing says what &quot;stop&quot; does in &quot;island&quot;">nothing says what "stop" does in "island"</failure></testcase><testcase classname="spine check" name="terminal-has-exit end/go"><failure message="&quot;end&quot; is terminal but &quot;go&quot; leaves it">"end" is terminal but "go" leaves it</failure></testcase><testcase classname="spine check" name="unreachable island"><failure message="no sequence of events reaches &quot;island&quot; from &quot;s&quot;">no sequence of events reaches "island" from "s"</failure></testcase><testcase classname="spine check" name="example-fails wrong end"><failure message="expected s, got t">expected s, got t</failure></testcase><testcase classname="spine check" name="example-fails refused"><failure message="expected rejected, got t">expected rejected, got t</failure></testcase></testsuite>
+| <testsuite name="spine check" tests="16" failures="16"><testcase classname="spine check" name="unknown-state nowhere/go"><failure message="rule starts in undeclared state &quot;nowhere&quot;">rule starts in undeclared state "nowhere"</failure></testcase><testcase classname="spine check" name="unknown-state nowhere/go"><failure message="rule goes to undeclared state &quot;elsewhere&quot;">rule goes to undeclared state "elsewhere"</failure></testcase><testcase classname="spine check" name="unknown-event s/fly"><failure message="rule uses undeclared event &quot;fly&quot;">rule uses undeclared event "fly"</failure></testcase><testcase classname="spine check" name="overlap s/go"><failure message="mode=a, role=owner matches conflicting rules: reject and -&gt; t">mode=a, role=owner matches conflicting rules: reject and -&gt; t</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=a, role=guest">no rule covers mode=a, role=guest</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=a, role=édi tor">no rule covers mode=a, role=édi tor</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=b, role=guest">no rule covers mode=b, role=guest</failure></testcase><testcase classname="spine check" name="missing-case s/go"><failure message="no rule covers mode=b, role=édi tor">no rule covers mode=b, role=édi tor</failure></testcase><testcase classname="spine check" name="undecided-cell s/stop"><failure message="nothing says what &quot;stop&quot; does in &quot;s&quot;">nothing says what "stop" does in "s"</failure></testcase><testcase classname="spine check" name="missing-case t/go"><failure message="no rule covers mode=b, role=owner">no rule covers mode=b, role=owner</failure></testcase><testcase classname="spine check" name="missing-case t/go"><failure message="no rule covers mode=b, role=guest">no rule covers mode=b, role=guest</failure></testcase><testcase classname="spine check" name="missing-case t/go"><failure message="no rule covers mode=b, role=édi tor">no rule covers mode=b, role=édi tor</failure></testcase><testcase classname="spine check" name="undecided-cell island/go"><failure message="nothing says what &quot;go&quot; does in &quot;island&quot;">nothing says what "go" does in "island"</failure></testcase><testcase classname="spine check" name="undecided-cell island/stop"><failure message="nothing says what &quot;stop&quot; does in &quot;island&quot;">nothing says what "stop" does in "island"</failure></testcase><testcase classname="spine check" name="terminal-has-exit end/go"><failure message="&quot;end&quot; is terminal but &quot;go&quot; leaves it">"end" is terminal but "go" leaves it</failure></testcase><testcase classname="spine check" name="unreachable island"><failure message="no sequence of events reaches &quot;island&quot; from &quot;s&quot;">no sequence of events reaches "island" from "s"</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine check --format json --junit REPORT spines/value-twice.yaml
 exit 1
 --- stdout
@@ -502,6 +472,12 @@ exit 0
 exit 1
 --- stdout
 | error   listed-twice       events: "open" is listed more than once
+| -- 1 errors, 1 findings
+|
+=== in tools/internal/spine/testdata: spine check spines/examples.yaml
+exit 1
+--- stdout
+| error   unknown-key        spines/examples.yaml: unknown top-level key "examples"
 | -- 1 errors, 1 findings
 |
 === in tools/internal/spine/testdata: spine check spines/key-twice.yaml
@@ -576,15 +552,6 @@ exit 0
 --- stdout
 | -- 0 errors, 0 findings
 |
-=== in tools/internal/spine/testdata: spine check spines/typos.yaml
-exit 1
---- stdout
-| error   bad-step           examples[1]: step 1 "publsh role=owner": "publsh" is not a declared event
-| error   bad-value          examples[2]: expect "activ" is not a declared state, rejected or undefined
-| error   bad-value          examples[3]: expect "Active" is not a declared state, rejected or undefined
-| error   bad-step           examples[3]: step 1 "publsh rol=owner": "publsh" is not a declared event
-| -- 4 errors, 4 findings
-|
 === in tools/internal/spine/testdata: spine check spines/unsound.yaml
 exit 1
 --- stdout
@@ -604,9 +571,7 @@ exit 1
 | error   undecided-cell     island/stop: nothing says what "stop" does in "island"
 | error   terminal-has-exit  end/go: "end" is terminal but "go" leaves it
 | error   unreachable        island: no sequence of events reaches "island" from "s"
-| error   example-fails      wrong end: expected s, got t
-| error   example-fails      refused: expected rejected, got t
-| -- 18 errors, 18 findings
+| -- 16 errors, 16 findings
 |
 === in tools/internal/spine/testdata: spine check spines/value-twice.yaml
 exit 1
@@ -670,6 +635,12 @@ exit 0
 exit 1
 --- stdout
 | error   listed-twice       events: "open" is listed more than once
+| -- 1 errors, 1 findings
+|
+=== in tools/internal/spine/testdata: spine hash spines/examples.yaml
+exit 1
+--- stdout
+| error   unknown-key        spines/examples.yaml: unknown top-level key "examples"
 | -- 1 errors, 1 findings
 |
 === in tools/internal/spine/testdata: spine hash spines/key-twice.yaml
@@ -783,15 +754,6 @@ exit 0
 --- stdout
 | spine@8d00474ecf99
 | s/e@d095514ba081
-|
-=== in tools/internal/spine/testdata: spine hash spines/typos.yaml
-exit 1
---- stdout
-| error   bad-step           examples[1]: step 1 "publsh role=owner": "publsh" is not a declared event
-| error   bad-value          examples[2]: expect "activ" is not a declared state, rejected or undefined
-| error   bad-value          examples[3]: expect "Active" is not a declared state, rejected or undefined
-| error   bad-step           examples[3]: step 1 "publsh rol=owner": "publsh" is not a declared event
-| -- 4 errors, 4 findings
 |
 === in tools/internal/spine/testdata: spine hash spines/unsound.yaml
 exit 0

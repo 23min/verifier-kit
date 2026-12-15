@@ -6716,12 +6716,6 @@ exit 1
 |       "message": "unknown policy key \"rules\""
 |     },
 |     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown policy key \"examples\""
-|     },
-|     {
 |       "code": "missing-key",
 |       "severity": "error",
 |       "where": "seeds/spine.yaml",
@@ -6738,7 +6732,7 @@ exit 1
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine guard" tests="10" failures="10"><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;machine&quot;">unknown policy key "machine"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;section&quot;">unknown policy key "section"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;vars&quot;">unknown policy key "vars"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;states&quot;">unknown policy key "states"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;initial&quot;">unknown policy key "initial"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;events&quot;">unknown policy key "events"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;rules&quot;">unknown policy key "rules"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;examples&quot;">unknown policy key "examples"</failure></testcase><testcase classname="spine guard" name="missing-key seeds/spine.yaml"><failure message="the policy needs &quot;branches&quot;">the policy needs "branches"</failure></testcase><testcase classname="spine guard" name="missing-key seeds/spine.yaml"><failure message="the policy needs &quot;roles&quot;">the policy needs "roles"</failure></testcase></testsuite>
+| <testsuite name="spine guard" tests="9" failures="9"><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;machine&quot;">unknown policy key "machine"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;section&quot;">unknown policy key "section"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;vars&quot;">unknown policy key "vars"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;states&quot;">unknown policy key "states"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;initial&quot;">unknown policy key "initial"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;events&quot;">unknown policy key "events"</failure></testcase><testcase classname="spine guard" name="unknown-key seeds/spine.yaml"><failure message="unknown policy key &quot;rules&quot;">unknown policy key "rules"</failure></testcase><testcase classname="spine guard" name="missing-key seeds/spine.yaml"><failure message="the policy needs &quot;branches&quot;">the policy needs "branches"</failure></testcase><testcase classname="spine guard" name="missing-key seeds/spine.yaml"><failure message="the policy needs &quot;roles&quot;">the policy needs "roles"</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine guard --format json --junit REPORT spines/not-utf8.yaml --branch build/x a
 exit 1
 --- stdout
@@ -6851,10 +6845,9 @@ exit 1
 | error   unknown-key        seeds/spine.yaml: unknown policy key "initial"
 | error   unknown-key        seeds/spine.yaml: unknown policy key "events"
 | error   unknown-key        seeds/spine.yaml: unknown policy key "rules"
-| error   unknown-key        seeds/spine.yaml: unknown policy key "examples"
 | error   missing-key        seeds/spine.yaml: the policy needs "branches"
 | error   missing-key        seeds/spine.yaml: the policy needs "roles"
-| -- 10 errors, 10 findings
+| -- 9 errors, 9 findings
 |
 === in tools/internal/spine/testdata: spine guard spines/not-utf8.yaml --branch build/x a
 exit 1

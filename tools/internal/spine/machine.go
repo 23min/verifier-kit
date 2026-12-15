@@ -29,12 +29,6 @@ type Rule struct {
 	canon       string     // the rule in the hashed form, for the cell hash
 }
 
-// Example is one validated worked example.
-type Example struct {
-	Name, Expect string
-	Steps        []string
-}
-
 // Spec is a validated spine.
 type Spec struct {
 	Machine  string
@@ -45,7 +39,6 @@ type Spec struct {
 	Outputs  []string // as written; nil when the spine declares none
 	Vars     []Var    // declared order; never nil
 	Rules    []*Rule
-	Examples []Example
 	stateSet map[string]bool
 	terminal map[string]bool
 	kind     map[string]string // fact, policy or design; missing when the state has none
@@ -105,14 +98,6 @@ func newSpec(v *yamldoc.Value) *Spec {
 			r.WhenText = when.Str
 		}
 		s.Rules = append(s.Rules, r)
-	}
-	if ex, ok := top.Get("examples"); ok && ex.Kind == yamldoc.KList {
-		for _, item := range ex.Items {
-			name, _ := item.Map.Get("name")
-			expect, _ := item.Map.Get("expect")
-			steps, _ := item.Map.Get("steps")
-			s.Examples = append(s.Examples, Example{name.Str, expect.Str, textValues(steps)})
-		}
 	}
 	return s
 }
@@ -310,18 +295,6 @@ func (st parsedStep) key() string {
 	return fmt.Sprintf("%q %q", st.event, values)
 }
 
-func (s *Spec) run(steps []parsedStep) string {
-	state := s.Initial
-	for _, st := range steps {
-		var verdict string
-		state, verdict = s.step(state, st.event, st.env)
-		if verdict != "" {
-			return verdict
-		}
-	}
-	return state
-}
-
 func orThisCase(s string) string {
 	if s == "" {
 		return "this case"
@@ -395,17 +368,6 @@ func check(s *Spec) Findings {
 	for _, st := range s.States {
 		if !seen[st] {
 			out.Add("unreachable", st, fmt.Sprintf(`no sequence of events reaches %q from %q`, st, s.Initial))
-		}
-	}
-
-	for _, ex := range s.Examples {
-		var steps []parsedStep
-		for _, text := range ex.Steps {
-			event, env, _ := parseStep(text)
-			steps = append(steps, parsedStep{event, env})
-		}
-		if got := s.run(steps); got != ex.Expect {
-			out.Add("example-fails", ex.Name, fmt.Sprintf("expected %s, got %s", ex.Expect, got))
 		}
 	}
 	return out
@@ -552,8 +514,8 @@ func (s *Spec) cellHash(state, event string) string {
 // spineHash is what a check that depends on the whole machine cites, as spine@<hash> (#59):
 // the states and which are terminal, initial, the events, the outputs when the spine declares
 // them (#116), the variables and their values, and the rules. The machine's name, its section, a
-// state's kind, the worked examples, comments and the order anything is written in don't change
-// what the machine does, so they don't change it.
+// state's kind, comments and the order anything is written in don't change what the machine
+// does, so they don't change it.
 func (s *Spec) spineHash() string {
 	var states, events, outputs, vars, rules []string
 	for _, st := range s.States {

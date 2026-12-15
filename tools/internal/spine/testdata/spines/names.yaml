@@ -28,5 +28,3 @@ rules:
   - {from: "tab\tname", event: "ev\"q", stay: true}
   - {from: "\x7f\u0085", event: "über", ignore: true}
   - {from: "\x7f\u0085", event: "ev\"q", ignore: true}
-examples:
-  - {name: "ein Weg", steps: ["über wer=ja", "ev\"q wer=日本"], expect: "日本"}

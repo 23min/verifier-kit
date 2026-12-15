@@ -20,7 +20,9 @@ permissions and outputs only. Computations, content and timing belong in other v
 | `events` | yes | the list of event names, each listed once (a repeat is a `listed-twice`) |
 | `outputs` | no | the list of output names, each listed once (a repeat is a `listed-twice`); see "Outputs" |
 | `rules` | yes | the list of rules |
-| `examples` | no | worked examples that `check` replays |
+
+A spine has no other key. Sample runs go in behavior files, below; a spine's own worked
+examples, `examples:`, were removed in #148 and are an `unknown-key`.
 
 ```yaml
 machine: book
@@ -40,10 +42,6 @@ rules:
   - {from: on_loan, event: renew, when: "who != 'visitor'", stay: true}
   - {from: on_shelf, event: return, reject: true}
   - {from: on_loan, event: hold, when: "who == 'librarian'", ignore: true}
-examples:
-  - name: a member borrows and returns
-    steps: ["lend who=member", "return who=member"]
-    expect: on_shelf
 ```
 
 ## State kinds
@@ -121,7 +119,7 @@ nothing about what its steps send.
 
 Every key, and every name and value the format defines, is text: the machine and section,
 state names, events, outputs, `initial`, a rule's `from`, `event`, `to`, `when` and outputs,
-variable names and values, and in worked examples and behavior files `name`, `expect` and each
+variable names and values, and in behavior files `expect` and each
 step. Steps pass values as text, so a number could never match one. Quote anything YAML would
 read as something else: `"yes"`, `"no"`, `"on"`, `"off"`, `"012"`, `"1.5"`, `"2026-10-14"`,
 `"null"`. A key read as true or false is a `yaml-boolean-key` and such a value a
@@ -151,22 +149,19 @@ character itself, or `\U` and its eight hex digits.
 Each mapping gives a key once. A key given twice, such as `who` twice under `vars`, makes the
 file `spec-unreadable`, and the finding names the key and its lines.
 
-## Steps, examples and behaviors
+## Steps and behaviors
 
 A step is `"<event> <var>=<value> ..."`, for example `"renew who=visitor"`. It names a
 declared event and gives every declared variable exactly once, with one of that variable's
 values, and no other variable, so it names one whole case; anything else is a `bad-step`.
-`steps` is always a list of steps, possibly empty. Every name in an example or behavior must be
+`steps` is always a list of steps, possibly empty. Every name in a behavior must be
 declared, so a misspelling is reported rather than refused, which in `invalid/` would pass.
 
-- **Examples** in the spine have `name`, `steps` and `expect`, all required and nothing else,
-  where `expect` is a declared state (the end state), `rejected` (some step is refused) or
-  `undefined` (some step has no rule); anything else is a `bad-value`.
-- **Behavior files** live in `spec/<machine>/behaviors/valid/` and `.../invalid/`, one YAML file
-  each: a mapping with `steps` and an optional `expect`, and nothing else. `expect` is a
-  declared state, the end state, or else a `bad-value`. Files in
-  `valid/` must be allowed and end as expected. Files in `invalid/` must not be: some step is
-  refused or undecided, or the run ends somewhere other than `expect`.
+**Behavior files** live in `spec/<machine>/behaviors/valid/` and `.../invalid/`, one YAML file
+each: a mapping with `steps` and an optional `expect`, and nothing else. `expect` is a
+declared state, the end state, or else a `bad-value`. Files in
+`valid/` must be allowed and end as expected. Files in `invalid/` must not be: some step is
+refused or undecided, or the run ends somewhere other than `expect`.
 
 ## Readings
 
@@ -194,7 +189,7 @@ explores every interleaving, cites the spine instead (#59):
 
 That hash covers what the machine does: the states and which are terminal, `initial`, the
 events, the outputs when the spine declares them, the variables and their values, and the rules,
-with what each sends. The machine's name, its section, a state's kind, the worked examples,
+with what each sends. The machine's name, its section, a state's kind,
 comments and the order anything is written in leave it alone. `spine hash` prints it first, as
 `spine@<hash>`. When it changes, `spine stale` reports every check that cites the old one; while
 it is current, `stale` counts every transition as cited.
