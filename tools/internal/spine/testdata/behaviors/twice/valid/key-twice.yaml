@@ -1,0 +1,4 @@
+# seeds/behavior.yaml with steps given twice: spec-unreadable, so behaviors goes no further with it.
+steps: ["open role=guest"]
+steps: ["open role=owner", "remove role=guest"]
+expect: open

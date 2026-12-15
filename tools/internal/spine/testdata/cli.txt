@@ -50,8 +50,6 @@
 ["stale", "seeds/spine.yaml"]
 ["stale", "seeds/spine.yaml", "checks/door", "--format=json"]
 ["behaviors", "--format", "json", "seeds/spine.yaml", "behaviors/door"]
-["trace", "seeds/spine.yaml"]
-["trace", "--help"]
 ["stale", "--help"]
 ["behaviors", "--help"]
 ["conform", "seeds/spine.yaml", "--adapter-cmd", "--help"]

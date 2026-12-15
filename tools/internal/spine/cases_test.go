@@ -102,7 +102,7 @@ type spineCase struct {
 	mode  mode
 }
 
-var formatCommands = map[string]bool{"check": true, "diff": true, "stale": true, "behaviors": true, "trace": true, "conform": true, "guard": true}
+var formatCommands = map[string]bool{"check": true, "diff": true, "stale": true, "behaviors": true, "conform": true, "guard": true}
 
 // codesSeen collects the finding codes spine gave, across all cases.
 var codesSeen = struct {
@@ -556,10 +556,6 @@ func filesystemCases(t *testing.T, td, dir string) []spineCase {
 
 	cases := [][]string{
 		{"behaviors", spine, "b"},
-		{"trace", spine, "b/valid/link.yaml"},
-		{"trace", spine, "b/valid/broken.yaml"},
-		{"trace", spine, "b/valid/dir.yaml"},
-		{"trace", spine, "b/invalid/locked.yaml"},
 		{"stale", spine, "c"},
 		{"stale", spine, "c/"},
 		{"stale", spine, "./c/../c"},
@@ -612,11 +608,6 @@ func exampleCases(t *testing.T) []spineCase {
 		}
 		add(full, "behaviors", spine, filepath.Join(rel, "behaviors"))
 		add(full, "stale", spine, filepath.Join(root, "checks", machine))
-		behaviors, _ := filepath.Glob(filepath.Join(dir, "behaviors", "*", "*.yaml"))
-		for _, b := range behaviors {
-			r, _ := filepath.Rel(repoRoot, b)
-			add(full, "trace", spine, r)
-		}
 		add(full, "guard", "policy.yaml", "--branch", "build/x", filepath.Join(root, "src", "a.py"), spine)
 		// conform as the example's line runs it, with its src/ importable, through the shim
 		adapter := filepath.Join(root, "conformance", "adapter_"+machine+".py")
@@ -702,7 +693,7 @@ func contractCodes(t *testing.T) map[string]bool {
 		t.Fatal("tool-contract.md has no finding codes table")
 	}
 	table, _, _ = strings.Cut(table, "\n## ")
-	spineCommands := map[string]bool{"all": true, "check": true, "hash": true, "draw": true, "diff": true, "stale": true, "behaviors": true, "trace": true, "conform": true, "guard": true}
+	spineCommands := map[string]bool{"all": true, "check": true, "hash": true, "draw": true, "diff": true, "stale": true, "behaviors": true, "conform": true, "guard": true}
 	code := regexp.MustCompile("`([a-z-]+)`")
 	codes := map[string]bool{}
 	for _, line := range strings.Split(table, "\n") {
@@ -766,7 +757,15 @@ func TestCases(t *testing.T) {
 			case "spine":
 				add("spine variant "+name, dir, asJSON, "check", name)
 			case "behavior":
-				add("behavior variant "+name, dir, asJSON, "trace", filepath.Join(seed, "spine.yaml"), name)
+				// each variant alone in a valid/ folder, as spine behaviors reads one
+				folder := strings.TrimSuffix(name, ".yaml")
+				if err := os.MkdirAll(filepath.Join(dir, folder, "valid"), 0o755); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Rename(filepath.Join(dir, name), filepath.Join(dir, folder, "valid", name)); err != nil {
+					t.Fatal(err)
+				}
+				add("behavior variant "+name, dir, asJSON, "behaviors", filepath.Join(seed, "spine.yaml"), folder)
 			case "policy":
 				add("policy variant "+name, dir, asJSON, "guard", name, "--branch", "build/x", "src/a.py", "src/secret.py", "spec/b.yaml")
 			}

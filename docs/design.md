@@ -39,8 +39,8 @@ must pass on it, and `demo/faults.sh` must catch every seeded fault.
 ## Decisions taken
 
 - **No workflow tool underneath.** The ledger is the tracker (GitHub issues here, GitLab issues
-  or Jira at work), git history, CI and code owners. aiwf, where used, is one more caller of
-  the same tools through its contracts.
+  or Jira at work), git history, CI and code owners. A workflow tool, where used, is one more
+  caller of the same tools.
 - **CI is the orchestrator.** There is no stateful controller. Ordering is enforced by required
   checks, active steps are CI jobs triggered by events, and each run derives the current state
   from the repo and the tracker. A `status` command will print an overview that can always be
@@ -256,7 +256,7 @@ growth; "still true" stamps later contradicted by an audit.
 
 | Part | Status |
 |---|---|
-| Spine format, `check`, `diff`, `hash`, `draw`, `stale`, `behaviors`, `trace`, `conform`, `guard` | built, in Go (`tools/`); `./verify` builds it on every run |
+| Spine format, `check`, `diff`, `hash`, `draw`, `stale`, `behaviors`, `conform`, `guard` | built, in Go (`tools/`); `./verify` builds it on every run |
 | `./verify`, gate examples for GitHub, GitLab, Claude Code, git hooks, code owners | built, in Go (`tools/`) behind a short Bash script; GitLab example not yet run |
 | Mutation (hand-picked), seeded faults | built |
 | Builder loop with Stop hook | run live with Claude Code |

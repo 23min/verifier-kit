@@ -59,7 +59,6 @@ are part of the contract: new codes may be added, existing codes are never renam
 | `draw` | `SPEC LAYOUT` | Prints the spine as an SVG drawing, its states where the layout file puts them (`drawing-layout.md`): each move to another state an edge, labelled with its event, what it sends and its condition, and every other rule an entry in a table of events by state. The same spine and layout give the same bytes. When the layout can't be drawn it prints the findings instead and exits 1. A label that overlaps something or leaves the drawing is a warning, printed on stderr in the text format, and the drawing is printed all the same. Like `hash`, `--format` and `--junit` are usage errors |
 | `stale` | `SPEC CHECKS_DIR` | Finds `covers: state/event@hash` and `covers: spine@hash` citations in the files under `CHECKS_DIR`, except binary ones (a file holding a NUL byte, such as Python's compiled `__pycache__` files), and reports stale, orphaned and uncovered cells, and text meant as a citation that isn't one. A check that cites the current whole spine counts every transition as cited |
 | `behaviors` | `SPEC DIR` | Replays every `.yaml` or `.yml` file in `DIR/valid/` (must be allowed) and `DIR/invalid/` (must be refused) |
-| `trace` | `SPEC FILE` | Replays one behavior file; for callers that run a validator once per fixture |
 | `conform` | `SPEC --adapter-cmd COMMAND [--margin K]` | Tries every case of every live state against the spine and against the code through the adapter, and reports where they differ: from the first shortest path to each state, every sequence of 1 to K+1 further steps (K is 1 unless given), each once, ending at a terminal state, a refusal or a divergence (`docs/adr/0008-conform-margin.md`). When the spine declares outputs, each step's comparison includes what the step sent (`spine-format.md`, "Outputs"). With no case to try, because the initial state is terminal or there are no events, it still runs the empty sequence, so the adapter and the start are checked. The adapter is a program that speaks the adapter protocol (below); a Python adapter's command runs it through `tools/adapter_shim.py` |
 | `guard` | `POLICY --branch NAME [FILES...]` | Maps the branch to a role and reports changed files that role may not touch; reads files from stdin when none are given |
 
@@ -113,8 +112,6 @@ is a usage error: one line on stderr, naming the command and what is wrong, and 
 | `behavior-allowed` | error | `behaviors` | a file in `invalid/` is allowed |
 | `no-behaviors` | warning | `behaviors` | no behavior files found |
 | `behaviors` | info | `behaviors` | how many files were checked |
-| `refused` | error | `trace` | the behavior is refused |
-| `spine-unsound` | error | `trace` | the spine fails `check` |
 | `diverges` | error | `conform` | code and spine disagree; the message carries the sequence, and, when the spine declares outputs, what each side sent, as `ok / send_mail` |
 | `untried-case` | error | `conform` | a case no run tried, because the code diverged on the way to its state; the message names that divergence, as `not tried: the code diverged on the way to shipped, at packed/ship`, or says the code doesn't start in the initial state |
 | `coverage` | info | `conform` | sequences run, the margin, and cases exercised |
@@ -125,6 +122,9 @@ is a usage error: one line on stderr, naming the command and what is wrong, and 
 | `path-not-allowed` | error | `guard` | no allow pattern for the role matches a changed file |
 | `unknown-role` | error | `guard` | no branch pattern matches |
 | `role` | info | `guard` | which role the branch mapped to |
+
+`refused` and `spine-unsound` are retired with `trace`, which replayed one behavior file and had
+no caller (#148); `behaviors` replays a folder of them. They are never reused.
 
 ## The adapter
 

@@ -39,8 +39,6 @@ var commands = []command{
 			"uncovered cells, and text meant as a citation that isn't one."},
 	{"behaviors", []string{"SPEC", "DIR"}, []string{"--format", "--junit"},
 		"Replays every file in DIR/valid/, which must be allowed, and DIR/invalid/, which must be refused."},
-	{"trace", []string{"SPEC", "FILE"}, []string{"--format", "--junit"},
-		"Replays one behavior file."},
 	{"conform", []string{"SPEC"}, []string{"--adapter-cmd", "--format", "--junit", "--margin"},
 		"Tries every state/event/variable case against the spine and against the code, through the\n" +
 			"adapter, and reports where they differ."},
@@ -287,10 +285,6 @@ func Main(argv []string, stdin io.Reader, stdout, stderr io.Writer) int {
 			case "behaviors":
 				valid, invalid := behaviorFiles(cl.args[1])
 				findings = append(findings, behaviors(spec, cl.args[1], valid, invalid)...)
-			case "trace":
-				if findings = append(findings, unsound(spec)...); findings.Errors() == 0 {
-					findings = append(findings, trace(spec, readFile(cl.args[1]))...)
-				}
 			case "conform":
 				findings = append(findings, conform(spec, cl.adapterCmd, cl.margin)...)
 			}

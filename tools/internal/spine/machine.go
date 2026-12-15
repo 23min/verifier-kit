@@ -666,7 +666,7 @@ func stale(s *Spec, checks []file) Findings {
 	return out
 }
 
-// ---------- behaviors / trace ----------
+// ---------- behaviors ----------
 
 // replayBehavior reports whether the spine allows the behavior, and why.
 func replayBehavior(s *Spec, b *Behavior) (bool, string) {
@@ -714,27 +714,6 @@ func behaviors(s *Spec, directory string, valid, invalid []file) Findings {
 		out.AddSeverity("no-behaviors", directory, "no behavior files found under valid/ or invalid/", "warning")
 	} else {
 		out.AddSeverity("behaviors", directory, fmt.Sprintf("%d behavior files checked", checked), "info")
-	}
-	return out
-}
-
-// unsound is a spine-unsound finding when spine check finds errors: trace replays a file only
-// through a sound spine.
-func unsound(s *Spec) Findings {
-	var out Findings
-	if n := check(s).Errors(); n > 0 {
-		out.Add("spine-unsound", "spec", fmt.Sprintf("%d errors from spine check; run it for details", n))
-	}
-	return out
-}
-
-func trace(s *Spec, f file) Findings {
-	b, out := loadBehavior(f, s)
-	if b == nil {
-		return out
-	}
-	if allowed, why := replayBehavior(s, b); !allowed {
-		out.Add("refused", f.path, why)
 	}
 	return out
 }

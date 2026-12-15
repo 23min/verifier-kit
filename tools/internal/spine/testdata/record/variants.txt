@@ -1,1029 +1,1353 @@
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0001.yaml
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0001
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "yaml-boolean-key",
 |       "severity": "error",
-|       "where": "v0001.yaml",
+|       "where": "v0001/valid/v0001.yaml",
 |       "message": "behavior key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0001",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="yaml-boolean-key v0001.yaml"><failure message="behavior key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it">behavior key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0002.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="yaml-boolean-key v0001/valid/v0001.yaml"><failure message="behavior key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it">behavior key read as true; YAML reads `on`, `off`, `yes` and `no` as true or false, so quote it</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0002
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "unknown-key",
 |       "severity": "error",
-|       "where": "v0002.yaml",
+|       "where": "v0002/valid/v0002.yaml",
 |       "message": "a behavior key is not text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0002",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="unknown-key v0002.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0003.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="unknown-key v0002/valid/v0002.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0003
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "unknown-key",
 |       "severity": "error",
-|       "where": "v0003.yaml",
+|       "where": "v0003/valid/v0003.yaml",
 |       "message": "a behavior key is not text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0003",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="unknown-key v0003.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0004.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="unknown-key v0003/valid/v0003.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0004
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "unknown-key",
 |       "severity": "error",
-|       "where": "v0004.yaml",
+|       "where": "v0004/valid/v0004.yaml",
 |       "message": "a behavior key is not text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0004",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="unknown-key v0004.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0005.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="unknown-key v0004/valid/v0004.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0005
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "unknown-key",
 |       "severity": "error",
-|       "where": "v0005.yaml",
+|       "where": "v0005/valid/v0005.yaml",
 |       "message": "a behavior key is not text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0005",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="unknown-key v0005.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0006.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="unknown-key v0005/valid/v0005.yaml"><failure message="a behavior key is not text">a behavior key is not text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0006
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "unknown-key",
 |       "severity": "error",
-|       "where": "v0006.yaml",
+|       "where": "v0006/valid/v0006.yaml",
 |       "message": "unknown behavior key \"zz\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0006",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="unknown-key v0006.yaml"><failure message="unknown behavior key &quot;zz&quot;">unknown behavior key "zz"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0007.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="unknown-key v0006/valid/v0006.yaml"><failure message="unknown behavior key &quot;zz&quot;">unknown behavior key "zz"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0007
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0007.yaml",
+|       "where": "v0007/valid/v0007.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0007",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0007.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0008.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0007/valid/v0007.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0008
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
-|       "code": "refused",
+|       "code": "behavior-refused",
 |       "severity": "error",
-|       "where": "v0008.yaml",
-|       "message": "ends in closed, expected open"
+|       "where": "v0008/valid/v0008.yaml",
+|       "message": "marked valid, but the spine refuses it: ends in closed, expected open"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0008",
+|       "message": "1 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="refused v0008.yaml"><failure message="ends in closed, expected open">ends in closed, expected open</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0009.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="behavior-refused v0008/valid/v0008.yaml"><failure message="marked valid, but the spine refuses it: ends in closed, expected open">marked valid, but the spine refuses it: ends in closed, expected open</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0009
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "bad-step",
 |       "severity": "error",
-|       "where": "v0009.yaml",
+|       "where": "v0009/valid/v0009.yaml",
 |       "message": "step 1 \"a\": \"a\" is not a declared event"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0009",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-step v0009.yaml"><failure message="step 1 &quot;a&quot;: &quot;a&quot; is not a declared event">step 1 "a": "a" is not a declared event</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0010.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="bad-step v0009/valid/v0009.yaml"><failure message="step 1 &quot;a&quot;: &quot;a&quot; is not a declared event">step 1 "a": "a" is not a declared event</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0010
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0010.yaml",
+|       "where": "v0010/valid/v0010.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0010",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0010.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0011.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0010/valid/v0010.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0011
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0011.yaml",
+|       "where": "v0011/valid/v0011.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0011",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0011.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0012.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0011/valid/v0011.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0012
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0012.yaml",
+|       "where": "v0012/valid/v0012.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0012",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0012.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0013.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0012/valid/v0012.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0013
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0013.yaml",
+|       "where": "v0013/valid/v0013.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0013",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0013.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0014.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0013/valid/v0013.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0014
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0014.yaml",
+|       "where": "v0014/valid/v0014.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0014",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0014.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0015.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0014/valid/v0014.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0015
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0015.yaml",
+|       "where": "v0015/valid/v0015.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0015",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0015.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0016.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0015/valid/v0015.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0016
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0016.yaml",
+|       "where": "v0016/valid/v0016.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0016",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0016.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0017.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0016/valid/v0016.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0017
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0017.yaml",
+|       "where": "v0017/valid/v0017.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0017",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0017.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0018.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0017/valid/v0017.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0018
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0018.yaml",
+|       "where": "v0018/valid/v0018.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0018",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0018.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0019.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0018/valid/v0018.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0019
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0019.yaml",
+|       "where": "v0019/valid/v0019.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0019",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0019.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0020.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0019/valid/v0019.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0020
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0020.yaml",
+|       "where": "v0020/valid/v0020.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0020",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0020.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0021.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0020/valid/v0020.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0021
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0021.yaml",
+|       "where": "v0021/valid/v0021.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0021",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0021.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0022.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0021/valid/v0021.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0022
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0022.yaml",
+|       "where": "v0022/valid/v0022.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0022",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0022.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0023.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0022/valid/v0022.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0023
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0023.yaml",
+|       "where": "v0023/valid/v0023.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0023",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0023.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0024.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0023/valid/v0023.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0024
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0024.yaml",
+|       "where": "v0024/valid/v0024.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0024",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0024.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0025.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0024/valid/v0024.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0025
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0025.yaml",
+|       "where": "v0025/valid/v0025.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0025",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0025.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0026.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0025/valid/v0025.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0026
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0026.yaml",
+|       "where": "v0026/valid/v0026.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0026",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0026.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0027.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0026/valid/v0026.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0027
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0027.yaml",
+|       "where": "v0027/valid/v0027.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0027",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0027.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0028.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0027/valid/v0027.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0028
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "bad-step",
 |       "severity": "error",
-|       "where": "v0028.yaml",
+|       "where": "v0028/valid/v0028.yaml",
 |       "message": "step 1 \"\": a step needs an event"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0028",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-step v0028.yaml"><failure message="step 1 &quot;&quot;: a step needs an event">step 1 "": a step needs an event</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0029.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="bad-step v0028/valid/v0028.yaml"><failure message="step 1 &quot;&quot;: a step needs an event">step 1 "": a step needs an event</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0029
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "bad-step",
 |       "severity": "error",
-|       "where": "v0029.yaml",
+|       "where": "v0029/valid/v0029.yaml",
 |       "message": "step 1 \"x y\": \"y\" is not variable=value"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0029",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-step v0029.yaml"><failure message="step 1 &quot;x y&quot;: &quot;y&quot; is not variable=value">step 1 "x y": "y" is not variable=value</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0030.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="bad-step v0029/valid/v0029.yaml"><failure message="step 1 &quot;x y&quot;: &quot;y&quot; is not variable=value">step 1 "x y": "y" is not variable=value</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0030
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0030.yaml",
+|       "where": "v0030/valid/v0030.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0030",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0030.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0031.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0030/valid/v0030.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0031
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0031.yaml",
+|       "where": "v0031/valid/v0031.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0031",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0031.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0032.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0031/valid/v0031.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0032
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0032.yaml",
+|       "where": "v0032/valid/v0032.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0032",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0032.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0033.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0032/valid/v0032.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0033
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0033.yaml",
+|       "where": "v0033/valid/v0033.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0033",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0033.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0034.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0033/valid/v0033.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0034
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0034.yaml",
+|       "where": "v0034/valid/v0034.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0034",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0034.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0035.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0034/valid/v0034.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0035
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0035.yaml",
+|       "where": "v0035/valid/v0035.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0035",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0035.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0036.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0035/valid/v0035.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0036
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0036.yaml",
+|       "where": "v0036/valid/v0036.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0036",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0036.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0037.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0036/valid/v0036.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0037
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0037.yaml",
+|       "where": "v0037/valid/v0037.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0037",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0037.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0038.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0037/valid/v0037.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0038
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0038.yaml",
+|       "where": "v0038/valid/v0038.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0038",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0038.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0039.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0038/valid/v0038.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0039
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0039.yaml",
+|       "where": "v0039/valid/v0039.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0039",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0039.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0040.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0039/valid/v0039.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0040
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "bad-step",
 |       "severity": "error",
-|       "where": "v0040.yaml",
+|       "where": "v0040/valid/v0040.yaml",
 |       "message": "step 2 \"\": a step needs an event"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0040",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-step v0040.yaml"><failure message="step 2 &quot;&quot;: a step needs an event">step 2 "": a step needs an event</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0041.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="bad-step v0040/valid/v0040.yaml"><failure message="step 2 &quot;&quot;: a step needs an event">step 2 "": a step needs an event</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0041
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "bad-step",
 |       "severity": "error",
-|       "where": "v0041.yaml",
+|       "where": "v0041/valid/v0041.yaml",
 |       "message": "step 2 \"x y\": \"y\" is not variable=value"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0041",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-step v0041.yaml"><failure message="step 2 &quot;x y&quot;: &quot;y&quot; is not variable=value">step 2 "x y": "y" is not variable=value</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0042.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="bad-step v0041/valid/v0041.yaml"><failure message="step 2 &quot;x y&quot;: &quot;y&quot; is not variable=value">step 2 "x y": "y" is not variable=value</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0042
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0042.yaml",
+|       "where": "v0042/valid/v0042.yaml",
 |       "message": "\"steps\" must be a list of steps such as \"restore role=editor\""
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0042",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0042.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0043.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0042/valid/v0042.yaml"><failure message="&quot;steps&quot; must be a list of steps such as &quot;restore role=editor&quot;">"steps" must be a list of steps such as "restore role=editor"</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0043
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0043.yaml",
+|       "where": "v0043/valid/v0043.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0043",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0043.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0044.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0043/valid/v0043.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0044
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0044.yaml",
+|       "where": "v0044/valid/v0044.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0044",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0044.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0045.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0044/valid/v0044.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0045
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0045.yaml",
+|       "where": "v0045/valid/v0045.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0045",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0045.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0046.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0045/valid/v0045.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0046
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0046.yaml",
+|       "where": "v0046/valid/v0046.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0046",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0046.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0047.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0046/valid/v0046.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0047
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0047.yaml",
+|       "where": "v0047/valid/v0047.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0047",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0047.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0048.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0047/valid/v0047.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0048
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "yaml-boolean-value",
 |       "severity": "error",
-|       "where": "v0048.yaml",
+|       "where": "v0048/valid/v0048.yaml",
 |       "message": "\"expect\" was read as true or false; quote it"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0048",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="yaml-boolean-value v0048.yaml"><failure message="&quot;expect&quot; was read as true or false; quote it">"expect" was read as true or false; quote it</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0049.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="yaml-boolean-value v0048/valid/v0048.yaml"><failure message="&quot;expect&quot; was read as true or false; quote it">"expect" was read as true or false; quote it</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0049
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "yaml-boolean-value",
 |       "severity": "error",
-|       "where": "v0049.yaml",
+|       "where": "v0049/valid/v0049.yaml",
 |       "message": "\"expect\" was read as true or false; quote it"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0049",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="yaml-boolean-value v0049.yaml"><failure message="&quot;expect&quot; was read as true or false; quote it">"expect" was read as true or false; quote it</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0050.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="yaml-boolean-value v0049/valid/v0049.yaml"><failure message="&quot;expect&quot; was read as true or false; quote it">"expect" was read as true or false; quote it</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0050
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0050.yaml",
+|       "where": "v0050/valid/v0050.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0050",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0050.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0051.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0050/valid/v0050.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0051
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0051.yaml",
+|       "where": "v0051/valid/v0051.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0051",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0051.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0052.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0051/valid/v0051.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0052
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "bad-value",
 |       "severity": "error",
-|       "where": "v0052.yaml",
+|       "where": "v0052/valid/v0052.yaml",
 |       "message": "expect \"\" is not a declared state"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0052",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-value v0052.yaml"><failure message="expect &quot;&quot; is not a declared state">expect "" is not a declared state</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0053.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="bad-value v0052/valid/v0052.yaml"><failure message="expect &quot;&quot; is not a declared state">expect "" is not a declared state</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0053
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "bad-value",
 |       "severity": "error",
-|       "where": "v0053.yaml",
+|       "where": "v0053/valid/v0053.yaml",
 |       "message": "expect \"x y\" is not a declared state"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0053",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-value v0053.yaml"><failure message="expect &quot;x y&quot; is not a declared state">expect "x y" is not a declared state</failure></testcase></testsuite>
-=== in $TMP/behavior: spine trace --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0054.yaml
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="bad-value v0053/valid/v0053.yaml"><failure message="expect &quot;x y&quot; is not a declared state">expect "x y" is not a declared state</failure></testcase></testsuite>
+=== in $TMP/behavior: spine behaviors --format json --junit REPORT $ROOT/tools/internal/spine/testdata/seeds/spine.yaml v0054
 exit 1
 --- stdout
 | {
 |   "tool": "spine",
-|   "command": "trace",
+|   "command": "behaviors",
 |   "findings": [
 |     {
 |       "code": "spec-shape",
 |       "severity": "error",
-|       "where": "v0054.yaml",
+|       "where": "v0054/valid/v0054.yaml",
 |       "message": "\"expect\" must be text"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "v0054",
+|       "message": "0 behavior files checked"
 |     }
 |   ]
 | }
 |
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape v0054.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-shape v0054/valid/v0054.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
 === in $TMP/policy: spine guard --format json --junit REPORT v0001.yaml --branch build/x src/a.py src/secret.py spec/b.yaml
 exit 1
 --- stdout

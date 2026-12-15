@@ -309,6 +309,31 @@ exit 0
 --- junit
 | <?xml version="1.0" encoding="UTF-8"?>
 | <testsuite name="spine behaviors" tests="1" failures="0"><testcase classname="spine behaviors" name="no errors" /></testsuite>
+=== in tools/internal/spine/testdata: spine behaviors --format json --junit REPORT seeds/spine.yaml behaviors/twice
+exit 1
+--- stdout
+| {
+|   "tool": "spine",
+|   "command": "behaviors",
+|   "findings": [
+|     {
+|       "code": "spec-unreadable",
+|       "severity": "error",
+|       "where": "behaviors/twice/valid/key-twice.yaml",
+|       "message": "key \"steps\" is given twice in one mapping, at lines 2 and 3"
+|     },
+|     {
+|       "code": "behaviors",
+|       "severity": "info",
+|       "where": "behaviors/twice",
+|       "message": "0 behavior files checked"
+|     }
+|   ]
+| }
+|
+--- junit
+| <?xml version="1.0" encoding="UTF-8"?>
+| <testsuite name="spine behaviors" tests="1" failures="1"><testcase classname="spine behaviors" name="spec-unreadable behaviors/twice/valid/key-twice.yaml"><failure message="key &quot;steps&quot; is given twice in one mapping, at lines 2 and 3">key "steps" is given twice in one mapping, at lines 2 and 3</failure></testcase></testsuite>
 === in tools/internal/spine/testdata: spine behaviors --format json --junit REPORT spines/not-utf8.yaml behaviors/door
 exit 1
 --- stdout
@@ -526,6 +551,13 @@ exit 0
 --- stdout
 | warning no-behaviors       behaviors/none: no behavior files found under valid/ or invalid/
 | -- 0 errors, 1 findings
+|
+=== in tools/internal/spine/testdata: spine behaviors seeds/spine.yaml behaviors/twice
+exit 1
+--- stdout
+| error   spec-unreadable    behaviors/twice/valid/key-twice.yaml: key "steps" is given twice in one mapping, at lines 2 and 3
+| info    behaviors          behaviors/twice: 0 behavior files checked
+| -- 1 errors, 2 findings
 |
 === in tools/internal/spine/testdata: spine behaviors spines/not-utf8.yaml behaviors/door
 exit 1
@@ -7522,422 +7554,4 @@ exit 1
 | info    uncovered          s/go: no check cites this transition; conformance still exercises it
 | info    uncovered          t/go: no check cites this transition; conformance still exercises it
 | -- 9 errors, 13 findings
-|
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml ./behaviors//door/valid/opens.yaml
-exit 0
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": []
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="0"><testcase classname="spine trace" name="no errors" /></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/invalid/bad-step.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/bad-step.yaml",
-|       "message": "step 1 \"open role=nobody\": \"nobody\" is not a value of \"role\""
-|     },
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/bad-step.yaml",
-|       "message": "step 2 \"open\": no value for \"role\""
-|     },
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/bad-step.yaml",
-|       "message": "step 3 \"open role=owner role=owner\": \"role\" is given twice"
-|     },
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/bad-step.yaml",
-|       "message": "step 4 \"open role=owner colour=red\": \"colour\" is not a declared variable"
-|     },
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/bad-step.yaml",
-|       "message": "\"expect\" must be text"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="5" failures="5"><testcase classname="spine trace" name="bad-step behaviors/door/invalid/bad-step.yaml"><failure message="step 1 &quot;open role=nobody&quot;: &quot;nobody&quot; is not a value of &quot;role&quot;">step 1 "open role=nobody": "nobody" is not a value of "role"</failure></testcase><testcase classname="spine trace" name="bad-step behaviors/door/invalid/bad-step.yaml"><failure message="step 2 &quot;open&quot;: no value for &quot;role&quot;">step 2 "open": no value for "role"</failure></testcase><testcase classname="spine trace" name="bad-step behaviors/door/invalid/bad-step.yaml"><failure message="step 3 &quot;open role=owner role=owner&quot;: &quot;role&quot; is given twice">step 3 "open role=owner role=owner": "role" is given twice</failure></testcase><testcase classname="spine trace" name="bad-step behaviors/door/invalid/bad-step.yaml"><failure message="step 4 &quot;open role=owner colour=red&quot;: &quot;colour&quot; is not a declared variable">step 4 "open role=owner colour=red": "colour" is not a declared variable</failure></testcase><testcase classname="spine trace" name="spec-shape behaviors/door/invalid/bad-step.yaml"><failure message="&quot;expect&quot; must be text">"expect" must be text</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/invalid/event-typo.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "bad-step",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/event-typo.yaml",
-|       "message": "step 1 \"opn role=owner\": \"opn\" is not a declared event"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-step behaviors/door/invalid/event-typo.yaml"><failure message="step 1 &quot;opn role=owner&quot;: &quot;opn&quot; is not a declared event">step 1 "opn role=owner": "opn" is not a declared event</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/invalid/expect-rejected.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "bad-value",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/expect-rejected.yaml",
-|       "message": "expect \"rejected\" is not a declared state"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-value behaviors/door/invalid/expect-rejected.yaml"><failure message="expect &quot;rejected&quot; is not a declared state">expect "rejected" is not a declared state</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/invalid/expect-typo.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "bad-value",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/expect-typo.yaml",
-|       "message": "expect \"opn\" is not a declared state"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="bad-value behaviors/door/invalid/expect-typo.yaml"><failure message="expect &quot;opn&quot; is not a declared state">expect "opn" is not a declared state</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/invalid/list.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "spec-shape",
-|       "severity": "error",
-|       "where": "behaviors/door/invalid/list.yaml",
-|       "message": "a behavior file must be a mapping with \"steps\" and an optional \"expect\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-shape behaviors/door/invalid/list.yaml"><failure message="a behavior file must be a mapping with &quot;steps&quot; and an optional &quot;expect&quot;">a behavior file must be a mapping with "steps" and an optional "expect"</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/valid/opens.yaml
-exit 0
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": []
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="0"><testcase classname="spine trace" name="no errors" /></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/valid/refused.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "refused",
-|       "severity": "error",
-|       "where": "behaviors/door/valid/refused.yaml",
-|       "message": "step 1 \"open role=guest\" is rejected in state closed"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="refused behaviors/door/valid/refused.yaml"><failure message="step 1 &quot;open role=guest&quot; is rejected in state closed">step 1 "open role=guest" is rejected in state closed</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/door/valid/wrong-end.yml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "refused",
-|       "severity": "error",
-|       "where": "behaviors/door/valid/wrong-end.yml",
-|       "message": "ends in open, expected gone"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="refused behaviors/door/valid/wrong-end.yml"><failure message="ends in open, expected gone">ends in open, expected gone</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/key-twice.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "spec-unreadable",
-|       "severity": "error",
-|       "where": "behaviors/key-twice.yaml",
-|       "message": "key \"steps\" is given twice in one mapping, at lines 2 and 3"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-unreadable behaviors/key-twice.yaml"><failure message="key &quot;steps&quot; is given twice in one mapping, at lines 2 and 3">key "steps" is given twice in one mapping, at lines 2 and 3</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml behaviors/missing.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "spec-unreadable",
-|       "severity": "error",
-|       "where": "behaviors/missing.yaml",
-|       "message": "cannot be read: No such file or directory"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-unreadable behaviors/missing.yaml"><failure message="cannot be read: No such file or directory">cannot be read: No such file or directory</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml seeds/spine.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"machine\""
-|     },
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"section\""
-|     },
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"vars\""
-|     },
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"states\""
-|     },
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"initial\""
-|     },
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"events\""
-|     },
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"rules\""
-|     },
-|     {
-|       "code": "unknown-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "unknown behavior key \"examples\""
-|     },
-|     {
-|       "code": "missing-key",
-|       "severity": "error",
-|       "where": "seeds/spine.yaml",
-|       "message": "a behavior needs \"steps\""
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="9" failures="9"><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;machine&quot;">unknown behavior key "machine"</failure></testcase><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;section&quot;">unknown behavior key "section"</failure></testcase><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;vars&quot;">unknown behavior key "vars"</failure></testcase><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;states&quot;">unknown behavior key "states"</failure></testcase><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;initial&quot;">unknown behavior key "initial"</failure></testcase><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;events&quot;">unknown behavior key "events"</failure></testcase><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;rules&quot;">unknown behavior key "rules"</failure></testcase><testcase classname="spine trace" name="unknown-key seeds/spine.yaml"><failure message="unknown behavior key &quot;examples&quot;">unknown behavior key "examples"</failure></testcase><testcase classname="spine trace" name="missing-key seeds/spine.yaml"><failure message="a behavior needs &quot;steps&quot;">a behavior needs "steps"</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT seeds/spine.yaml spines/not-utf8.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "spec-unreadable",
-|       "severity": "error",
-|       "where": "spines/not-utf8.yaml",
-|       "message": "not UTF-8: byte 0xe9 at offset 32"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spec-unreadable spines/not-utf8.yaml"><failure message="not UTF-8: byte 0xe9 at offset 32">not UTF-8: byte 0xe9 at offset 32</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace --format json --junit REPORT spines/unsound.yaml seeds/behavior.yaml
-exit 1
---- stdout
-| {
-|   "tool": "spine",
-|   "command": "trace",
-|   "findings": [
-|     {
-|       "code": "spine-unsound",
-|       "severity": "error",
-|       "where": "spec",
-|       "message": "18 errors from spine check; run it for details"
-|     }
-|   ]
-| }
-|
---- junit
-| <?xml version="1.0" encoding="UTF-8"?>
-| <testsuite name="spine trace" tests="1" failures="1"><testcase classname="spine trace" name="spine-unsound spec"><failure message="18 errors from spine check; run it for details">18 errors from spine check; run it for details</failure></testcase></testsuite>
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml ./behaviors//door/valid/opens.yaml
-exit 0
---- stdout
-| -- 0 errors, 0 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/invalid/bad-step.yaml
-exit 1
---- stdout
-| error   bad-step           behaviors/door/invalid/bad-step.yaml: step 1 "open role=nobody": "nobody" is not a value of "role"
-| error   bad-step           behaviors/door/invalid/bad-step.yaml: step 2 "open": no value for "role"
-| error   bad-step           behaviors/door/invalid/bad-step.yaml: step 3 "open role=owner role=owner": "role" is given twice
-| error   bad-step           behaviors/door/invalid/bad-step.yaml: step 4 "open role=owner colour=red": "colour" is not a declared variable
-| error   spec-shape         behaviors/door/invalid/bad-step.yaml: "expect" must be text
-| -- 5 errors, 5 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/invalid/event-typo.yaml
-exit 1
---- stdout
-| error   bad-step           behaviors/door/invalid/event-typo.yaml: step 1 "opn role=owner": "opn" is not a declared event
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/invalid/expect-rejected.yaml
-exit 1
---- stdout
-| error   bad-value          behaviors/door/invalid/expect-rejected.yaml: expect "rejected" is not a declared state
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/invalid/expect-typo.yaml
-exit 1
---- stdout
-| error   bad-value          behaviors/door/invalid/expect-typo.yaml: expect "opn" is not a declared state
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/invalid/list.yaml
-exit 1
---- stdout
-| error   spec-shape         behaviors/door/invalid/list.yaml: a behavior file must be a mapping with "steps" and an optional "expect"
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/valid/opens.yaml
-exit 0
---- stdout
-| -- 0 errors, 0 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/valid/refused.yaml
-exit 1
---- stdout
-| error   refused            behaviors/door/valid/refused.yaml: step 1 "open role=guest" is rejected in state closed
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/door/valid/wrong-end.yml
-exit 1
---- stdout
-| error   refused            behaviors/door/valid/wrong-end.yml: ends in open, expected gone
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/key-twice.yaml
-exit 1
---- stdout
-| error   spec-unreadable    behaviors/key-twice.yaml: key "steps" is given twice in one mapping, at lines 2 and 3
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml behaviors/missing.yaml
-exit 1
---- stdout
-| error   spec-unreadable    behaviors/missing.yaml: cannot be read: No such file or directory
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml seeds/spine.yaml
-exit 1
---- stdout
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "machine"
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "section"
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "vars"
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "states"
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "initial"
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "events"
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "rules"
-| error   unknown-key        seeds/spine.yaml: unknown behavior key "examples"
-| error   missing-key        seeds/spine.yaml: a behavior needs "steps"
-| -- 9 errors, 9 findings
-|
-=== in tools/internal/spine/testdata: spine trace seeds/spine.yaml spines/not-utf8.yaml
-exit 1
---- stdout
-| error   spec-unreadable    spines/not-utf8.yaml: not UTF-8: byte 0xe9 at offset 32
-| -- 1 errors, 1 findings
-|
-=== in tools/internal/spine/testdata: spine trace spines/unsound.yaml seeds/behavior.yaml
-exit 1
---- stdout
-| error   spine-unsound      spec: 18 errors from spine check; run it for details
-| -- 1 errors, 1 findings
 |
