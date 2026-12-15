@@ -69,7 +69,7 @@ with glossary names only, what not to build, likely changes, and open questions 
 than smoothed over. The glossary is a closed vocabulary; a name outside it is itself a finding.
 For an existing system, the chapter starts from an audit: two readers kept apart, one of what
 its docs say should be true and one of what happened, and each conflict becomes your decision
-(`docs/guide.md`, step 3). Ratification is a reviewed merge with code owners on `spec/`.
+(`docs/guide.md`, step 3). Ratification is a reviewed merge of `spec/`, by the people who own it.
 Chapters need not be complete before building; the next loop finds what's missing.
 
 ### Interpretation loop (finds ambiguity, blocks nothing)
@@ -99,10 +99,10 @@ departs from it, each divergence classified as a change not built yet or a defec
 on one that no longer occurs, so CI, the gates and mutants work before the build. A build
 un-pends the lines it is to fix.
 
-The builder needs a dispute channel: a file it may write that makes CI fail with "open
-dispute" until a person resolves it, which then becomes an issue.
+Designed, not built: a dispute channel, a file the builder may write that makes CI fail with
+"open dispute" until a person resolves it, which then becomes an issue.
 
-### Drift loop (keeps docs true, advisory)
+### Drift loop (keeps docs true, advisory; designed, not built)
 
 Most doc drift is designed out first:
 
@@ -121,9 +121,10 @@ reads the oldest first). The reader may only raise doubts, each with a probe (co
 doc says, what it outputs). A person decides which side is wrong. Claims that keep mattering
 become checks.
 
-For the spine: it records the hash of the chapter section it came from, and a one-sided change
-fails without a cited decision. On any spine change CI posts the case-level diff for review. A
-surface check fails on public operations the adapter neither maps nor lists as out of scope.
+Designed for the spine, not built: it would record the hash of the chapter section it came
+from, so that a one-sided change fails without a cited decision; on any spine change CI would
+post the case-level diff for review; and a surface check would fail on public operations the
+adapter neither maps nor lists as out of scope.
 Later: replay production events through the spine (process-mining conformance checking).
 
 ## The oracle
@@ -227,9 +228,10 @@ none while facts and policy hold; no tool enforces this.
 ## One change, end to end
 
 1. A proposal changes chapter sections on a `spec/*` branch.
-2. CI runs `interpret` on the changed sections, then `spine diff`.
+2. CI runs `interpret` on the changed sections, then `spine diff`. (`interpret` is designed,
+   not built; today two readings stand in for it, guide, step 4.)
 3. Disagreements become issues with witnesses; the change waits for answers.
-4. The spine change is reviewed with its case-level diff; code owners approve.
+4. The spine change is reviewed with its case-level diff, by the people who own it.
 5. Checks for new or changed cells are added and confirmed to fail on the current code.
 6. The builder runs on a `build/*` branch; the Stop hook runs `./verify`.
 7. CI runs `./verify --full` with the path guard; a pass merges and the proposal closes.
@@ -241,8 +243,13 @@ none while facts and policy hold; no tool enforces this.
 |---|---|---|
 | Agent harness | deny rules on oracle paths; Stop hook | shell commands that write files (add the OS sandbox) |
 | Git | fast checks before each commit | `--no-verify` |
-| CI | full checks plus the path guard | admin override only, once required on a protected branch |
-| Review | code owners on the oracle and normative docs | GitLab Free has no code-owner approval; the guard stands in |
+| CI | full checks plus the path guard | admin override, once required on a protected branch; and a branch that changes `verify`, `.verifier-kit/`, `policy.yaml` or the CI files, since CI runs the branch's own copies |
+| Code owners | required review of the oracle and normative docs | not available on GitLab Free; nothing stands in for it there |
+| Your review | every change to the oracle's files, read before you merge or commit | nothing: it is the one layer a branch can't change |
+
+The verdict means something when `./verify` passed on the code you keep and you saw every change
+to the oracle. The layers above are ways to make sure of both; without pull requests or CI, the
+guide's step 11 says how to do it by hand (#148).
 
 GitHub private repositories need a paid plan for required checks and code-owner review. GitLab
 "Pipelines must succeed" and protected branches work on Free; code-owner approval needs Premium.

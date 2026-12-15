@@ -1,9 +1,9 @@
 # verifier-kit
 
-Check your code against a state machine you own. LLMs draft the machine from a description of a
-feature, or from an existing system's docs, and you answer their questions. `./verify` then tries
-every case against the real code, from your git hook and CI. A coding agent that writes the code
-can't change the machine.
+Check your code against a state machine you own. You write the machine, or LLMs draft it from a
+description of a feature or an existing system's docs and you answer their questions. `./verify`
+then tries every case against the real code, locally, from your git hook or in CI. Whoever writes
+the code, a person or a coding agent, a change to the machine passes your review.
 
 ## The problem
 
@@ -37,36 +37,37 @@ answers make the ratified spine. The builder, an agent or a person, changes only
 ./verify, run by the git hook, CI and an agent's hook, checks the code against the spine through
 the adapter, runs the content checks, and plants bugs to check that the oracle notices.](docs/introduction/1-how-it-fits.svg)
 
-You start with a few paragraphs of prose about the feature. Two different LLMs each turn the prose
-into a spine, and every disagreement comes back to you as a question, with a run that shows it.
-For the notes service, your answers would be like these: only published notes go to the trash,
-and only the owner restores or purges a note. `spine check` then confirms that every case has
-exactly one rule. All of this comes before the first line of code.
+`spine check` confirms that the spine has exactly one rule for every case. `spine conform` then
+drives your code through a small adapter and tries every case of the spine, starting from a
+shortest path to each state. This is the classic method for testing state machines (Chow, 1978),
+with a written guarantee and known limits. A case it couldn't try counts as an error. Against
+models of a TLS server, an MQTT broker and a bank card, with planted faults, it caught every fault
+within its guarantee and raised no false alarm ([benchmarks](docs/benchmarks.md)).
 
-`spine conform` drives your code through a small adapter and tries every case of the spine,
-starting from a shortest path to each state. This is the classic method for testing state
-machines (Chow, 1978), with a written guarantee and known limits. A case it couldn't try counts as
-an error. Against models of a TLS server, an MQTT broker and a bank card, with planted faults, it
-caught every fault within its guarantee and raised no false alarm
-([benchmarks](docs/benchmarks.md)).
-
-Content checks cover what a state machine can't see, such as text and totals. `./verify --full`
-plants bugs in a copy of the code and fails if any of them goes unnoticed. Each check also cites
-the rule it depends on, and a change to that rule marks the check as stale.
-
-For an existing system, the guide starts with an audit. One LLM reads the docs, a second reads the
-history and the code if you opt in, and each conflict among them becomes a question for you, with
-your answer recorded in `decisions.md`.
-
-The oracle stays yours. A required CI check runs `./verify` on every pull request, and CODEOWNERS
-requires your approval for every change to the oracle. For a coding agent, deny rules keep its
-file tools out of the oracle, and a hook runs `./verify` whenever the agent stops, sending back
-any failure.
+A spine, an adapter and `./verify` are a working oracle; [the guide](docs/guide.md) starts with
+that short path. The rest is added when it's needed. When the feature is described in prose, two
+different LLMs each turn the prose into a spine, and every disagreement comes back to you as a
+question, with a run that shows it. For the notes service, your answers would be like these: only
+published notes go to the trash, and only the owner restores or purges a note. For an existing
+system, an audit first reads its docs and history, and each conflict becomes a question for you.
+Content checks cover what a state machine can't see, such as text and totals, and
+`./verify --full` plants bugs in a copy of the code and fails if any of them goes unnoticed.
 
 The adapter speaks JSON lines, so the code can be in any language; the examples are in Python and
-Elixir. The checks make no network or model calls and give the same result every time. LLMs write
-nearly all of the oracle, and [the guide](docs/guide.md) lists the parts that stay with you.
+Elixir. The checks make no network or model calls and give the same result every time. LLMs can
+write nearly all of the oracle, and [the guide](docs/guide.md) lists the parts that stay with you.
 [The introduction](docs/introduction.md) explains each part in order.
+
+## What you trust
+
+The verdict rests on four things: the spine, which you reviewed; `spine check`; the adapter,
+which only translates between the spine's events and the code, and which you review like the
+spine; and `spine conform`. It means something when `./verify` passed on the exact code you keep
+and you saw every change to the oracle since you last approved it. A team gets both from a
+required CI check and a review of each pull request; working alone, you run `./verify --full`
+before merging and look at the oracle's files in the diff. Hooks for a coding agent, a git hook
+and a path guard catch mistakes early, but a branch can change its own checks, so it is your look
+at the diff that protects the oracle ([the introduction](docs/introduction.md#11-what-you-trust)).
 
 ## How it compares
 

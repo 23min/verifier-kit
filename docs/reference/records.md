@@ -6,8 +6,9 @@ building. This page defines each one, so that a person or a program can check a 
 the definition rather than against an earlier record. Where a program needs to find a field, the form is fixed;
 everything else is free text.
 
-No tool checks these records (#137), except `./verify`, which checks a conform run's lines in
-`conform.expected` and holds the code to them (#136). In this repo,
+No tool checks these records, and none is planned (#137): a project may check them itself. The
+exception is `./verify`, which checks a conform run's lines in `conform.expected` and holds the
+code to them (#136). In this repo,
 `examples/conventions_test.go` checks the examples' reading and spine headers against this page.
 
 ## A reading's header

@@ -32,7 +32,7 @@ folders:
 | `src/` | the code | the builder's |
 
 An LLM may draft every part of the oracle for you. What makes it yours is that you review and
-approve it, and the builder can't change it.
+approve it, and see every change to it, whoever makes one (section 11).
 
 ## 2. A spine
 
@@ -199,30 +199,47 @@ or model calls, and give the same output every time.
 |---|---|---|
 | the spine is sound (`spine check`) | YAML slips such as `on:` read as true, cases no rule decides, rules that overlap, states nothing reaches | a spine that is complete but wrong |
 | behaviors match the spine | a spine that drifted from the runs you agreed on | |
-| checks cite the current spine (`spine stale`) | checks citing a cell, or the whole spine, that has changed; citations written wrongly | checks that cite nothing (listed) |
+| checks cite the current spine (`spine stale`) | checks citing a cell, or the whole spine, that has changed; citations written wrongly | checks that cite nothing; it lists the transitions no check cites |
 | the code conforms (`spine conform`) | any case where the code allows, refuses or ends somewhere other than the spine says, with the shortest run that shows it | hidden state beyond the margin; data the adapter doesn't observe |
 | the drawing matches the spine (`spine draw`) | a committed drawing that no longer shows the spine | |
-| content checks | wrong text, values, formats | whatever no check asserts |
+| content checks, if you write them | wrong text, values, formats | whatever no check asserts |
 | mutants killed (`--full`) | an oracle too weak to notice a planted bug | bugs unlike the planted ones |
 | the path guard (in CI) | a branch changing paths its role doesn't own | |
 
-A step that doesn't run says so and why, and a missing piece, such as a spine without an
-adapter, is an error, not a pass.
+A step that doesn't run says so and why. Content checks you haven't written are skipped with a
+line saying that data, counts and timing go unchecked; a missing piece the verdict needs, such as
+a spine without an adapter, is an error, not a pass.
 
-## 11. The gates
+## 11. What you trust
 
-Checking only helps if the builder can't skip it. `integrations/` has example files for each
-layer, and [step 11 of the guide](guide.md#11-the-gates) says how to set them up:
+`./verify`'s verdict on the code rests on four things:
 
-- **The agent's harness:** deny rules keep the agent's file tools out of the oracle, and a Stop
-  hook runs `./verify` whenever the agent tries to finish, sending it back with the failing
-  lines.
-- **Git:** a pre-commit hook runs the fast checks.
-- **CI:** `./verify --full` and the path guard on every pull request.
-- **Review:** code owners approve every change to the oracle.
+- the spine, which you reviewed and merged;
+- `spine check`, which shows that the spine decides every case exactly once;
+- the adapter, which only translates between the spine's events and the code, and which you
+  review like the spine;
+- `spine conform`, which tries every case, within the limits in the next section.
 
-Only CI, as a required check on a protected branch, is a gate; the others make failures cheap to
-fix early, and each can be bypassed ([`design.md`, "Gates"](design.md#gates)).
+Content checks, mutants, behaviors and the drawing add to that verdict or help you review the
+spine; none of them changes it.
+
+The verdict means something when two things hold: `./verify` passed on the exact code you keep,
+and you saw every change to the oracle (`spec/`, `conformance/`, `checks/`, `mutation/`, `verify`
+and `.verifier-kit/`) since you last approved it. How you make sure depends on how you work
+([step 11 of the guide](guide.md#11-the-gates)):
+
+- with pull requests and CI: a required check on a protected branch, and your review of the
+  oracle's files, `policy.yaml` and the CI files in each pull request;
+- alone, on branches: `./verify --full` before you merge into main, and a look at the oracle's
+  files in `git diff main...<branch>`;
+- alone on main, with an agent building in your working tree: the Stop hook and the git hook,
+  and a look at the oracle's files in `git diff HEAD` before you commit the agent's work.
+
+`integrations/` has example files that make this cheaper: deny rules and a Stop hook for Claude
+Code, a pre-commit hook, CI for GitHub and GitLab, a path guard and a CODEOWNERS file. They catch
+honest mistakes early. None of them stops a branch from changing its own checks: CI runs the
+branch's own `./verify`, `policy.yaml` and workflow, and the deny rules cover the agent's file
+tools, not its shell ([`design.md`, "Gates"](design.md#gates)). Your look at the diff does.
 
 In a live run (`demo/live-builder.sh`), Claude Code, as the builder, was given notes' first
 version and told about one of its bugs, with no shell to run `./verify` itself. It fixed that

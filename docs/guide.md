@@ -6,6 +6,35 @@ by `./verify` from a git hook, CI and, for an agent, a hook in its harness. It s
 step, what an LLM can do for you and what you have to do yourself, and why.
 [The introduction](introduction.md) explains each of these parts first, in order.
 
+## The short path
+
+`./verify`'s verdict rests on the spine and on a run of the code against it, so start there. Six
+steps make a working oracle:
+
+1. Install the toolkit (step 1).
+2. Choose one lifecycle (step 2).
+3. Write `spec/<machine>/spine.yaml`, get `spine check` to pass, review it case by case and merge
+   it (step 6).
+4. Write the adapter (step 8).
+5. Decide how you make sure `./verify` passed on the code you keep and that you see every change
+   to the oracle (step 11, its table).
+6. Build until `./verify` passes (step 12).
+
+`./verify` then tries every case of the spine against the code. A step it has nothing for prints
+a skip line, such as `skip  content checks (no checks/run.cmd: data, counts and timing are
+unchecked)`. Add the rest when you need it:
+
+| Add | When |
+|---|---|
+| the chapter, two readings and your answers (steps 3 to 5) | the feature is described in prose, or more than one person decides it |
+| the audit (step 3, prompts B1 to B3) | an existing system whose docs, history and code may disagree |
+| behaviors (step 7) and the drawing (step 6) | the spine gets hard to review by reading it |
+| content checks (step 9) | data, counts, timing, or two parties at once matter |
+| mutants (step 10) | you want to know that the oracle catches planted bugs, and that the adapter hides none |
+| the hooks, the path guard and CODEOWNERS (step 11) | an agent builds the code, or other people can merge |
+
+The steps below are in the order a full oracle is built; each optional one says when to add it.
+
 The split follows the design's principles (`docs/design.md`):
 
 - **You own the oracle; the builder never touches it** (principle 3). Everything that judges the
@@ -24,8 +53,8 @@ So an LLM can do nearly all the writing. What stays with you:
   conflict its audit finds;
 - each approval of the oracle: the chapter, the spine, the behaviors, the adapter, the checks and
   the mutants, each a reviewed merge;
-- your repository's settings: a protected branch, CI as a required check, and who may push which
-  branches.
+- how you make sure `./verify` passed on the code you keep, and that you see every change to the
+  oracle (step 11).
 
 Use a separate LLM session for each role below, and never the builder's session for any part of
 the oracle. Each step has a prompt to start that session, under [Prompts](#prompts).
@@ -65,6 +94,9 @@ a variable for it, or a different definition of the event.
 - **You** choose one, and its name: the machine's folder name, such as `order`.
 
 ## 3. Write the chapter
+
+Add this step when the feature is described in prose, or more than one person decides it. On the
+short path you write the spine directly (step 6).
 
 `spec/<machine>/chapter.md` says in prose what the lifecycle must do, using only the names in its
 glossary. This repo's examples use seven sections, a good shape to start from: 1. Glossary,
@@ -120,11 +152,12 @@ their own after the spine is ratified, so that its review stays about what you w
 
 ## 4. Two readings
 
-Two models each turn the chapter into a spine without seeing the code or each other.
+With a chapter (step 3), two models each turn it into a spine without seeing the code or each
+other.
 
 1. Copy an example's reader prompt into `spec/<machine>/readings/prompt.md`, for example notes'
    from the release you installed:
-   `https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/examples/notes/spec/notes/readings/prompt.md`.
+   `https://raw.githubusercontent.com/23min/verifier-kit/v0.6.0/examples/notes/spec/notes/readings/prompt.md`.
    In its rule 1, change `machine: note` to your machine, and say how many variables the
    glossary declares. When the glossary names outputs, rule 1 also says how to write them, as
    oban_job's does: "Declare […] the glossary's outputs under `outputs:`. Give every rule that
@@ -132,7 +165,7 @@ Two models each turn the chapter into a spine without seeing the code or each ot
    the chapter doesn't say what a step sends, the rule is undecided (rule 3)."
 2. For each reader, fill the prompt in: replace `{chapter}` with your chapter's text, and
    `{spine_format}` with the spine format's text, from
-   `https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/docs/reference/spine-format.md`.
+   `https://raw.githubusercontent.com/23min/verifier-kit/v0.6.0/docs/reference/spine-format.md`.
 3. Give each reader only that, and save each reply, unedited, as `reading-a.yaml` and
    `reading-b.yaml`, under a header that names the reader and what it was given
    (`docs/reference/records.md`, "A reading's header").
@@ -145,6 +178,8 @@ A reader leaves a case it can't decide out, with an `# undecided:` comment.
   readers on the same model tend to share a misreading.
 
 ## 5. Find the questions, and answer them
+
+With two readings (step 4):
 
 ```sh
 ./verify            # once, to build .verifier-kit/bin/spine; it fails, as nothing is there yet
@@ -175,7 +210,10 @@ Each one is a place where the chapter didn't say what you meant.
 ## 6. Ratify the spine
 
 `spec/<machine>/spine.yaml` is a reading with your answers in it. `spine check` must pass: one
-rule for every non-terminal state, event and combination of values, and no state unreachable.
+rule for every non-terminal state, event and combination of values, and no state unreachable. On
+the short path, with no chapter or readings, you write it yourself, or one LLM drafts it from what
+you tell it, and you review it case by case; the readings' diffs and the drawing below come when
+you add them.
 Its header says which lifecycle it is, where your answers are, and that the reviewed merge
 ratifies it (`docs/reference/records.md`, "The spine's header"). The format is in
 `docs/reference/spine-format.md`.
@@ -194,6 +232,8 @@ ratifies it (`docs/reference/records.md`, "The spine's header"). The format is i
   makes. Without a `drawing.yaml`, `./verify` skips the step.
 
 ## 7. Behaviors, if you want them
+
+Add them when the spine gets hard to review by reading it.
 
 Runs you agree on, one YAML file each: `spec/<machine>/behaviors/valid/` must be allowed and end
 where they say, `invalid/` must be refused. `./verify` replays them against the spine, so a later
@@ -272,7 +312,7 @@ After each `diverges` line, add a line that says what it is: `# change, <where i
 `# defect, <tracker item>`. A case conform couldn't try names the divergence that blocks it and
 needs no line of its own; it is tried once the code no longer diverges there. Keep the facts of the
 run beside it in `spec/<machine>/conform.md` (`docs/reference/records.md`, "A conform run kept
-before building"). Both are under `spec/`, so the builder can't change them. A build un-pends the
+before building"). Both are under `spec/`, which the builder may not change. A build un-pends the
 lines it is to fix (step 12), and you remove both files once conform passes.
 
 **Choosing the margin.** A record shows the lowest margin that finds what a deeper run finds:
@@ -290,7 +330,9 @@ records the deep run and the margin chosen.
 ## 9. Content checks
 
 The spine sees states, permissions and, when it declares outputs, what each step sends; content
-checks cover what it can't, such as text, totals, formats and where a mail goes.
+checks cover what it can't, such as text, totals, formats and where a mail goes. Add them when
+any of that matters, or when two parties act at once. Without `checks/run.cmd`, `./verify` skips
+them and says that data, counts and timing go unchecked.
 `checks/run.cmd` holds the line that runs them. It must fail when no check ran; in Python that is
 `env PYTHONPATH=src run_checks.py checks`, over `test_*.py` files in
 `checks/<machine>/`. Each check cites the cell it depends on, `# covers: <state>/<event>@<hash>`,
@@ -311,6 +353,9 @@ needs a content check.
 
 ## 10. Mutants
 
+Add mutants when you want to know that the oracle catches planted bugs, and that the adapter
+hides none; `./verify --full` requires them.
+
 `mutation/mutants.yaml` lists planted bugs: each a name, a file under `src/`, text that occurs
 exactly once in it, and what replaces it (the tool contract, `./verify`). `./verify --full` makes
 each one in a copy and requires the oracle to catch it, once `./verify` passes on the code as it
@@ -323,8 +368,22 @@ is. A mutant that survives is a gap in the oracle.
 
 ## 11. The gates
 
+`./verify`'s verdict means something when two things hold: it passed on the exact code you keep,
+and you saw every change to the oracle (`spec/`, `conformance/`, `checks/`, `mutation/`, `verify`
+and `.verifier-kit/`) since you last approved it. How you make sure depends on how you work:
+
+| How you work | `./verify` passed on the code you keep | You saw every change to the oracle |
+|---|---|---|
+| a team, with pull requests and CI | CI as a required check on a protected branch | your review of the oracle's files, `policy.yaml` and the CI files in each pull request; CODEOWNERS when others can merge |
+| alone, on branches | `./verify --full` before you merge a branch into main | `git diff main...<branch> -- spec conformance checks mutation verify .verifier-kit` is empty, or your own work |
+| alone on main, with an agent building in your working tree | the Stop hook whenever the agent finishes, and the git hook before each commit | `git diff HEAD -- spec conformance checks mutation verify .verifier-kit` is empty, or your own work, before you commit |
+
+The files below make this cheaper; none of them replaces your look at the diff. A branch can
+change its own checks: CI runs the branch's own `./verify`, `policy.yaml` and workflow, and the
+deny rules cover the agent's file tools, not its shell.
+
 Copy what you use from the toolkit's `integrations/`, at the release you installed, from
-`https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/integrations/<path>`. Each file's
+`https://raw.githubusercontent.com/23min/verifier-kit/v0.6.0/integrations/<path>`. Each file's
 header says how to use it:
 
 - **CI:** `integrations/ci/github-actions.yml` as `.github/workflows/verify.yml`, or
@@ -336,8 +395,8 @@ header says how to use it:
   tries to finish.
 - **Git:** `integrations/git-hooks/pre-commit` at that same path, turned on with
   `git config core.hooksPath integrations/git-hooks`, for fast checks before each commit.
-- **Review:** `integrations/CODEOWNERS` as `.github/CODEOWNERS` on GitHub, or at the root on
-  GitLab, so that people approve every change to the oracle.
+- **Review, when others can merge:** `integrations/CODEOWNERS` as `.github/CODEOWNERS` on
+  GitHub, or at the root on GitLab, so that the oracle's owners must approve every change to it.
 - **The path guard:** a `policy.yaml` at the root maps branch names to roles and each role to the
   paths it may change (the tool contract, "The policy file"). For example:
 
@@ -363,17 +422,20 @@ header says how to use it:
 Files copied from those links lose their execute bit: run `chmod +x` on both hook scripts, and
 commit them that way.
 
-- **An LLM** copies the files and writes `policy.yaml` and `CODEOWNERS` for your layout.
-- **You** make CI a required check on a protected branch, name the owners in `CODEOWNERS`, and
-  let the builder push only to `build/*` branches: the path guard trusts the branch name.
-- **Why:** only a required check is a gate; the hooks make failures cheap to fix early, and each
-  can be bypassed (`docs/design.md`, "Gates").
+- **An LLM** copies the files and writes `policy.yaml`, and `CODEOWNERS` if you use one, for
+  your layout.
+- **You** choose your row of the table. With pull requests, you make CI a required check on a
+  protected branch and let the builder push only to `build/*` branches: the path guard trusts the
+  branch name.
+- **Why:** the hooks and the guard make failures cheap to fix early, and each can be bypassed
+  (`docs/design.md`, "Gates"); what protects the oracle is your look at its files before a
+  change lands.
 
-**When the builder is a person,** the gates are CI as a required check, CODEOWNERS and the git
-hook; the Claude Code files aren't needed. The path guard applies when people build on `build/*`
+**When the builder is a person,** the gates are CI as a required check and the git hook, or the
+checks in the table when you work alone; the Claude Code files aren't needed. The path guard applies when people build on `build/*`
 branches too: a pull request from such a branch that changes the oracle then fails CI, so that
 each oracle change gets its own review. For people it is a convention, since anyone can name a
-branch; CODEOWNERS is what requires approval.
+branch; a review of the oracle's files is what catches a change to it.
 
 ## 12. Build
 
@@ -383,7 +445,8 @@ the Stop hook runs `./verify` and sends it back with the failing lines; after fi
 (`VERIFY_MAX_ATTEMPTS`) it stops for you. CI runs `./verify --full` on its pull request.
 
 - **An LLM**, the builder, does the work (prompt [I](#i-the-builder)).
-- **You** make its branch, take over when the Stop hook gives up, and merge when CI passes. A
+- **You** make its branch, take over when the Stop hook gives up, and merge when CI passes, or,
+  working alone, when step 11's checks pass. A
   mutant that survives on the builder's pull request is a gap in the oracle, not in the code:
   close it on a branch of your own (steps 9 and 10), and the builder's branch picks it up.
 - **After the merge,** add mutants for the rules the code now enforces (step 10).
@@ -406,6 +469,8 @@ the same pull request.
 
 ## 13. When the chapter changes
 
+With a chapter (step 3); on the short path, change the spine itself and review it as in step 6.
+
 1. Change the chapter with the spec partner (step 3).
 2. Have two new readings made (step 4).
 3. Compare each with the ratified spine, to see what the edit means, and answer the questions
@@ -425,13 +490,13 @@ A session that needs the format or the protocol reads it from GitHub, at the rel
 installed (`.verifier-kit/VERSION` names it), for example:
 
 - the spine format:
-  `https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/docs/reference/spine-format.md`
+  `https://raw.githubusercontent.com/23min/verifier-kit/v0.6.0/docs/reference/spine-format.md`
 - the tool contract:
-  `https://raw.githubusercontent.com/23min/verifier-kit/v0.1.0/docs/reference/tool-contract.md`
+  `https://raw.githubusercontent.com/23min/verifier-kit/v0.6.0/docs/reference/tool-contract.md`
 - the drawing layout, in releases from v0.2.0, the first that has `spine draw`:
-  `https://raw.githubusercontent.com/23min/verifier-kit/v0.2.0/docs/reference/drawing-layout.md`
+  `https://raw.githubusercontent.com/23min/verifier-kit/v0.6.0/docs/reference/drawing-layout.md`
 - the records' definitions, in releases from v0.4.0, the first that has them:
-  `https://raw.githubusercontent.com/23min/verifier-kit/v0.4.0/docs/reference/records.md`
+  `https://raw.githubusercontent.com/23min/verifier-kit/v0.6.0/docs/reference/records.md`
 
 The readers (step 4) use the examples' prompt instead.
 
